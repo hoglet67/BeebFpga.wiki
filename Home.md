@@ -10,14 +10,14 @@ or the [Altera Tetasic DE1](http://www.terasic.com.tw/cgi-bin/page/archive.pl?La
 
 DE1 Notes:
 Slide Switch Settings
-0 SW0 Startup Video Mode
-1 SW1 Startup Video Mode
-2 SW2 Startup Video Mode
-3 SW3
-4 SW4
-5 SW5
-6 SW6
-7 SW7 
-8 SW8 Scan Doubler
-9 SW9 Up: BBC Micro Down: BBC Master
+*SW0 Startup Video Mode
+*SW1 Startup Video Mode
+*SW2 Startup Video Mode
+*SW3
+*SW4
+*SW5
+*SW6
+*SW7 
+*SW8 Scan Doubler
+*SW9 Up: BBC Micro Down: BBC Master
  

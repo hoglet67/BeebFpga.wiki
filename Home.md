@@ -10,7 +10,7 @@ or the [Altera Tetasic DE1](http://www.terasic.com.tw/cgi-bin/page/archive.pl?La
 
 DE1 Notes:
 Slide Switch Settings
-*SW0 Startup Video Mode
+*    SW0    Startup Video Mode
 *SW1 Startup Video Mode
 *SW2 Startup Video Mode
 *SW3

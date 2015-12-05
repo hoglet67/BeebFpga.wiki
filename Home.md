@@ -7,5 +7,17 @@ It currently runs on two platforms either the:
 
 or the [Altera Tetasic DE1](http://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=53&No=83)
 
+
 DE1 Notes:
-DIP0 
+Slide Switch Settings
+SW0
+SW1
+SW2 
+SW3
+SW4
+SW5
+SW6
+SW7 Up: BBC Micro Down: BBC Master
+SW8 Scan Doubler
+SW9
+ 

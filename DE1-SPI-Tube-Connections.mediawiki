@@ -1,6 +1,3 @@
-Pi              DE1
-* GND        == GND
-
 {| class="wikitable"
 |+Connections
 |-
@@ -8,17 +5,17 @@ Pi              DE1
 |-
 |GND||25||Ref||12||GND||Black
 |-
-|p_spi_ssel||26||<=||01|||GPIO_1(0)||Brown
+|p_spi_ssel||26||<||01|||GPIO_1(0)||Brown
 |-
-|p_spi_sck||23||<=||02||GPIO_1(1)||Red
+|p_spi_sck||23||<||02||GPIO_1(1)||Red
 |-
-|p_spi_mosi||19||<=||03||GPIO_1(2)||Orange
+|p_spi_mosi||19||<||03||GPIO_1(2)||Orange
 |-
-|p_spi_miso||21||=>||04||GPIO_1(3)||Yellow
+|p_spi_miso||21||>||04||GPIO_1(3)||Yellow
 |-
-|p_irq_b||16||=>||05||GPIO_1(4)||Green
+|p_irq_b||16||>||05||GPIO_1(4)||Green
 |-
-|p_nmi_b||18||=>||06||GPIO_1(5)||Blue
+|p_nmi_b||18||>||06||GPIO_1(5)||Blue
 |-
 |p_rst_b||22||=>||07||GPIO_1(6)||Purple
 |}

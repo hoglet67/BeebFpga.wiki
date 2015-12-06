@@ -13,9 +13,9 @@
 |-
 |p_spi_miso||21||Tube to Pi||04||GPIO_1(3)||Yellow
 |-
-|p_irq_b||16||>||Tube to Pi||GPIO_1(4)||Green
+|p_irq_b||16||Tube to Pi||05||GPIO_1(4)||Green
 |-
-|p_nmi_b||18||>||Tube to Pi||GPIO_1(5)||Blue
+|p_nmi_b||18||Tube to Pi||06||GPIO_1(5)||Blue
 |-
-|p_rst_b||22||>||Tube to Pi||GPIO_1(6)||Purple
+|p_rst_b||22||Tube to Pi||07||GPIO_1(6)||Purple
 |}

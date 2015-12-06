@@ -11,12 +11,7 @@ Pi              DE1
 {| class="wikitable"
 |+Food complements
 |-
-|Orange
-|Apple
+|GND||==||GND
 |-
-|Bread
-|Pie
-|-
-|Butter
-|Ice cream 
+|Apple||Bread||Butter
 |}

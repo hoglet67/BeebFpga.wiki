@@ -5,11 +5,11 @@
 |-
 |GND||25||Ref||12||GND||Black
 |-
-|p_spi_ssel||26||<--||01|||GPIO_1(0)||Brown
+|p_spi_ssel||26||Pi to Tube||01|||GPIO_1(0)||Brown
 |-
-|p_spi_sck||23||<||02||GPIO_1(1)||Red
+|p_spi_sck||23||Pi to Tube||02||GPIO_1(1)||Red
 |-
-|p_spi_mosi||19||<||03||GPIO_1(2)||Orange
+|p_spi_mosi||19||Pi to Tube||03||GPIO_1(2)||Orange
 |-
 |p_spi_miso||21||>||04||GPIO_1(3)||Yellow
 |-

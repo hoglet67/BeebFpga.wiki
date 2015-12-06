@@ -11,6 +11,7 @@ Pi              DE1
 {| class="wikitable"
 |+Food complements
 |-
+|Pi|-||DE1
 |GND||==||GND
 |-
 |Apple||Bread||Butter

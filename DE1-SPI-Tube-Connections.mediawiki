@@ -2,9 +2,9 @@ Pi              DE1
 * GND        == GND
 
 {| class="wikitable"
-|+Food complements
+|+Connections
 |-
-|Pi|-||DE1
+|Pi||-||DE1
 |-
 |GND||==||GND
 |-

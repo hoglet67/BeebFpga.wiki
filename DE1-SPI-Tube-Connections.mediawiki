@@ -6,7 +6,7 @@ Pi              DE1
 |-
 |Pi||Dir||DE1
 |-
-|GND||==||GND
+|GND||Ref||GND
 |-
 |p_spi_ssel||<=||GPIO_1(0);
 |-

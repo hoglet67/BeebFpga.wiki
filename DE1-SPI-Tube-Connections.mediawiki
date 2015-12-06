@@ -7,3 +7,16 @@ Pi              DE1
 * p_irq_b    => GPIO_1(4)
 * p_nmi_b    => GPIO_1(5)
 * p_rst_b    => GPIO_1(6)
+
+{| class="wikitable"
+|+Food complements
+|-
+|Orange
+|Apple
+|-
+|Bread
+|Pie
+|-
+|Butter
+|Ice cream 
+|}

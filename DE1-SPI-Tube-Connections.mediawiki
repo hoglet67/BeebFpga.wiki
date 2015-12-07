@@ -1,7 +1,7 @@
 {| class="wikitable"
 |+Connections
 |-
-|Pi Name||Pin||Dir||Pin||DE1 Name||HDL Name||Colour
+|Pi Name||Pin||Direction||Pin||DE1 Name||HDL Name||Colour
 |-
 |Ground||25||Ground||12||GND||||Black
 |-

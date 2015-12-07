@@ -16,8 +16,8 @@ Slide Switch Settings
 *    SW3
 *    SW4
 *    SW5
-*    SW6
-*    SW7 
-*    SW8    Scan Doubler
+*    SW6    Enable Second Processor
+*    SW7    VGA/ sRGB
+*    SW8    Choose Scan Doubler
 *    SW9    Up: BBC Micro Down: BBC Master
  

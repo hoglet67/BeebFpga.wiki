@@ -3,7 +3,7 @@
 |-
 |Pi Name||Pin||Direction||Pin||DE1 Name||HDL Name||Colour
 |-
-|Ground||25||Ground||12||GND||||Black
+|Ground||25||Ground||12||GND||Non||Black
 |-
 |CE0||24||Pi to Tube||01|||GPIO_1(0)||p_spi_ssel||Brown
 |-

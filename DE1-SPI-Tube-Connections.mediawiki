@@ -5,7 +5,7 @@
 |-
 |GND||25||Ground||12||GND||Black
 |-
-|p_spi_ssel||26||Pi to Tube||01|||GPIO_1(0)||Brown
+|p_spi_ssel||24||Pi to Tube||01|||GPIO_1(0)||Brown
 |-
 |p_spi_sck||23||Pi to Tube||02||GPIO_1(1)||Red
 |-

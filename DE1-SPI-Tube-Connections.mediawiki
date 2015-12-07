@@ -19,3 +19,6 @@
 |-
 |GPIO25||22||Tube to Pi||07||GPIO_1(6)||p_rst_b||Purple
 |}
+
+Cable Used:
+http://r.ebay.com/iSr9Ga

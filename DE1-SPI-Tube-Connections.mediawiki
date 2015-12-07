@@ -1,21 +1,21 @@
 {| class="wikitable"
 |+Connections
 |-
-|Pi||Pin||Dir||Pin||DE1||Colour
+|Pi||Pin||Dir||Pin||DE1||HDL||Colour
 |-
-|GND||25||Ground||12||GND||Black
+|Ground||25||Ground||12||GND||||Black
 |-
-|p_spi_ssel||24||Pi to Tube||01|||GPIO_1(0)||Brown
+|CE0||24||Pi to Tube||01|||GPIO_1(0)||p_spi_ssel||Brown
 |-
-|p_spi_sck||23||Pi to Tube||02||GPIO_1(1)||Red
+|CLK||23||Pi to Tube||02||GPIO_1(1)||p_spi_sck||Red
 |-
-|p_spi_mosi||19||Pi to Tube||03||GPIO_1(2)||Orange
+|MOSI||19||Pi to Tube||03||GPIO_1(2)||p_spi_mosi||Orange
 |-
-|p_spi_miso||21||Tube to Pi||04||GPIO_1(3)||Yellow
+|MISO||21||Tube to Pi||04||GPIO_1(3)||p_spi_miso||Yellow
 |-
-|p_irq_b||16||Tube to Pi||05||GPIO_1(4)||Green
+|GPIO23||16||Tube to Pi||05||GPIO_1(4)||p_irq_b||Green
 |-
-|p_nmi_b||18||Tube to Pi||06||GPIO_1(5)||Blue
+|GPIO24||18||Tube to Pi||06||GPIO_1(5)||p_nmi_b||Blue
 |-
-|p_rst_b||22||Tube to Pi||07||GPIO_1(6)||Purple
+|GPIO25||22||Tube to Pi||07||GPIO_1(6)||p_rst_b||Purple
 |}

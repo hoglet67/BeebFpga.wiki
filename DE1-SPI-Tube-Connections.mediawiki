@@ -13,12 +13,14 @@
 |-
 |MISO||21||Tube to Pi||04||GPIO_1(3)||p_spi_miso||Yellow
 |-
-|GPIO23||16||Tube to Pi||05||GPIO_1(4)||p_irq_b||Green
+|GPIO17||11||Tube to Pi||05||GPIO_1(4)||p_irq_b||Green
 |-
-|GPIO24||18||Tube to Pi||06||GPIO_1(5)||p_nmi_b||Blue
+|GPIO12||12||Tube to Pi||06||GPIO_1(5)||p_nmi_b||Blue
 |-
-|GPIO25||22||Tube to Pi||07||GPIO_1(6)||p_rst_b||Purple
+|GPIO07||26||Tube to Pi||07||GPIO_1(6)||p_rst_b||Purple
 |}
+
+The layout is designed to work on any Raspberry Pi and still leave both the UART and the JTAG connections free!
 
 Cable Used:
 http://r.ebay.com/iSr9Ga

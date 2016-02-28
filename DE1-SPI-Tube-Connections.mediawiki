@@ -24,3 +24,5 @@ The layout is designed to work on any Raspberry Pi and still leave both the UART
 
 Cable Used:
 http://r.ebay.com/iSr9Ga
+
+Tube switch is the 4th from the right

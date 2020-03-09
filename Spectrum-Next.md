@@ -36,7 +36,7 @@ These are disabled because of possibile compatability issues with the normal use
 ## Installation
 
 The latest version of the Spectrum Next BeebFpga cores can be found here:
-https://github.com/hoglet67/BeebFpga/tags
+https://github.com/hoglet67/BeebFpga/releases/latest
 
 It contains the following files:
 ```

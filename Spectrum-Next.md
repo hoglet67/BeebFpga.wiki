@@ -108,6 +108,9 @@ It contains the following
 
 See the examples section below for some things to actually try out!
 
+The complete MMFS Command Reference can be found here:
+https://github.com/hoglet67/MMFS/wiki/Command-Reference
+
 ## Basic Operation of the Core
 
 The buttons on the side of the Spec Next are used by the core as follows:

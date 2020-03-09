@@ -212,6 +212,11 @@ These instructions all assume the Master version of the Core is loaded.
 - Press Space
 - Press F0 (Extend-0) to launch
 
+The flight controls are documen here:
+http://www.elitehomepage.org/playguide.htm#A14
+
+The Spec Next keyboard layout is not ideal for this!
+
 ### Music 5000
 
 - *DBOOT 320

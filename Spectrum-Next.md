@@ -199,6 +199,10 @@ These instructions all assume the Master version of the Core is loaded.
 - T
 - Enter
 
+### Pheonix (by Tricky)
+
+- *DBOOT 436
+
 ### Tube Elite
 
 - Enable the Co Processor by pressing the Green DRIVE button

@@ -27,8 +27,21 @@ These are disabled because of possibile compatability issues with the normal use
 The latest version of the Spectrum Next BeebFpga cores can be found here:
 https://github.com/hoglet67/BeebFpga/tags
 
+It contains the following files:
+```
+./cores/AcornMaster/adfs.rom
+./cores/AcornMaster/bbc_master_spec_next.bit
+./cores/AcornMaster/boot.ssd
+./cores/AcornMaster/dfs.rom
+./cores/AcornMaster/edit.rom
+./cores/AcornMaster/launch.bas
+./cores/AcornMaster/owl.rom
+./cores/AcornMaster/view.rom
+./cores/AcornMaster/viewsht.rom
+./cores/AcornModelB/bbc_micro_spec_next.bit
+```
 Follow the normal process to install the core as your extra core:
-- rename the core to CORE001.bit and place in the root directory
+- copy the core .bit file to the SD card root directory, and renamte to CORE001.bit
 - hard reset the Spectrum Next while holding down the C key to launch the Extra Core updater
 - press Y to write the extra core to FLASH
 - hard reset the Spectrum Next
@@ -36,13 +49,13 @@ Follow the normal process to install the core as your extra core:
 
 ## ROMs
 
-Both the BBC Micro (Model B) and BBC Master Core contain 64KB of ROM data included in the .bit file. This is sufficient to provide a runnable system, if all you want to do is to play games.
+Both the BBC Micro (Model B) and BBC Master Core contain 64KB of ROM data included in the .bit file. This is sufficient to provide a runnable system (i.e. OS, Basic and File System). So if all you want to do is to play games, you don't need any additional ROMs.
 
-In the case if the BBC Master Core, this misses out several standard ROMs (DFS, ADFS, Edit, View and View Sheet) and also the Owl Logo ROM. There is a ROM loader Basic program provided in /Cores/AcornMaster that will pre-load the missing ROM images into memory (at the right banks), then switch to the core. Running this program is a convenient way to start a complete BBC Master system.
+In the case if the BBC Master Core, this misses out several standard ROMs (DFS, ADFS, Edit, View and View Sheet) and also the Owl Logo ROM. There is a ROM loader Basic program provided in /Cores/AcornMaster/launch.bas that will pre-load the missing ROM images into memory (at the right banks), then switch to the core. Running this program is a convenient way to start a complete BBC Master system.
 
 ## MMFS SD Card File System
 
-MMFS is a modern SD Card File System, widely used in the Acorn community. It uses an FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and contains a concatenation of disc images.
+MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in the Beeb FPGA Core. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and contains a concatenation of disc images.
 
 There are two limitations to MMFS's use of the SD Card:
 - BEEB.MMB must be one of the first 16 files in the root directory
@@ -56,10 +69,10 @@ However, it is possible to build a SD card that contains both MMFS's BEEB.MMB fi
 - copy the Spec Next distribution files to the SD Card
 - copy the BeebFpga additional core files to the SD Card
 
-Here is a link to a standard BEEB.MMB file containing the Stairway to Hell Gamesarchive of Beeb Games:
+Here is a link to a standard BEEB.MMB file containing the excellent Stairway to Hell games archive:
 https://github.com/hoglet67/Ice40Beeb/releases/download/release_1/BEEB.MMB.zip
 
-## Basic Operation
+## Basic Operation of the Core
 
 The buttons on the side of the Spec Next are used by the core as follows:
 
@@ -131,7 +144,6 @@ The PS/2 Keyboard mapping is the same as other Beeb Fpga implementations, and at
 For example, the Beeb ; key is next to L, and the Beeb : key is just to the right of that.
 
 This can key confusing, but it gives a better experience when playing games (most of the time!)
-
 
 
 

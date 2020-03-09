@@ -10,6 +10,7 @@
 
 ## Overview
 
+[[images/R0000329.jpg]]
 
 The BeebFpga project now includes two cores for the Spectrum Next:
 - a BBC Micro (Model B) core, using the cycle accurate T65 6502 implementation

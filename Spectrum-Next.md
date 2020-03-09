@@ -161,7 +161,7 @@ The mapping is as follows:
 
 This misses out the following Beeb keys:
 - @
-- - and =
+- &#8208; and =
 - ^ and ~
 - / and |
 - [ and {

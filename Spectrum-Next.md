@@ -18,18 +18,19 @@ The BeebFpga project now includes two cores for the Spectrum Next:
 
 These cores include a common set of features:
 - High quality VGA output @ 50Hz
+- Original sRGB SCART output @ 50Hz
 - Membrane and PS/2 Keyboard support
 - Beeb SID support
 - Music 5000 support
 - Internal 4MHz 65C02 Co Processor (for Tube Elite!)
-- VideoNuLA (an extended colour palette, and additiona screen modes)
+- VideoNuLA (an extended colour palette and additional screen modes)
 - MMFS SD Card File System
 
-There are further features in develoment, that are currently disabled in these builds:
+There are further features in develoment that are currently disabled in this release:
 - an ICE 6502/65C02 debugger (uses the ESP Wiki connector as a 115,200 baud serial port)
 - an external Pi Tube Direct Co Processor (uses the Pi Accelerator connector)
 
-These are disabled because of possibile compatability issues with the normal use of the Spectrum Next.
+These are disabled because of possibile compatability issues with the normal use of the Spectrum Next Wifi Module and Pi Accelerator.
 
 ## Installation
 
@@ -49,28 +50,30 @@ It contains the following files:
 ./cores/AcornMaster/viewsht.rom
 ./cores/AcornModelB/bbc_micro_spec_next.bit
 ```
+These should be copied onto your Spec Next SD Card.
+
 Follow the normal process to install the core as your extra core:
-- copy the core .bit file to the SD card root directory, and renamte to CORE001.bit
-- hard reset the Spectrum Next while holding down the C key to launch the Extra Core updater
+- copy the appropriate core .bit file to the SD card root directory, and rename it to CORE001.bit
+- hard reset the Spectrum Next while holding down the C key to launch the Extra Core Updater
 - press Y to write the extra core to FLASH
 - hard reset the Spectrum Next
 - from the Spectrum Basic command line, type reg 16,255 to switch to extra core
 
 ## ROMs
 
-Both the BBC Micro (Model B) and BBC Master Core contain 64KB of ROM data included in the .bit file. This is sufficient to provide a runnable system (i.e. OS, Basic and File System). So if all you want to do is to play games, you don't need any additional ROMs.
+Both the BBC Micro (Model B) and BBC Master Cores contain 64KB of ROM data in the .bit file. This is sufficient to provide a runnable system (i.e. OS, Basic and a SD File System). So if all you want to do is to play games, you don't need any additional ROMs.
 
-In the case if the BBC Master Core, this misses out several standard ROMs (DFS, ADFS, Edit, View and View Sheet) and also the Owl Logo ROM. There is a ROM loader Basic program provided in /Cores/AcornMaster/launch.bas that will pre-load the missing ROM images into memory (at the right banks), then switch to the core. Running this program is a convenient way to start a complete BBC Master system.
+In the case if the BBC Master Core, several standard ROMs (DFS, ADFS, Edit, View and View Sheet) are omitted, as is the Owl Logo ROM. There is a ROM loader Basic program provided in /Cores/AcornMaster/launch.bas that will pre-load these missing ROM images into memory (at the right banks), then switch to the core. Running this program is a convenient way to start a complete BBC Master system.
 
 ## MMFS SD Card File System
 
-MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in the Beeb FPGA Core. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and contains a concatenation of disc images.
+MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in the Beeb FPGA Cores. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and is a concatenation of 511 raw 200KB 80-track disc images.
 
-There are two limitations to MMFS's use of the SD Card:
+There are two limitations with MMFS's use of the SD Card:
 - BEEB.MMB must be one of the first 16 files in the root directory
 - BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
 
-It's recommended that you use a seperate SD card for MMFS.
+For these reasons, it's recommended that you use a seperate SD card for MMFS.
 
 However, it is possible to build a SD card that contains both MMFS's BEEB.MMB file, and the Spec Next distribution, by following these steps:
 - start with freshly formatted SD Card (FAT16 or FAT32)
@@ -87,11 +90,11 @@ The buttons on the side of the Spec Next are used by the core as follows:
 
 A short press on the Red (Reset) button will perform a power-up reset on the Beeb Core. This should recover from any possible program crash.
 
-A long (1s) press on the Red (Reset) button will reconfigure the FPGA back to using the Spec Next core. This saves having to power cycle the system.
+A long (1s) press on the Red (Reset) button will reconfigure the system back to the Spec Next core. This saves having to power cycle.
 
 A short press on the Green (Drive) button will toggle the internal 65C02 Co Processor on/off. Initially it is off. A Control-BREAK is needed after changing this setting. (Control is mapped to the GRAPH key)
 
-A short press on the Yello (NMI) will cycle through four different video output modes:
+A short press on the Yellow (NMI) will cycle through four different video output modes:
 - Mode 0: RGB SCART Video with Composite Sync
 - Mode 1: VGA, using the RGBtoVGA scan doubler for all screen modes
 - Mode 2: VGA, using the Mist scan doubler for all screen modes
@@ -99,9 +102,9 @@ A short press on the Yello (NMI) will cycle through four different video output 
 
 All of these use the VGA connector; HDMI may be supported in a future release.
 
-Rge RGB SCART mode is identical to an original BBC Micro.
+The RGB SCART mode is identical to an original BBC Micro. It requires a VGA to SCART cable, and a television woth an RGB capable SCART input.
 
-The VGA modes are all 50Hz, so your VGA monitor must support 50Hz for this to work (many don't).
+The VGA modes are all 50Hz, so your VGA monitor must support 50Hz for this to work (many don't). I personally use a HP LP2065 monitor, which is excellent. Depending on the monitor, you may need to play around with the monitor's CLOCK and PHASE settings to get a good looking image.
 
 The default video mode when the core starts is always mode 3.
 
@@ -142,9 +145,9 @@ This misses out the following Beeb keys:
 - _ and £
 - / and ?
 
-To access these, it's necessary to use the Spec Next SYMBOL SHIFT as a modifier, which operates exactly as it does in the Spec Next core. For example, = is mapped to SYMBOL SHIFT + L. i.e. just look for the key cap with the symbol character you need.
+To access these, it's necessary to use the Spec Next SYMBOL SHIFT as a modifier, which operates exactly as it does in the Spec Next core. For example, SYMBOL SHIFT + L should give you =. i.e. just look for the key cap with the symbol character you need.
 
-Finally, the EXTEND key is also used as a modifier, to access the 10 red BBC function keys. For example, F1 is Extend + 1.
+Finally, the EXTEND key is also used as a modifier to access the 10 red BBC function keys. For example, F1 is Extend + 1.
 
 ## PS/2 Keyboard Mapping
 
@@ -152,19 +155,15 @@ The PS/2 Keyboard mapping is the same as other Beeb Fpga implementations, and at
 
 For example, the Beeb ; key is next to L, and the Beeb : key is just to the right of that.
 
-This can key confusing, but it gives a better experience when playing games (most of the time!)
+This can be confusing at first, but it gives a better experience when playing games (most of the time!)
 
+## Examples
 
+TODO: provide some basic instructions for the following
 
-
-
-
-
-
-
-
-
-
-
-
-
+* Planetoids
+* Rocket Raid
+* Tube Elite
+* Video NuLA Demo
+* Beeb SID
+* Music 5000

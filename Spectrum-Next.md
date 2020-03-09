@@ -106,10 +106,7 @@ It contains the following
 - Disk 371-377: Video NulA Demo Disks (gallery, games, etc)
 - Disk 400-437: Retro Software Games
 
-
-https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
-
-https://github.com/hoglet67/Ice40Beeb/releases/download/release_1/BEEB.MMB.zip
+See the examples section below for some things to actually try out!
 
 ## Basic Operation of the Core
 
@@ -186,11 +183,51 @@ This can be confusing at first, but it gives a better experience when playing ga
 
 ## Examples
 
-TODO: provide some basic instructions for the following
+These instructions all assume the Master version of the Core is loaded.
 
-* Planetoids
-* Rocket Raid
-* Tube Elite
-* Video NuLA Demo
-* Beeb SID
-* Music 5000
+### Planetoids
+
+- Shift-BREAK to boot STH Menu
+- 43
+- E
+- Enter
+
+### Rocket Raid
+
+- Shift-BREAK to boot STH Menu
+- 47
+- T
+- Enter
+
+### Tube Elite
+
+- Enable the Co Processor by pressing the Green DRIVE button
+- Control Break (Control = GRAPH key)
+- *DIN 45
+- *TUBEELT
+- Press Space
+- Press F0 (Extend-0) to launch
+
+### Music 5000
+
+- *DBOOT 320
+- *DBOOT 320
+- Use Up/Down/Enter to select "Load program"
+- enter filename: ppach
+- Enter to "Run program"
+
+Other music files on this disc are:
+- concert
+- pavane
+- ppach
+- jukebox
+
+After pressing Escape, F0 (Extend-0) will return to the menu.
+
+### Beeb SID
+
+- *UNPLUG 9
+- Control BREAK
+- *DBOOT 305
+( or any disk from 301 to 315)
+

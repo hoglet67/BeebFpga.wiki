@@ -7,6 +7,7 @@
 * [Basic Operation](#basic-operation)
 * [Membrane Keyboard Mapping](#membrane-keyboard-mapping)
 * [PS/2 Keyboard Mapping](#ps2-keyboard-mapping)
+* [Examples][#examples)
 
 ## Overview
 

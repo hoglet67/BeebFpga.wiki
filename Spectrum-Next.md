@@ -215,8 +215,11 @@ These instructions all assume the Master version of the Core is loaded.
 - Press Space
 - Press F0 (Extend-0) to launch
 
-The flight controls are documen here:
+The flight controls are documented here:
 http://www.elitehomepage.org/playguide.htm#A14
+
+And here's a scan of the original "Space Trader's Flight Training Manual":
+https://openretro.org/file/37a540d376344ac9add72431ecf70ab46dfb7fe4
 
 The Spec Next keyboard layout is not ideal for this!
 

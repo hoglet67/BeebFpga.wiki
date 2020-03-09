@@ -20,7 +20,7 @@ The BeebFpga project now includes two cores for the Spectrum Next:
 These cores include a common set of features:
 - High quality VGA output @ 50Hz
 - Original sRGB SCART output @ 50Hz
-- Membrane and PS/2 Keyboard support
+- Membrane Keyboard support
 - Beeb SID support
 - Music 5000 support
 - Internal 4MHz 65C02 Co Processor (for Tube Elite!)
@@ -32,6 +32,10 @@ There are further features in develoment that are currently disabled in this rel
 - an external Pi Tube Direct Co Processor (uses the Pi Accelerator connector)
 
 These are disabled because of possibile compatability issues with the normal use of the Spectrum Next Wifi Module and Pi Accelerator.
+
+## Known Issues
+
+- The PS/2 Keyboard does not work in this release
 
 ## Installation
 

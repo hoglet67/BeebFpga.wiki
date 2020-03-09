@@ -87,7 +87,28 @@ However, it is possible to build a SD card that contains both MMFS's BEEB.MMB fi
 - copy the Spec Next distribution files to the SD Card
 - copy the BeebFpga additional core files to the SD Card
 
-Here is a link to a standard BEEB.MMB file containing the excellent Stairway to Hell games archive:
+Here is a link to a standard BEEB.MMB file:
+https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
+
+It contains the following
+- Disk 0: Stairway to Hell Archive MENU
+- Disk 1: Beeb FPGA Support Disk
+- Disk 2: MMFS 1.44 ROM images
+- Disk 3: Klaus Dormann 6502 Test Suite
+- Disk 4: Bruce Clark BCD Test Suite
+- Disks 20-252: Stairway to Hell Archive Disks
+- Disk 299: 6502 Co Processor Life
+- Disks 301-315: Beeb SID Demos
+- Disk 320: Music 5000 System Disk
+- Disks 323-352: Music 5000 Compilation Disks
+- Disk 360: Bad Apple
+- Disk 370: Video NulA System Disk
+- Disk 371-377: Video NulA Demo Disks (gallery, games, etc)
+- Disk 400-437: Retro Software Games
+
+
+https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
+
 https://github.com/hoglet67/Ice40Beeb/releases/download/release_1/BEEB.MMB.zip
 
 ## Basic Operation of the Core

@@ -1,6 +1,7 @@
 ## Contents
 
 * [Overview](#overview)
+* [Known Issues](#known-issues)
 * [Installation](#installation)
 * [ROMs](#roms)
 * [MMFS SD Card File System](#mmfs-sd-card-file-system)

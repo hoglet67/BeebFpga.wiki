@@ -18,10 +18,10 @@ This page has been updated to reflect the Beta 2 release, which will be released
 The old version of this page, covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
 
 The Beta 2 release adds the following features:
-* PS/2 Keyboard support. The PS/2 Keyboard should now work properly in this release. Both the Membrane and PS/2 keyboards are active at the same time, so no configuration is required.
-* Extended configuration options. As more options are now available, a set of ten Config keys combinations been added. These are referred to as Config-0 through to Config-9. See [Basic Operation](#basic-operation) for a description of the config keys.
+* PS/2 Keyboard support. Both the Membrane and PS/2 keyboards are active at the same time, so no configuration is required. If a PS/2 mouse is plugged into the PS/2 port, it should be ignored.
+* Extended configuration options. As more configuration options are now available, a ten virtual config keys have been added. These are referred to as Config-0 through to Config-9. See [Basic Operation](#basic-operation) for a description of the config keys.
 * HDMI video output is now enabled, in parallel with VGA output.
-* HDMI audio output is now enabled, though the quality is not great because of resampling to 48KHz.
+* HDMI audio output is now enabled, though the quality is not great because of resampling to 32KHz.
  
 ## Overview
 
@@ -127,56 +127,56 @@ https://github.com/hoglet67/MMFS/wiki/Command-Reference
 
 ## Basic Operation of the Core
 
-As there are several configurable options (especially for the video output format), a set of ten config key combinations been added. These are referred to as Config-0 through to Config-9
+As there are several user configurable options (especially for the video output format), a set of ten virtual config key s been added. These are referred to as Config-0 through to Config-9.
 
-On the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a config key. For example, Config-1 is bound to Yellow NMI + 1.
+On the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a particular config key. For example, Config-1 is bound to Yellow NMI + 1.
 
-On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
+On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
+
+These configuration options are not currently persistent. So each time the core is re-loaded, they will need to be set again. A future release will likely improve this.
 
 ### Video Output Mode:
 
 The video output mode can be selected with:
-* Config-1 - Video mode 1: RGB SCART with Composite Sync. 
+* Config-1 - Video mode 1: RGB SCART with Composite Sync (15.625KHz)
 * Config-2 - Video mode 2: HDMI/VGA, using the RGBtoVGA scan doubler for Modes 0-6 and native VGA output for Mode 7 (default)
 * Config-3 - Video mode 3: HDMI/VGA, using the Mist scan doubler for all screen modes
 * Config-4 - Video mode 4: HDMI/VGA, using the Mist scan doubler for Modes 0-6, and native VGA output for Mode 7
 
-Some comments on the various video related options:
-
-The RGB SCART mode is identical to an original BBC Micro. It requires a VGA to SCART cable, and a television woth an RGB capable SCART input.
+The RGB SCART mode is identical to an original BBC Micro. It requires a VGA to SCART cable, and a television with an RGB capable SCART input. This mode will result in a blank screen on most VGA monitors.
 
 The HDMI/VGA modes are all 50Hz, so your TV/Monitor must support 50Hz for this to work.
 
 (For VGA I personally use a HP LP2065 monitor, which is excellent. Depending on the monitor, you may need to play around with the monitor's CLOCK and PHASE settings to get a good looking image.)
 
-The recommended mode, especially for HDMI, is video mode 2. This uses 720x576p HDTV timings, with a 27MHz pixel clock. Scanline doubling and Scanline retiming is used to adapts the Beeb's video timings to 27MHz.
+The recommended mode, especially for HDMI, is video mode 2. This uses 720x576p HDTV timings, with a 27MHz pixel clock. Scanline doubling and scanline retiming is used to adapt the Beeb's video timings to 27MHz.
+
+Video Modes 3 and 4 use different pixel clocks (24MHz/32MHz), which may give a better image on some VGA monitors.
 
 ### Additional HDMI options:
 
-There is user control over the HDMI stream:
+In addition to the main video mode, certain aspects of the HDMI stream can be adjusted:
 
-* Config-5 - HDMI audio/metadata on/off (default is on)
+* Config-5 - HDMI audio/metadata on/off (default is on, off may be better for a DVI monitor)
 * Config-6 - HDMI aspect: auto (default)
 * Config-7 - HDMI aspect: 4:3
 * Config-8 - HDMI aspect: 16:9
 
-Whilst older DVI-1 monitors are electrically compatible with HDMI, the presence of HDMI audio and metadata can prevent the video signal from being accepted. Config-5 turns off HDMI audio and metadata, improving compatibility.
+Whilst older DVI-1 monitors are electrically compatible with HDMI, the presence of HDMI audio and metadata can prevent the video signal from being accepted. Config-5 turns off HDMI all audio and metadata, improving compatibility.
 
-There is also user control over the aspect ratio that is signalled to the monitor.
-
-The default behaviour (Config-6) is to select a 4:3 aspect ratio in Mode 0-6 and a 16:9 aspect ratio on Mode 7. This is done to avoid Mode 7 looking overly narrow, as it's only 480 pixels wide, compared to 640 in Mode 0-6.
+The signaled aspect ratio can also be adjusted by the user. The default behaviour (Config-6) is to select a 4:3 aspect ratio in Mode 0-6 and a 16:9 aspect ratio on Mode 7. This is done to avoid Mode 7 looking overly narrow, as it's only 480 pixels wide, compared to 640 in Mode 0-6.
 
 Alternatively, you can select Config-7 for a fixed 4:3 aspect ratio, and Config-8 for a 16:9 aspect ratio.
 
-Most TVs allow the "program" aspect ratio to be overridded, so it you want to use the auto setting, you need to check that the TV is also set to "auto" (sometimes called "original").
+It's important to note that changing the aspect ratio doesn't actually change the video content of the image in any way. It's just signalling to the TV how the source wants the "program" to be displayed.  Most TVs allow the "program" aspect ratio to be overridden (i.e. ignored), so do check that the Aspect Ratio on TV is also set to "auto" or "original".
 
 ### Miscellaneous options:
 
-There are two further config keys:
+There are two further configuration options:
 
-* Config-9 - Internal 65C02 Co Processor on/off (default is off). A Control-BREAK is needed after changing this setting
+* Config-9 - Internal 65C02 Co Processor on/off. The default is off. A Control-BREAK is needed after changing this setting.
 
-* Config-0 - Video debug on/off (default is off). All this does is to add 1-pixel wide green border to the image, so you can determine whether the TV is overscanning or not. Many TVs (especially LG) will overscan 576p video.
+* Config-0 - Video debug on/off. The default is off. All this does is add 1-pixel wide green border to the image, so you can determine whether the TV is overscanning or not. Many TVs (especially LG) will overscan 576p video.
 
 ### Green Button
 
@@ -184,11 +184,11 @@ The green button on the Spec Next is no longer used.
 
 ### Red Button
 
-The red button on the Spec Next acts as follows:
-* A short press on the Red (Reset) button will perform a power-up reset on the Beeb Core. This should recover from any possible program crash.
-* A long (1s) press on the Red (Reset) button will reconfigure the system back to the Spec Next core. This saves having to power cycle.
+A short press on the Red (Reset) button will perform a power-up reset on the Beeb Core. This should recover from any possible program crash.
 
-(This is not available on the PS/2 keyboard)
+A long (1s) press on the Red (Reset) button will reconfigure the system back to the Spec Next core. This saves having to power cycle.
+
+(This feature is not currently available on the PS/2 keyboard)
 
 ## Membrane Keyboard Mapping
 
@@ -231,7 +231,7 @@ To access these, it's necessary to use the Spec Next SYMBOL SHIFT as a modifier,
 
 The EXTEND key is also used as a modifier to access the 10 red BBC function keys. For example, F1 is Extend + 1.
 
-Finally, on the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a Config key. For example, Config-1 is bound to Yellow NMI + 1.
+Finally, on the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a particular config key. For example, Config-1 is bound to Yellow NMI + 1.
 
 See [Basic Operation](#basic-operation) for a description of the config keys.
 
@@ -243,7 +243,7 @@ For example, the Beeb ; key is next to L, and the Beeb : key is just to the righ
 
 This can be confusing at first, but it gives a better experience when playing games (most of the time!)
 
-On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a Config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
+On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
 
 See [Basic Operation](#basic-operation) for a description of the config keys.
 

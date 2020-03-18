@@ -1,5 +1,6 @@
 ## Contents
 
+* [Important: Changes for Beta 2](#important-changes-for-beta-2)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
 * [Installation](#installation)
@@ -10,6 +11,18 @@
 * [PS/2 Keyboard Mapping](#ps2-keyboard-mapping)
 * [Examples](#examples)
 
+## Important: Changes for Beta 2
+
+This page has been updated to reflect the Beta 2 release, which will be released shortly.
+
+The old version of this page, covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
+
+The Beta 2 release adds three features:
+* PS/2 Keyboard support. The PS/2 Keyboard should now work properly in this release. Both the Membrane and PS/2 keyboards are active at the same time, so no configuration is required.
+* Extended configuration options. As more options are now available, a set of ten Config keys combinations been added. These are referred to as Config-0 through to Config-9. See [Basic Operation](#basic-operation) for a description of the config keys.
+* HDMI video output is now enabled, in parallel with VGA output.
+* HDMI audio output is now enabled, though the quality is not great because of resampling to 48KHz.
+ 
 ## Overview
 
 [[images/R0000329.jpg]]
@@ -20,8 +33,9 @@ The BeebFpga project now includes two cores for the Spectrum Next:
 
 These cores include a common set of features:
 - High quality VGA output @ 50Hz
+- High quality HDMI output @ 50Hz
 - Original sRGB SCART output @ 50Hz
-- Membrane Keyboard support
+- Membrane and PS/2 Keyboard support
 - Beeb SID support
 - Music 5000 support
 - Internal 4MHz 65C02 Co Processor (for Tube Elite!)
@@ -36,7 +50,7 @@ These are disabled because of possibile compatability issues with the normal use
 
 ## Known Issues
 
-- The PS/2 Keyboard does not work in this release
+- There are currently no known issues with the Beta 2 release
 
 ## Installation
 
@@ -113,27 +127,68 @@ https://github.com/hoglet67/MMFS/wiki/Command-Reference
 
 ## Basic Operation of the Core
 
-The buttons on the side of the Spec Next are used by the core as follows:
+As there are several configurable options (especially for the video output format), a set of ten config key combinations been added. These are referred to as Config-0 through to Config-9
 
-A short press on the Red (Reset) button will perform a power-up reset on the Beeb Core. This should recover from any possible program crash.
+On the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a config key. For example, Config-1 is bound to Yellow NMI + 1.
 
-A long (1s) press on the Red (Reset) button will reconfigure the system back to the Spec Next core. This saves having to power cycle.
+On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
 
-A short press on the Green (Drive) button will toggle the internal 65C02 Co Processor on/off. Initially it is off. A Control-BREAK is needed after changing this setting. (Control is mapped to the GRAPH key)
+### Video Output Mode:
 
-A short press on the Yellow (NMI) will cycle through four different video output modes:
-- Mode 0: RGB SCART Video with Composite Sync
-- Mode 1: VGA, using the RGBtoVGA scan doubler for all screen modes
-- Mode 2: VGA, using the Mist scan doubler for all screen modes
-- Mode 3: VGA, using the Mist scan doubler for Modes 0-6, and native VGA output for Mode 7
+The video output mode can be selected with:
+* Config-1 - Video mode 1: RGB SCART with Composite Sync. 
+* Config-2 - Video mode 2: HDMI/VGA, using the RGBtoVGA scan doubler for Modes 0-6 and native VGA output for Mode 7 (default)
+* Config-3 - Video mode 3: HDMI/VGA, using the Mist scan doubler for all screen modes
+* Config-4 - Video mode 4: HDMI/VGA, using the Mist scan doubler for Modes 0-6, and native VGA output for Mode 7
 
-All of these use the VGA connector; HDMI may be supported in a future release.
+Some comments on the various video related options:
 
 The RGB SCART mode is identical to an original BBC Micro. It requires a VGA to SCART cable, and a television woth an RGB capable SCART input.
 
-The VGA modes are all 50Hz, so your VGA monitor must support 50Hz for this to work (many don't). I personally use a HP LP2065 monitor, which is excellent. Depending on the monitor, you may need to play around with the monitor's CLOCK and PHASE settings to get a good looking image.
+The HDMI/VGA modes are all 50Hz, so your TV/Monitor must support 50Hz for this to work.
 
-The default video mode when the core starts is always mode 3.
+(For VGA I personally use a HP LP2065 monitor, which is excellent. Depending on the monitor, you may need to play around with the monitor's CLOCK and PHASE settings to get a good looking image.)
+
+The recommended mode, especially for HDMI, is video mode 2. This uses 720x576p HDTV timings, with a 27MHz pixel clock. Scanline doubling and Scanline retiming is used to adapts the Beeb's video timings to 27MHz.
+
+### Additional HDMI options:
+
+There is user control over the HDMI stream:
+
+* Config-5 - HDMI audio/metadata on/off (default is on)
+* Config-6 - HDMI aspect: auto (default)
+* Config-7 - HDMI aspect: 4:3
+* Config-8 - HDMI aspect: 16:9
+
+Whilst older DVI-1 monitors are electrically compatible with HDMI, the presence of HDMI audio and metadata can prevent the video signal from being accepted. Config-5 turns off HDMI audio and metadata, improving compatibility.
+
+There is also user control over the aspect ratio that is signalled to the monitor.
+
+The default behaviour (Config-6) is to select a 4:3 aspect ratio in Mode 0-6 and a 16:9 aspect ratio on Mode 7. This is done to avoid Mode 7 looking overly narrow, as it's only 480 pixels wide, compared to 640 in Mode 0-6.
+
+Alternatively, you can select Config-7 for a fixed 4:3 aspect ratio, and Config-8 for a 16:9 aspect ratio.
+
+Most TVs allow the "program" aspect ratio to be overridded, so it you want to use the auto setting, you need to check that the TV is also set to "auto" (sometimes called "original").
+
+### Miscellaneous options:
+
+There are two further config keys:
+
+* Config-9 - Internal 65C02 Co Processor on/off (default is off). A Control-BREAK is needed after changing this setting
+
+* Config-0 - Video debug on/off (default is off). All this does is to add 1-pixel wide green border to the image, so you can determine whether the TV is overscanning or not. Many TVs (especially LG) will overscan 576p video.
+
+### Green Button
+
+The green button on the Spec Next is no longer used.
+
+### Red Button
+
+The red button on the Spec Next acts as follows:
+* A short press on the Red (Reset) button will perform a power-up reset on the Beeb Core. This should recover from any possible program crash.
+* A long (1s) press on the Red (Reset) button will reconfigure the system back to the Spec Next core. This saves having to power cycle.
+
+(This is not available on the PS/2 keyboard)
 
 ## Membrane Keyboard Mapping
 
@@ -174,7 +229,11 @@ This misses out the following Beeb keys:
 
 To access these, it's necessary to use the Spec Next SYMBOL SHIFT as a modifier, which operates exactly as it does in the Spec Next core. For example, SYMBOL SHIFT + L should give you =. i.e. just look for the key cap with the symbol character you need.
 
-Finally, the EXTEND key is also used as a modifier to access the 10 red BBC function keys. For example, F1 is Extend + 1.
+The EXTEND key is also used as a modifier to access the 10 red BBC function keys. For example, F1 is Extend + 1.
+
+Finally, on the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a Config key. For example, Config-1 is bound to Yellow NMI + 1.
+
+See [Basic Operation](#basic-operation) for a description of the config keys.
 
 ## PS/2 Keyboard Mapping
 
@@ -183,6 +242,10 @@ The PS/2 Keyboard mapping is the same as other Beeb Fpga implementations, and at
 For example, the Beeb ; key is next to L, and the Beeb : key is just to the right of that.
 
 This can be confusing at first, but it gives a better experience when playing games (most of the time!)
+
+On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a Config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
+
+See [Basic Operation](#basic-operation) for a description of the config keys.
 
 ## Examples
 

@@ -17,7 +17,7 @@ This page has been updated to reflect the Beta 2 release, which will be released
 
 The old version of this page, covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
 
-The Beta 2 release adds three features:
+The Beta 2 release adds the following features:
 * PS/2 Keyboard support. The PS/2 Keyboard should now work properly in this release. Both the Membrane and PS/2 keyboards are active at the same time, so no configuration is required.
 * Extended configuration options. As more options are now available, a set of ten Config keys combinations been added. These are referred to as Config-0 through to Config-9. See [Basic Operation](#basic-operation) for a description of the config keys.
 * HDMI video output is now enabled, in parallel with VGA output.

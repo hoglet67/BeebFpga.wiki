@@ -126,7 +126,7 @@ See the examples section below for some things to actually try out!
 The complete MMFS Command Reference can be found here:
 https://github.com/hoglet67/MMFS/wiki/Command-Reference
 
-## Basic Operation of the Core
+## Basic Operation
 
 As there are several user configurable options (especially for the video output format), a set of ten virtual config key s been added. These are referred to as Config-0 through to Config-9.
 

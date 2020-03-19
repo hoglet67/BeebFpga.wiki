@@ -240,7 +240,7 @@ See [Basic Operation](#basic-operation) for a description of the config keys.
 
 The PS/2 Keyboard mapping is the same as other Beeb Fpga implementations, and attempts to map keys by physical position. 
 
-For example, the Beeb ; key is next to L, and the Beeb : key is just to the right of that.
+For example, the Beeb ; key is next to L, and the Beeb : key is just to the right of that, just like they are on a real Beeb keyboard.
 
 This can be confusing at first, but it gives a better experience when playing games (most of the time!)
 

@@ -52,7 +52,7 @@ These are disabled because of possibile compatability issues with the normal use
 ## Known Issues
 
 - The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz without any interpolation/decimation. This may be addressed in a future release.
-- When connected to a DVI monitor (using a HDMI to DVI cable), a 2px wide purple bar is visible on the left. This is the HDMI Video Guard Band, which should be disabled in DVI mode. This will be fixed in the next release.
+- When connected to a DVI monitor (using a HDMI to DVI cable), a 2px wide purple bar may be visible on the left. This is the HDMI Video Guard Band, which should be disabled in DVI mode. This will be fixed in the next release.
 
 ## Installation
 

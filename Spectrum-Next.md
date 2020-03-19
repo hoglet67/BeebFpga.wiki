@@ -94,7 +94,7 @@ There are two limitations with MMFS's use of the SD Card:
 - BEEB.MMB must be one of the first 16 files in the root directory
 - BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
 
-For these reasons, it's recommended that you use a seperate SD card for MMFS.
+For these reasons, it's one option is to use a seperate SD card for MMFS, and hot swap the card once over once the Beeb core has booted. (Ctrl-BREAK must then be pressed).
 
 However, it is possible to build a SD card that contains both MMFS's BEEB.MMB file, and the Spec Next distribution, by following these steps:
 - start with freshly formatted SD Card (FAT16 or FAT32)

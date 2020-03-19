@@ -247,6 +247,15 @@ On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a particula
 
 See [Basic Operation](#basic-operation) for a description of the config keys.
 
+Other notable Beeb keys are:
+
+| PS/2 Key | Beeb Key |
+|---------------|----------|
+| F12 | BREAK |
+| Esc | ESCAPE |
+| End | COPY |
+| Backspace | DELETE |
+
 ## Examples
 
 These instructions all assume the Master version of the Core is loaded.

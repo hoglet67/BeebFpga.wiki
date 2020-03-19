@@ -259,7 +259,7 @@ Other notable Beeb keys are:
 
 ## Examples
 
-These instructions all assume the Master version of the Core is loaded.
+These instructions all assume the Master version of the Core is loaded, and the membrane keyboard is being used.
 
 ### Planetoids
 
@@ -281,7 +281,7 @@ These instructions all assume the Master version of the Core is loaded.
 
 ### Tube Elite
 
-- Enable the Co Processor by pressing Config-9 (see See [Basic Operation](#basic-operation) above)
+- Enable the Co Processor by pressing Config-9 (Yellow + 9)
 - Control Break (Control = GRAPH key)
 - *DIN 45
 - *TUBEELT

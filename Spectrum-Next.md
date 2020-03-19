@@ -51,7 +51,7 @@ These are disabled because of possibile compatability issues with the normal use
 
 ## Known Issues
 
-- The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz with out any interpolation/decimation. This may be addressed in a future release.
+- The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz without any interpolation/decimation. This may be addressed in a future release.
 
 ## Installation
 

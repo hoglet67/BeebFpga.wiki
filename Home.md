@@ -2,11 +2,12 @@ Welcome to the BeebFpga wiki!
 
 This project is based on a core originally developed by Mike Sterling [here](http://www.mike-stirling.com/retro-fpga/bbc-micro-on-an-fpga/).
 
-It currently runs on two platforms either the:
+It currently runs on three platforms either the:
 [Gadget Factory Papilio Duo](http://store.gadgetfactory.net/papilio-duo-512k-sram-arduino-compatible-fpga-dev-board/) with the Classic Computing Shield.
 
-or the [Altera Tetasic DE1](http://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=53&No=83)
+the [Altera Tetasic DE1](http://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=53&No=83)
 
+or the Spectrum Next
 
 DE1 Notes:
 Slide Switch Settings

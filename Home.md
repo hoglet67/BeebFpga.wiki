@@ -10,14 +10,15 @@ or the [Altera Tetasic DE1](http://www.terasic.com.tw/cgi-bin/page/archive.pl?La
 
 DE1 Notes:
 Slide Switch Settings
-*    SW0    Startup Video Mode
-*    SW1    Startup Video Mode
-*    SW2    Startup Video Mode
-*    SW3
-*    SW4
-*    SW5
-*    SW6    Enable Second Processor
-*    SW7    VGA/ sRGB
-*    SW8    Choose Scan Doubler
-*    SW9    Up: BBC Micro Down: BBC Master
+The key switches are as follows:
+* SW9 - down BBC B, up Master 128
+* SW8 - down Mist Scan Doubler for VGA, up RGBtoVGA Scan Doubler for VGA
+* SW7 - down 15.875KHz sRGB; up 31.5KHz VGA
+* SW6 - unused
+* SW5 - unused
+* SW4 - BBC B DIP 4
+* SW3 - BBC B DIP 3
+* SW2 - BBC B DIP 2 - Screen Mode
+* SW1 - BBC B DIP 1 - Screen Mode
+* SW0 - BBC B DIP 0 - Screen Mode
  

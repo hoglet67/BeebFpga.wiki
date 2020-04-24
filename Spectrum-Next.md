@@ -13,7 +13,7 @@
 
 ## Important: Changes for Beta 3
 
-This page has been updated to reflect the Beta 2 release, which is now available here:
+This page has been updated to reflect the Beta 3 release, which is now available here:
 https://github.com/hoglet67/BeebFpga/releases/latest
 
 An old version of this page covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)

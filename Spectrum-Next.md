@@ -1,6 +1,6 @@
 ## Contents
 
-* [Important: Changes for Beta 2](#important-changes-for-beta-2)
+* [Important: Changes for Beta 3](#important-changes-for-beta-3)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
 * [Installation](#installation)
@@ -11,19 +11,25 @@
 * [PS/2 Keyboard Mapping](#ps2-keyboard-mapping)
 * [Examples](#examples)
 
-## Important: Changes for Beta 2
+## Important: Changes for Beta 3
 
 This page has been updated to reflect the Beta 2 release, which is now available here:
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-The old version of this page, covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
+An old version of this page covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
 
-The Beta 2 release adds the following features:
-* PS/2 Keyboard support. Both the Membrane and PS/2 keyboards are active at the same time, so no configuration is required. If a PS/2 mouse is plugged into the PS/2 port, it should be ignored.
-* Extended configuration options. As more configuration options are now available, a ten virtual config keys have been added. These are referred to as Config-0 through to Config-9. See [Basic Operation](#basic-operation) for a description of the config keys.
-* HDMI video output is now enabled, in parallel with VGA output.
-* HDMI audio output is now enabled, though the quality is not great because of resampling to 32KHz.
- 
+An old version of this page covering the Beta 2 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/e63afb7071fd38a08009459d3bdc0f8e8bc005aa)
+
+The Beta 3 release adds the following features:
+* Compatible with Spec Next Multi Core loader
+* Add support for joystick
+* Add emulation of  AMX Mouse
+* Add 2nd 6522 for MMFS at &FE80 (this avoids a clash with the mouse)
+* DVI mode now uses 720x540 (which scales better to 1080p)
+* DVI mode no longer uses video guard band (this is a bug fix)
+
+Note: No attempt has yet been made to integrate these cores with the standard Spec Next configuration files. So you may need to change the video mode when the core is started. The core defaults to "Video Mode 2 (HDMI/VGA)", which some VGA monitors will struggle with. See the [Basic Operation](#basic-operation) section below for more details.
+
 ## Overview
 
 [[images/R0000329.jpg]]
@@ -36,11 +42,13 @@ These cores include a common set of features:
 - High quality VGA output @ 50Hz
 - High quality HDMI output @ 50Hz
 - Original sRGB SCART output @ 50Hz
-- Membrane and PS/2 Keyboard support
+- Membrane Keyboard support
+- Dual Joystick support
+- Mouse support
 - Beeb SID support
 - Music 5000 support
 - Internal 4MHz 65C02 Co Processor (for Tube Elite!)
-- VideoNuLA (an extended colour palette and additional screen modes)
+- VideoNuLA (an extended colour palette, and additiona screen modes)
 - MMFS SD Card File System
 
 There are further features in develoment that are currently disabled in this release:
@@ -52,7 +60,7 @@ These are disabled because of possibile compatability issues with the normal use
 ## Known Issues
 
 - The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz without any interpolation/decimation. This may be addressed in a future release.
-- When connected to a DVI monitor (using a HDMI to DVI cable), a 2px wide purple bar may be visible on the left. This is the HDMI Video Guard Band, which should be disabled in DVI mode. This will be fixed in the next release.
+- No attempt has yet been made to integrate with the Spec Next configuration system.
 
 ## Installation
 
@@ -61,25 +69,29 @@ https://github.com/hoglet67/BeebFpga/releases/latest
 
 It contains the following files:
 ```
-./cores/AcornMaster/adfs.rom
-./cores/AcornMaster/bbc_master_spec_next.bit
-./cores/AcornMaster/boot.ssd
-./cores/AcornMaster/dfs.rom
-./cores/AcornMaster/edit.rom
-./cores/AcornMaster/launch.bas
-./cores/AcornMaster/owl.rom
-./cores/AcornMaster/view.rom
-./cores/AcornMaster/viewsht.rom
-./cores/AcornModelB/bbc_micro_spec_next.bit
+./machines/bbcmaster/adfs.rom
+./machines/bbcmaster/basic4.rom
+./machines/bbcmaster/core.bit
+./machines/bbcmaster/core.cfg
+./machines/bbcmaster/dfs.rom
+./machines/bbcmaster/edit.rom
+./machines/bbcmaster/mammfs2.rom
+./machines/bbcmaster/mos.rom
+./machines/bbcmaster/owl.rom
+./machines/bbcmaster/terminal.rom
+./machines/bbcmaster/view.rom
+./machines/bbcmaster/viewsht.rom
+./machines/bbcmodelb/basic2.rom
+./machines/bbcmodelb/blank.rom
+./machines/bbcmodelb/core.bit
+./machines/bbcmodelb/core.cfg
+./machines/bbcmodelb/os12.rom
+./machines/bbcmodelb/rammas6.rom
+./machines/bbcmodelb/swmmfs2.rom
 ```
 These should be copied onto your Spec Next SD Card.
 
-Follow the normal process to install the core as your extra core:
-- copy the appropriate core .bit file to the SD card root directory, and rename it to CORE001.bit
-- hard reset the Spectrum Next while holding down the C key to launch the Extra Core Updater
-- press Y to write the extra core to FLASH
-- hard reset the Spectrum Next
-- from the Spectrum Basic command line, type reg 16,255 to switch to extra core
+When you start the Spectrum Next, press "C" to launch the Extra Core Updater, and follow the on-screen instructions. If you have installed the files correctly, you should find "Acorn BBC Master" and "Acorn Model B" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
 
 ## ROMs
 

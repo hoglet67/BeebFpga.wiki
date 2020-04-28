@@ -13,10 +13,10 @@
 
 ## Important: Changes for Beta 3
 
-Important: Beta 3 of the BBC Cores requires version v1.27 or above of TBBLUE.FW (“the firmware”).
-
 This page has been updated to reflect the Beta 3 release, which is now available here:
 https://github.com/hoglet67/BeebFpga/releases/latest
+
+Important: The Beta 3 release requires version v1.27 or above of TBBLUE.FW (“the firmware”).
 
 An old version of this page covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
 

@@ -334,3 +334,8 @@ After pressing Escape, F0 (Extend-0) will return to the menu.
 - *DBOOT 305
 ( or any disk from 301 to 315)
 
+### VideoNuLA Gallery 1/2
+
+- *UNPLUG 9
+- Control BREAK
+- *DBOOT 371 or *DBOOT 372

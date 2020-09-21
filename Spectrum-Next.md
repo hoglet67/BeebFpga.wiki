@@ -388,10 +388,8 @@ cmos0B = 63 ; ADFS startup options, keyboard settings, floppy params
 cmos0C = 20 ; Keyboard auto-repeat delay
 cmos0D = 08 ; Keyboard auto-repeat rate
 cmos0E = 0A ; Printer ignore character
-cmos0F = 2D ; Default printer type, serial baud rate, ignore status and TUBE sel
-ect
-cmos10 = 80 ; Default serial data format, auto boot option, int/ext TUBE, bell a
-mplitude
+cmos0F = 2D ; Default printer type, serial baud rate, ignore status and TUBE select
+cmos10 = 80 ; Default serial data format, auto boot option, int/ext TUBE, bell amplitude
 
 ; ROM CRCs, for checking during boot
 

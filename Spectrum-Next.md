@@ -10,6 +10,7 @@
 * [Membrane Keyboard Mapping](#membrane-keyboard-mapping)
 * [PS/2 Keyboard Mapping](#ps2-keyboard-mapping)
 * [Core Configuration](#core-configuration)
+* [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
 
 ## Important: Changes for Beta 4
@@ -25,7 +26,7 @@ An old version of this page covering the Beta 2 release, can still be read [here
 
 An old version of this page covering the Beta 3 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/5b6836be5af7ce551731eaaca82d29b2051ccc7b)
 
-The Beta 3 release adds the following features:
+The Beta 4 release adds the following features:
 * Compatible with lastest Spec Next cors (needs Next Core 3.01.08 or later to run)
 * Added an optional Beeb FPGA splash screen and ROM CRC checking
 * Added support for the ICE-6502 Debugger (using Joystick 2 as a 115,200 baud serial port)
@@ -58,7 +59,7 @@ These cores include a common set of features:
 * Internal 4MHz 65C02 Co Processor (for Tube Elite!)
 * VideoNuLA (an extended colour palette, and additiona screen modes)
 * MMFS SD Card File System
-* integrated ICE 6502/65C02 debugger (uses the Joystick 2 connector as a 115,200 baud serial port)
+* Integrated ICE 6502/65C02 debugger (uses the Joystick 2 connector as a 115,200 baud serial port)
 
 There are further features in develoment that are currently disabled in this release:
 - an external Pi Tube Direct Co Processor (uses the Pi Accelerator connector)
@@ -68,6 +69,8 @@ These are disabled because of possibile compatability issues with the normal use
 ## Known Issues
 
 - The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz without any interpolation/decimation. This may be addressed in a future release.
+
+- The Spec Next keyboard mapping is not ideal for many BBC games. This may be improved in a future release.
 
 ## Installation
 
@@ -99,7 +102,7 @@ It contains the following files:
 ./machines/bbcmodelb/rammas6.rom
 ./machines/bbcmodelb/swmmfs2.rom
 ```
-These should be copied onto your Spec Next SD Card.
+These should be copied onto your Spec Next SD Card, preserving the directory structure.
 
 When you start the Spectrum Next, press "C" to launch the Extra Core Updater, and follow the on-screen instructions. If you have installed the files correctly, you should find "Acorn BBC Master" and "Acorn Model B" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
 
@@ -120,6 +123,8 @@ The BBC Master core includes the following ROMs:
 * DFS (ROM 9)
 * Owl Logo (ROM 8)
 * MMFS (ROM 3; a SD Card File System)
+
+The ROMs are preloaded by the Spec Next Multi-Core loader. Control is then passed to the Beeb core, which validates each of the ROMs by doing a CRC check, before starting the core. This only takes a few seconds, and is useful because of ROM corruption issues (that are hopefully now resolved).
 
 ## MMFS SD Card File System
 
@@ -163,13 +168,13 @@ https://github.com/hoglet67/MMFS/wiki/Command-Reference
 
 ## Basic Operation
 
-As there are several user configurable options (especially for the video output format), a set of ten virtual config key s been added. These are referred to as Config-0 through to Config-9.
+As there are several user configurable options (especially for the video output format), a set of ten virtual config keys has been added. These are referred to as Config-0 through to Config-9.
 
 On the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a particular config key. For example, Config-1 is bound to Yellow NMI + 1.
 
 On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
 
-These configuration options are not persistent. So each time the core is re-loaded, they will be reloaded from the beeb.cfg. See [Core Configuration](#core-configuration) for how to change these permenantly.
+These configuration options are not persistent. So each time the core is re-loaded, they will be set from the beeb.cfg. See [Core Configuration](#core-configuration) for what can be configured in each core.
 
 ### Video Output Mode:
 
@@ -212,7 +217,7 @@ There are two further configuration options:
 
 * Config-9 - Internal 65C02 Co Processor on/off. The default is off. A Control-BREAK is needed after changing this setting.
 
-* Config-0 - Video debug on/off. The default is off. All this does is add 1-pixel wide green border to the image, so you can determine whether the TV is overscanning or not. Many TVs (especially LG) will overscan 576p video.
+* Config-0 - Debug on/off. The default is off. This setting enabled the ICE-6502/65C02 debugger; see [ICE Debugger](#ice-debugger) for more details. In addition, this setting adds a 1-pixel wide green border to the image, so you can determine whether the TV is overscanning or not. Many TVs (especially LG) will overscan 576p video.
 
 ### Green Button
 
@@ -436,6 +441,45 @@ crc0D = 0000
 crc0E = 36b8
 crc0F = 4274
 ```
+## ICE Debugger
+
+The BBC Cores now include a powerful ICE ("In-Circuit-Emulator) debugger, to allow machine code programs running on the core to be debugger.
+
+The debugger uses joystick port 2 as a 115,200 baud serial port.
+
+The following connections are used:
+- Pin 7 - Serial Out from ICE Debugger
+- Pin 8 - GND
+- Pin 9 - Serial In to ICE Debugger
+
+You must use a 3.3V levels Serial Cable, such as one designed to work with a Raspberry Pi.
+
+The only software requires is a basic terminal emulator on a PC/Laptop.
+
+To enable the debugger, edit beeb.cfg and set debug=1, then restart the core.
+
+When the core boots you should see a banner like:
+```
+ICE-65C02 In-Circuit Emulator version 0.981
+Compiled at 16:19:10 on Dec 15 2019
+8 watches/breakpoints implemented
+Tracing every 1 instructions while single stepping
+CPU free running...
+```
+Hitting return in the terminal emulator should get you a command prompt:
+```
+>>
+```
+You can then type help:
+```
+>> help
+```
+Further documention on the ICE-6502/65C02 can be found here:
+https://github.com/hoglet67/AtomBusMon/wiki
+
+In particular, there is a command reference here:
+https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
+
 ## Examples
 
 These instructions all assume the Master version of the Core is loaded, and the membrane keyboard is being used.

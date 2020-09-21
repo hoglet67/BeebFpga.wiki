@@ -26,7 +26,7 @@ An old version of this page covering the Beta 2 release, can still be read [here
 An old version of this page covering the Beta 3 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/5b6836be5af7ce551731eaaca82d29b2051ccc7b)
 
 The Beta 3 release adds the following features:
-* Compatible with lastest Spec Next cores (needs Next Core 3.01.08 or later to run)
+* Compatible with lastest Spec Next cors (needs Next Core 3.01.08 or later to run)
 * Added an optional Beeb FPGA splash screen and ROM CRC checking
 * Added support for the ICE-6502 Debugger (using Joystick 2 as a 115,200 baud serial port)
 * Reads Spec Next config.ini for defaults (like video mode, keyboard type)

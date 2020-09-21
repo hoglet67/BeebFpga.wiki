@@ -109,11 +109,13 @@ When you start the Spectrum Next, press "C" to launch the Extra Core Updater, an
 ## ROMs
 
 The BBC Micro (Model B) core preloads the following ROMs:
+* OS 1.20  (OS ROM)
 * Basic 2 (ROM 15)
 * RAM Master (ROM 14; a Sideways ROM manager utility)
 * MMFS (ROM 8; a SD Card File System)
 
-The BBC Master core includes the following ROMs:
+The BBC Master core preloads the following ROMs:
+* MOS 3.20  (OS ROM)
 * Terminal (ROM 15)
 * View (ROM 14)
 * ADFS (ROM 13)

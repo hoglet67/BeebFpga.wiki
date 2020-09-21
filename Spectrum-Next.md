@@ -454,11 +454,11 @@ The following connections are used:
 
 You must use a 3.3V levels Serial Cable, such as one designed to work with a Raspberry Pi.
 
-The only software requires is a basic terminal emulator on a PC/Laptop.
+The only software required is a basic terminal emulator on a PC/Laptop.
 
 To enable the debugger, edit beeb.cfg and set debug=1, then restart the core.
 
-When the core boots you should see a banner like:
+In the terminal emulator, when the core boots you should see a banner like:
 ```
 ICE-65C02 In-Circuit Emulator version 0.981
 Compiled at 16:19:10 on Dec 15 2019
@@ -474,7 +474,7 @@ You can then type help:
 ```
 >> help
 ```
-Further documention on the ICE-6502/65C02 can be found here:
+Further documention can be found here:
 https://github.com/hoglet67/AtomBusMon/wiki
 
 In particular, there is a command reference here:

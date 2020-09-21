@@ -20,11 +20,11 @@ https://github.com/hoglet67/BeebFpga/releases/latest
 
 Important: The Beta 4 release requires version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
 
-An old version of this page covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
+An old version of this page covering the Beta 1 release can be found [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
 
-An old version of this page covering the Beta 2 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/e63afb7071fd38a08009459d3bdc0f8e8bc005aa)
+An old version of this page covering the Beta 2 release can be found [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/e63afb7071fd38a08009459d3bdc0f8e8bc005aa)
 
-An old version of this page covering the Beta 3 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/5b6836be5af7ce551731eaaca82d29b2051ccc7b)
+An old version of this page covering the Beta 3 release can be found [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/5b6836be5af7ce551731eaaca82d29b2051ccc7b)
 
 The Beta 4 release adds the following features:
 * Compatible with lastest Spec Next cors (needs Next Core 3.01.08 or later to run)

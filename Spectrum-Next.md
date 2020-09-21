@@ -1,6 +1,6 @@
 ## Contents
 
-* [Important: Changes for Beta 3](#important-changes-for-beta-3)
+* [Important: Changes for Beta 4](#important-changes-for-beta-4)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
 * [Installation](#installation)
@@ -9,60 +9,65 @@
 * [Basic Operation](#basic-operation)
 * [Membrane Keyboard Mapping](#membrane-keyboard-mapping)
 * [PS/2 Keyboard Mapping](#ps2-keyboard-mapping)
+* [Core Configuration](#core-configuration)
 * [Examples](#examples)
 
-## Important: Changes for Beta 3
+## Important: Changes for Beta 4
 
-This page has been updated to reflect the Beta 3 release, which is now available here:
+This page has been updated to reflect the Beta 4 release, which is now available here:
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-Important: The Beta 3 release requires version v1.27 or above of TBBLUE.FW (“the firmware”).
+Important: The Beta 4 release requires version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
 
 An old version of this page covering the Beta 1 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
 
 An old version of this page covering the Beta 2 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/e63afb7071fd38a08009459d3bdc0f8e8bc005aa)
 
-The Beta 3 release adds the following features:
-* Compatible with Spec Next Multi Core loader
-* Add support for joystick
-* Add emulation of  AMX Mouse
-* Add 2nd 6522 for MMFS at &FE80 (this avoids a clash with the mouse)
-* DVI mode now uses 720x540 (which scales better to 1080p)
-* DVI mode no longer uses video guard band (this is a bug fix)
+An old version of this page covering the Beta 3 release, can still be read [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/5b6836be5af7ce551731eaaca82d29b2051ccc7b)
 
-Note: No attempt has yet been made to integrate these cores with the standard Spec Next configuration files. So you may need to change the video mode when the core is started. The core defaults to "Video Mode 2 (HDMI/VGA)", which some VGA monitors will struggle with. See the [Basic Operation](#basic-operation) section below for more details.
+The Beta 3 release adds the following features:
+* Compatible with lastest Spec Next cores (needs Next Core 3.01.08 or later to run)
+* Added an optional Beeb FPGA splash screen and ROM CRC checking
+* Added support for the ICE-6502 Debugger (using Joystick 2 as a 115,200 baud serial port)
+* Reads Spec Next config.ini for defaults (like video mode, keyboard type)
+* Added new beeb.cfg file with an extensive set of BBC Core specific config options
+* Improves quality of 12MHz VideoNuLA attribute mode sampling
+* Sideways RAM wiped on core startup
+* UserID correctly set in the .bit file to distinguish Master and Model B bitstreams
+
+Note: This release is now integrated with the standard Spec Next configuration files, which are used to determine the default video mode and keyboard type. All settings can be overridden in a Beeb-specific configuration file (beeb.cfg) in the Beeb Core directory.
 
 ## Overview
 
 [[images/R0000329.jpg]]
 
 The BeebFpga project now includes two cores for the Spectrum Next:
-- a BBC Micro (Model B) core, using the cycle accurate T65 6502 implementation
-- a BBC Master core, using Alan Daly's 65C02 implementation
+* a BBC Micro (Model B) core, using the cycle accurate T65 6502 implementation
+* a BBC Master core, using Alan Daly's 65C02 implementation
 
 These cores include a common set of features:
-- High quality VGA output @ 50Hz
-- High quality HDMI output @ 50Hz
-- Original sRGB SCART output @ 50Hz
-- Membrane Keyboard support
-- Dual Joystick support
-- Mouse support
-- Beeb SID support
-- Music 5000 support
-- Internal 4MHz 65C02 Co Processor (for Tube Elite!)
-- VideoNuLA (an extended colour palette, and additiona screen modes)
-- MMFS SD Card File System
+* High quality VGA output @ 50Hz
+* High quality HDMI output @ 50Hz
+* High quality DVI output @ 50Hz
+* Original sRGB SCART output @ 50Hz
+* Membrane Keyboard support
+* Dual Joystick support
+* Mouse support
+* Beeb SID support
+* Music 5000 support
+* Internal 4MHz 65C02 Co Processor (for Tube Elite!)
+* VideoNuLA (an extended colour palette, and additiona screen modes)
+* MMFS SD Card File System
+* integrated ICE 6502/65C02 debugger (uses the Joystick 2 connector as a 115,200 baud serial port)
 
 There are further features in develoment that are currently disabled in this release:
-- an ICE 6502/65C02 debugger (uses the ESP Wiki connector as a 115,200 baud serial port)
 - an external Pi Tube Direct Co Processor (uses the Pi Accelerator connector)
 
-These are disabled because of possibile compatability issues with the normal use of the Spectrum Next Wifi Module and Pi Accelerator.
+These are disabled because of possibile compatability issues with the normal use of the Spectrum Next Pi Accelerator.
 
 ## Known Issues
 
 - The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz without any interpolation/decimation. This may be addressed in a future release.
-- No attempt has yet been made to integrate with the Spec Next configuration system.
 
 ## Installation
 
@@ -73,6 +78,8 @@ It contains the following files:
 ```
 ./machines/bbcmaster/adfs.rom
 ./machines/bbcmaster/basic4.rom
+./machines/bbcmaster/beeb.cfg
+./machines/bbcmaster/blank.rom
 ./machines/bbcmaster/core.bit
 ./machines/bbcmaster/core.cfg
 ./machines/bbcmaster/dfs.rom
@@ -84,6 +91,7 @@ It contains the following files:
 ./machines/bbcmaster/view.rom
 ./machines/bbcmaster/viewsht.rom
 ./machines/bbcmodelb/basic2.rom
+./machines/bbcmodelb/beeb.cfg
 ./machines/bbcmodelb/blank.rom
 ./machines/bbcmodelb/core.bit
 ./machines/bbcmodelb/core.cfg
@@ -97,9 +105,21 @@ When you start the Spectrum Next, press "C" to launch the Extra Core Updater, an
 
 ## ROMs
 
-Both the BBC Micro (Model B) and BBC Master Cores contain 64KB of ROM data in the .bit file. This is sufficient to provide a runnable system (i.e. OS, Basic and a SD File System). So if all you want to do is to play games, you don't need any additional ROMs.
+The BBC Micro (Model B) core preloads the following ROMs:
+* Basic 2 (ROM 15)
+* RAM Master (ROM 14; a Sideways ROM manager utility)
+* MMFS (ROM 8; a SD Card File System)
 
-In the case if the BBC Master Core, several standard ROMs (DFS, ADFS, Edit, View and View Sheet) are omitted, as is the Owl Logo ROM. There is a ROM loader Basic program provided in /Cores/AcornMaster/launch.bas that will pre-load these missing ROM images into memory (at the right banks), then switch to the core. Running this program is a convenient way to start a complete BBC Master system.
+The BBC Master core includes the following ROMs:
+* Terminal (ROM 15)
+* View (ROM 14)
+* ADFS (ROM 13)
+* Basic 4 (ROM 12)
+* Edit (ROM 11)
+* View Sheet (ROM 10)
+* DFS (ROM 9)
+* Owl Logo (ROM 8)
+* MMFS (ROM 3; a SD Card File System)
 
 ## MMFS SD Card File System
 
@@ -149,7 +169,7 @@ On the Membrane keyboard, the yellow NMI button in conjunction with a number key
 
 On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
 
-These configuration options are not currently persistent. So each time the core is re-loaded, they will need to be set again. A future release will likely improve this.
+These configuration options are not persistent. So each time the core is re-loaded, they will be reloaded from the beeb.cfg. See [Core Configuration](#core-configuration) for how to change these permenantly.
 
 ### Video Output Mode:
 
@@ -272,6 +292,150 @@ Other notable Beeb keys are:
 | End | COPY |
 | Backspace | DELETE |
 
+## Core Configuration
+
+This Beeb cores are integrated with the standard Spec Next configuration files, which are used to determine the default video mode and keyboard type.
+
+In addition, there is now a Beeb-specific configuration file (beeb.cfg) in each of the "bbcmaster" and "bbcmodelb" core directories.
+
+### General settings
+
+These apply to both the BBC Master and  BBC Micro (Model B) cores:
+```
+; =====================================
+; General settings
+; =====================================
+
+; video
+;     0 = RGB SCART
+;     1 = HDMI/VGA (best)
+;     2 = HDMI/VGA
+;     3 = HDMI/VGA
+;
+; default is from from config.ini
+
+; video = 1
+
+; HDMI Audio
+;     0=off
+;     1=on
+;
+; default is from from config.ini
+
+; hdmi_audio = 1
+
+; HDMI Aspect Ratio
+;     0=auto
+;     1=4:3
+;     2=16:9
+
+hdmi_aspect = 0
+
+; Internal 6502 Co Processor
+;     0=off
+;     1=on
+
+copro = 0
+
+; ICE Debugger (via UART on Joystick2)
+;     0=off
+;     1=on
+
+debug = 0
+
+; PS/2 Mode
+;    0=keyboard
+;    1=mouse
+;
+; default is from from config.ini
+
+; ps2_mode = 0
+
+; Show BeebFPGA Splash Screen
+;     0=off
+;    >0=on (value = duration in 100ms units)
+
+splash = 14 ; hex!
+
+; Whether to check the ROM crcs
+;     0=no
+;     1=yes
+;
+
+romcheck = 1
+```
+### BBC Master settings
+```
+; =====================================
+; BBC Master specific settings
+; =====================================
+
+; CMOS RAM Settings
+; See http://beebwiki.mdfs.net/CMOS_configuration_RAM_allocation
+
+cmos05 = C3 ; Default Filing System / Language
+cmos06 = FF ; ROM frugal bits (*INSERT/*UNPLUG)
+cmos07 = FF ; ROM frugal bits (*INSERT/*UNPLUG)
+cmos08 = 00 ; Edit startup settings
+cmos09 = 00 ; reserved for telecommunications applications
+cmos0A = F7 ; VDU mode and *TV settings
+cmos0B = 63 ; ADFS startup options, keyboard settings, floppy params
+cmos0C = 20 ; Keyboard auto-repeat delay
+cmos0D = 08 ; Keyboard auto-repeat rate
+cmos0E = 0A ; Printer ignore character
+cmos0F = 2D ; Default printer type, serial baud rate, ignore status and TUBE sel
+ect
+cmos10 = 80 ; Default serial data format, auto boot option, int/ext TUBE, bell a
+mplitude
+
+; ROM CRCs, for checking during boot
+
+crc00 = 0000
+crc01 = 0000
+crc02 = 0000
+crc03 = dd56
+crc04 = 9402
+crc06 = 0000
+crc07 = 0000
+crc08 = 81db
+crc09 = c433
+crc0A = e7c4
+crc0B = b5b6
+crc0C = 61d7
+crc0D = b733
+crc0E = 7621
+crc0F = 64af
+```
+
+### BBC Micro (Model B) settings
+```
+; =====================================
+; BBC Model B specific settings
+; =====================================
+
+; Keyboard DIP settings
+; See p246 of Advanced User Guide
+
+keydip = 00
+
+; ROM CRCs, for checking during boot
+
+crc00 = 0000
+crc01 = 0000
+crc02 = 0000
+crc03 = 0000
+crc04 = 5cbf
+crc06 = 0000
+crc07 = 0000
+crc08 = b4ab
+crc09 = 0000
+crc0A = 0000
+crc0B = 0000
+crc0C = 0000
+crc0D = 0000
+crc0E = 36b8
+crc0F = 4274
+```
 ## Examples
 
 These instructions all assume the Master version of the Core is loaded, and the membrane keyboard is being used.

@@ -55,7 +55,7 @@ This page describes the PYNQ-Z2 BeebFpga target.
 * A Model B BBC keyboard can be connected to the Arduino Headers:
    * 17 LED2  -> A     (Caps  Lock)
    * 16 LED1  -> AR[0] (Shift Lock)
-   * 15 +5V   -> 3V3  (important - don't run off 5V!!!!)
+   * 15 VCC   -> 3V3  (important - don't connect to 5V!!!!)
    * 14 CA2   -> AR[1]
    * 13 LED3  -> AR[2] (Motor)
    * 12 PA7   -> AR[3]
@@ -69,7 +69,7 @@ This page describes the PYNQ-Z2 BeebFpga target.
    *  4 nKBEN -> AR[11]
    *  3 1MHz  -> AR[12]
    *  2 nRST  -> AR[13]
-   *  1 0V    -> G
+   *  1 GND    -> G
 
 * 24 bit audio out through the 3.5mm headphone jack
 

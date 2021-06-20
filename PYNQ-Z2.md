@@ -1,6 +1,78 @@
-# PYNQ-Z2 BeebFpga target
+# PYNQ-Z2 BeebFpga Target
+
+This page describes the PYNQ-Z2 BeebFpga target.
 
 ## Features
+
+* Master 128
+* MMFS
+* the ICE Debugger
+* Video NuLA
+* Internal 6502 Co Pro
+* External PiTubeDIrect Co Pro (there is a dedicated Pi connector)
+* Music 5000
+* Beeb SID
+* HDMI video and audio
+* 24-bit PCM audio
+* PS/2 Keyboard plus the Original Keyboard
+
+## Usage
+
+* SW0 - enabled HDMI debug mode
+* SW1 - enables support for Co Processors (powe
+
+* BTN0 - simulates power up reset
+* BTN1 - not used
+* BTN2 - not used
+* BTN3 - not used
+
+* LED0 - on when reset is asserted
+* LED1 - CAPS LOCK LED
+* LED2 - SHIFT LOCK LED
+* LED3 - Co Processor Support Enabled
+
+* USB UART gives access to the ICE Debugger
+
+* PS/2 keyboard connects to PMODB upper pins
+   * pin 3: CLK
+   * pin 4: DATA
+   * pin 5: GROUND
+   * pin 6: VCC (supplying 3V3 to PS/2 may or may not work!)
+
+* SD card for MMFS connects to PMODB lower pins
+   * pin 7: CS
+   * pin 8: MISO
+   * pin 9: MOSI
+   * pin 10: SDK
+   * pin 11: GROUND
+   * pin 12: 3V3
+
+* Pi Header can be used to connect to a Pi Zero running PiTubeDirect
+   * connect Pi Zero using a short 40-pin to 40-pin cable, or
+   * solder a 40-pin female header onto the **solder** side of the Pi Zero
+   * select using *CONFIGURE EXTUBE
+
+* A Model B BBC keyboard can be connected to the Arduino Headers:
+   * 17 LED2  -> A     (Caps  Lock)
+   * 16 LED1  -> AR[0] (Shift Lock)
+   * 15 +5V   -> 3V3  (important - don't run off 5V!!!!)
+   * 14 CA2   -> AR[1]
+   * 13 LED3  -> AR[2] (Motor)
+   * 12 PA7   -> AR[3]
+   * 11 PA3   -> AR[4]
+   * 10 PA2   -> AR[5]
+   *  9 PA1   -> AR[6]
+   *  8 PA0   -> AR[7]
+   *  7 PA6   -> AR[8]
+   *  6 PA5   -> AR[9]
+   *  5 PA4   -> AR[10]
+   *  4 nKBEN -> AR[11]
+   *  3 1MHz  -> AR[12]
+   *  2 nRST  -> AR[13]
+   *  1 0V    -> G
+
+For PMOD numbering see:
+https://dpoauwgwqsy2x.cloudfront.net/Download/PYNQ_Z2_User_Manual_v1.1.pdf#page=23
 
 ## Building from source
 

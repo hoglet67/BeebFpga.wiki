@@ -4,14 +4,14 @@ This page describes the PYNQ-Z2 BeebFpga target.
 
 ## Features
 
-* Master 128
-* MMFS
-* the ICE Debugger
-* Video NuLA
-* Internal 6502 Co Pro
+* Master 128 with 256KB ROMs and 128KB of RAM
+* MMFS support to a seperate SD card
+* ICE-T65 Debugger, via the USB UART
+* Internal 6502 Co Pro with 64KB of RAM
 * External PiTubeDIrect Co Pro (there is a dedicated Pi connector)
 * Music 5000
 * Beeb SID
+* Video NuLA
 * HDMI video and audio
 * 24-bit PCM audio
 * PS/2 Keyboard plus the Original Keyboard
@@ -71,8 +71,22 @@ This page describes the PYNQ-Z2 BeebFpga target.
    *  2 nRST  -> AR[13]
    *  1 0V    -> G
 
+* 24 bit audio out through the 3.5mm headphone jack
+
+* HDMI out (including audio) through the HDMI Tx connector
+
 For PMOD numbering see:
 https://dpoauwgwqsy2x.cloudfront.net/Download/PYNQ_Z2_User_Manual_v1.1.pdf#page=23
+
+## Known Issues
+
+* The FPGA board can be partly reverse powered through HDMI. Don't leave the HDMI connector plugged in, with the TV powered on and the FPGA board powered off. I don't think any damage will occur, but this doesn't seem good! The Spectrum Next suffers from exactly the same problem.
+
+* The HDMI Audio is rather ropey, because it's converted to 48KHz without proper resampling filters. The 3.5mm audio output should sound much better.
+
+## Binary release
+
+TBD
 
 ## Building from source
 

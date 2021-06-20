@@ -4,24 +4,25 @@ This page describes the PYNQ-Z2 BeebFpga target.
 
 ## Features
 
-* Master 128 with 256KB ROMs and 128KB of RAM
-* MMFS support to a seperate SD card
+* Master 128 with 256KB of ROM and 128KB of RAM
+* MMFS support, using a seperate SD card connected to PMODB
 * ICE-T65 Debugger, via the USB UART
-* Internal 6502 Co Pro with 64KB of RAM
-* External PiTubeDIrect Co Pro (there is a dedicated Pi connector)
+* Internal 4MHz 65C02 Co Pro with 64KB of RAM
+* External PiTubeDirect Co Pro (using the dedicated Pi connector)
 * Music 5000
 * Beeb SID
 * Video NuLA
 * HDMI video and audio
 * 24-bit PCM audio
-* PS/2 Keyboard plus the Original Keyboard
+* PS/2 Keyboard
+* Original BBC Model B Keyboard
 
 ## Usage
 
 * SW0 - enabled HDMI debug mode
-* SW1 - enables support for Co Processors (powe
+* SW1 - enables support for Co Processors (power-up reset required)
 
-* BTN0 - simulates power up reset
+* BTN0 - Force a power-up reset
 * BTN1 - not used
 * BTN2 - not used
 * BTN3 - not used
@@ -29,17 +30,19 @@ This page describes the PYNQ-Z2 BeebFpga target.
 * LED0 - on when reset is asserted
 * LED1 - CAPS LOCK LED
 * LED2 - SHIFT LOCK LED
-* LED3 - Co Processor Support Enabled
+* LED3 - Co Processor support enabled
 
-* USB UART gives access to the ICE Debugger
+* USB UART gives access to the ICE-T65 Debugger at 115,200 baud
 
-* PS/2 keyboard connects to PMODB upper pins
+* PS/2 keyboard, connected to PMODB upper pins
+   * pin 1: unused (right most pin)
+   * pin 2: ununed
    * pin 3: CLK
    * pin 4: DATA
    * pin 5: GROUND
    * pin 6: VCC (supplying 3V3 to PS/2 may or may not work!)
 
-* SD card for MMFS connects to PMODB lower pins
+* SD card for MMFS, connected to PMODB lower pins
    * pin 7: CS
    * pin 8: MISO
    * pin 9: MOSI
@@ -47,8 +50,8 @@ This page describes the PYNQ-Z2 BeebFpga target.
    * pin 11: GROUND
    * pin 12: 3V3
 
-* Pi Header can be used to connect to a Pi Zero running PiTubeDirect
-   * connect Pi Zero using a short 40-pin to 40-pin cable, or
+* Dedicate Pi Connector can be used to connect to a Pi Zero running PiTubeDirect:
+   * connect a Pi Zero using a short 40-pin to 40-pin cable, or
    * solder a 40-pin female header onto the **solder** side of the Pi Zero
    * select using *CONFIGURE EXTUBE
 
@@ -75,22 +78,24 @@ This page describes the PYNQ-Z2 BeebFpga target.
 
 * HDMI out (including audio) through the HDMI Tx connector
 
-For PMOD numbering see:
+For PMOD numbering see the PYNQ-Z2 manual:
 https://dpoauwgwqsy2x.cloudfront.net/Download/PYNQ_Z2_User_Manual_v1.1.pdf#page=23
 
 ## Known Issues
 
-* The FPGA board can be partly reverse powered through HDMI. Don't leave the HDMI connector plugged in, with the TV powered on and the FPGA board powered off. I don't think any damage will occur, but this doesn't seem good! The Spectrum Next suffers from exactly the same problem.
+* The PYNQ-Z2 board can be partly reverse powered through the HDMI connector. Don't leave the HDMI connector plugged in with the TV powered on and the FPGA board powered off. I don't think any damage will occur, but this doesn't seem good! The Spectrum Next suffers from exactly the same problem.
 
 * The HDMI Audio is rather ropey, because it's converted to 48KHz without proper resampling filters. The 3.5mm audio output should sound much better.
 
 ## Binary release
 
-TBD
+TODO - add BOOT.bin to github releases
 
 ## Building from source
 
-Important: These instructions are for Vivado 2019.1 and will NOT work with later versions, because Xilinx have replaced the SDK with a new tool called Vitis. Vivado 2019.1 can be downloaded from here:
+Important: These instructions are for Vivado 2019.1 and will NOT work with later versions, because Xilinx have replaced the SDK with a new tool called Vitis. They also assume Linux is being used, so will need to be adapted to Windows.
+
+Vivado 2019.1 can be downloaded from here:
 https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/archive.html
 
 ### In a Bash shell
@@ -104,12 +109,11 @@ Checkout the dev branch:
 cd BeebFpga
 git checkout dev
 ```
-
 Change directory to PYNZ-Z2 project:
 ```
 cd xilinx/bbc_master_pynqz2/
 ```
-(This makes using the TCL console earier)
+(This makes using the TCL console easier)
 
 Start Vivado:
 ```
@@ -117,15 +121,14 @@ source /tools/Xilinx/Vivado/2019.1/settings64.sh
 vivado
 ```
 
-### In VIVADO
+### In Vivado
 
 File/Project/Open and select bbc_master_pynqz2.xpr and click Open
 
-In the TCL console tab at the bottom:
+In the TCL console tab at the bottom run:
 ```
 source create_ps_block.tcl
 ```
-
 (This will create the ProcessingSystemOnly block, which saves me checking a load of files into git)
 
 File/Close Block Diagram
@@ -140,19 +143,21 @@ This will:
 
 It takes about 15-20 minutes on my elderly workstation.
 
-When the build completes, click Cancel to dismiss the popup
+When the build is completed, click Cancel to dismiss the popup.
+
+(There will be a small number of critical warnings, and a much larger number of warnings (TODO: be more specific here))
 
 File/Export/Export Hardware... and make sure Include Bitstream is ticked.
 
 (This creates a hardware definition file for the SDK that includes the bitstream)
 
-File/Launch SDK
+File/Launch SDK to launch the Eclipse-based SDK.
 
 ### In the SDK
 
 File/Open Projects From File System...
 
-Click Directory, then navigate to the BeebFpga/xilinx/bbc_master_pynqz2/bbc_master_pynqz2.sdk directory
+Click the Directory button then navigate to the BeebFpga/xilinx/bbc_master_pynqz2/bbc_master_pynqz2.sdk directory and clock OK.
 
 It should find 7 projects; click Deselect All, then manually select:
 ```
@@ -163,13 +168,13 @@ bbc_master_pynqz2.sdk/BeebFpgaLoader_bsp
 ```
 You'll see some errors, but wait a while for the workspace to rebuild and these errors should go away.
 
-In the Project Explorer panel, right click on BeebFpgaApp and select Create Boot Image. The default settings should be correct, so don't change anything. Click Create Image
+In the Project Explorer panel, right click on BeebFpgaApp and select Create Boot Image. The default settings should be correct, so don't change anything. Click Create Image to create the BOOT.bin file.
 
 The BOOT.bin file is created in:
 ```
 BeebFpga/xilinx/bbc_master_pynqz2/bbc_master_pynqz2.sdk/BeebFpgaApp/bootimage/BOOT.bin
 ```
-BOOT.bin is the completed build of BeebFpga that includes:
+The BOOT.bin file is the completed build of BeebFpga for PYNQ-Z2 that includes:
 - a first stage boot loader (BeebFpgaLoader)
 - a FPGA bit file
 - a second stage application (BeebFpgaApp)
@@ -178,7 +183,7 @@ Currently all BeebFpgaApp does is to cross-connect the two Zynq Processing Syste
 
 ## Programming BeebFpga into the PYNQ-Z2
 
-The PYNQ-Z2 can boot from the SD card or the QSPI FLASH.
+The PYNQ-Z2 board can boot from the SD card or the QSPI FLASH.
 
 There is a jumper marked SD|QSPI|JTAG which selects the boot mode.
 
@@ -186,33 +191,30 @@ Set this appropriately.
 
 ### Booting from SD Card
 
-Select the left position for the boot mode jumper.
+Select the left position for the boot mode jumper (marked SD).
 
 Copy BOOT.bin to the root of a FAT32 formatted SD card.
 
 Put the SD card into the PYNZ-Z2.
 
-Power cycle the PYNQ-Z2.
+Power up the PYNC-Z2 and after a couple seconds you should see the Beeb boot screen on HDMI.
 
 ### Booting from SD Card
 
-Select the middle position for the boot mode jumper.
-
-Power up the PYNC-Z2, and after a couple second you should see the Beeb boot screen on HDMI.
+Select the middle position for the boot mode jumper (marked QSPI).
 
 In the SDK, select Xilinx/Program Flash
 
-In the dialog box, next to Image File, select Browse, locate BOOT.bin, then click OK 
-Power cycle the PYNQ-Z2.
-
-(BeebFpga/xilinx/bbc_master_pynqz2/bbc_master_pynqz2.sdk/BeebFpgaApp/bootimage/BOOT.bin)
-
-In the dialog box, next to Image File, select Browse, then locate BeebFpgaLoader.elf, then click OK
-
-(BeebFpga/xilinx/bbc_master_pynqz2/bbc_master_pynqz2.sdk/BeebFpgaLoader/Debug/BeebFpgaLoader.elf
-
-Make sure Verify after Flash is ticked
+In the dialog box, next to Image File, select Browse, locate BOOT.bin, then click OK. The BOOT.bin file is located here: 
+```
+BeebFpga/xilinx/bbc_master_pynqz2/bbc_master_pynqz2.sdk/BeebFpgaApp/bootimage/BOOT.bin
+```
+In the dialog box, next to FSBL, select Browse, then locate BeebFpgaLoader.elf, then click OK. The BeebFpgaLoader.elf file is located 
+```
+BeebFpga/xilinx/bbc_master_pynqz2/bbc_master_pynqz2.sdk/BeebFpgaLoader/Debug/BeebFpgaLoader.elf
+```
+Make sure Verify after Flash is ticked then click the Program button.
 
 This takes a minute or so.
 
-Power up the PYNC-Z2, and after a couple second you should see the Beeb boot screen on HDMI.
+Power cycle the PYNC-Z2 and after a couple seconds you should see the Beeb boot screen on HDMI.

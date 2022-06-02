@@ -187,3 +187,28 @@ TBD
 ## Programming the AVR microcontroller
 
 TBD
+
+## Using the Debugger
+
+BeebFpga include the powerful ICE-6502/65C02 debugger, allowing software running on BeebFpga to debugged, using breakpoints, watchpoints, single-stepping, etc.
+
+This feature can be accessed using from PC over the Papilio's USB cable
+
+On Linux, you can use gtkterm:
+[code]
+gtkterm -s 115200 -p /dev/ttyUSB1
+[/code]
+
+Once connected, if you hit the Reset button (on the Classic Computing shield) you shoulds see this screen:
+
+TBD: Attach image
+
+Pressing return will stop the 6502 and give you the debugger command propmpt:
+
+TBD: Attach image
+
+For further documentation on TCE 6502/65C02 see:
+https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
+
+
+

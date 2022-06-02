@@ -2,7 +2,7 @@ TBD: Contents
 
 ## Overview
 
-TBD: Attach image
+[[ images/duo/papilioduo.png]]
 
 The BeebFpga project includes four cores for the Papilio Duo:
 * a BBC Micro (Model B) core with the original Video ULA
@@ -111,11 +111,15 @@ This mode provides maximum compatibility with pretty much all existing software.
 
 The Classic Computing Shield needs to be split and the wing on the left hand side detached. This allows a cable for the 12-bit digital RGB video to be connected to RGBtoHDMI, via the RGBto HDMI 12-bit extender.
 
-A custom cable is will need to be made up.
-
 Here is a photo of mine (designed for the v1 12-bit extender; v2 is slightly different):
 
-TBD: Attach image
+[[ images/duo/rgbtohdmi.png]]
+
+A custom cable is will need to be made up:
+
+[[ images/duo/cable1.png]]
+
+[[ images/duo/cable2.png]]
 
 ## Keyboard
 

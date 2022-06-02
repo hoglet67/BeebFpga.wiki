@@ -31,12 +31,14 @@ These boards can still (as of 2022) be bought from Seeed Studio:
 * https://www.seeedstudio.com/Papilio-DUO-512KB-p-2328.html
 * https://www.seeedstudio.com/Classic-Computing-Shield-V1-01.html
 
-The BBC Micro cores use a T65 6502 implementation. The BBC Maaster cores use Alan Daly's 65C02 implementation. Both of these are 100% cycle accurate.
+The BBC Micro cores use the T65 6502 implementation. The BBC Maaster cores use Alan Daly's 65C02 implementation. Both of these are 100% cycle accurate, and this has been extensively tested.
 
-These cores include a common set of features:
-* Original sRGB output @ 50Hz
+These cores include the following features:
+* Model B
+* Master 128
+* Original sRGB output @ 50Hz (identical in format to the BBC Micro sRGB output)
 * High quality VGA output @ 50Hz
-* High quality HDMI/DVI output via an external 12-bit RGBtoHDMI)
+* High quality HDMI/DVI output via an external 12-bit RGBtoHDMI
 * VideoNuLA (an extended colour palette, and additional screen modes)
 * Internal 4MHz 65C02 Co Processor (for Tube Elite!)
 * PS/2 Keyboard

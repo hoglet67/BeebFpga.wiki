@@ -1,4 +1,8 @@
+TBD: Contents
+
 ## Overview
+
+TBD: Attach image
 
 The BeebFpga project includes four cores for the Papilio Duo:
 * a BBC Micro (Model B) core with the original Video ULA
@@ -42,6 +46,12 @@ The block of jumpers on the Classic Computing Shield are:
 * Jumper 2: 6502 Co Processor (Off = Disabled, On = Enabled)
 * Jumper 3: Model (Off = Model B, On = Master 128)
 * Jumper 4: Video ULA Type (Off = Original ULA, On = VideoNuLA)
+
+Jumper 1 can be changed at any time, and the effect will be immediate.
+
+Jumper 2 can be changed at any time, but BREAK (F12) must then be pressed for the Beeb to restart in the new configuration.
+
+Jumpers 3 and 4 are read on power-up by a special boot loader core, so after changing these you need to power cycle the system.
 
 ## Video Connections
 
@@ -95,11 +105,75 @@ A custom cable is will need to be made up.
 
 Here is a photo of mine (designed for the v1 12-bit extender; v2 is slightly different):
 
+TBD: Attach image
+
 ## Keyboard
 
 Connect a PS/2 Keyboard to PS2/A connector
 
 It's also possible to use a USB keyboard (via a purple PS/2 to USB adapter), but only if the keyboard support PS/2 mode (which is never clearly documented, so you just needs to try it).
 
-## Programming
+The keyboard mapping is based on physical location compared to an original BBC Keyboard (at least where possible).
 
+Some exceptions are:
+- F0 is mapped to F10
+- BREAK is mapped to F12
+- Copy is mapped to End
+- @ is mapped to the ~' key
+- \ and | are not currently mapped (TODO: fix this!)
+
+## Audio
+
+Audio is available on the Audio 1 connector.
+
+The audio from the SN76489 (mono) and the Music 5000 (stereo) are mixed together inside BeebFpga, so there is no need to manually select the source.
+
+## SD Card
+
+BeebFPGA support the widely used MMFSv1 SD Card file, which uses the MMB container for 200K disk images.
+
+Copy a BEEB.MMB file onto a FAT32 formatted Micro SD Card and place this in the SD Card slot.
+
+The SD Card must be 16GB or less in capacity (i.e. SDXC is not supported).
+
+## Power
+
+BeebFPGA should be powered using the larger of the two USB conectors on the Papilio Duo.
+
+## Known Issues
+
+### Interference from the AVR microcontroller
+
+The Papilio Duo contains an on-board AVR microcontroller (similar to an Arduino Leonardo). This shares many of the same signals that the classic computing sheild uses. If BeebFPGA starts behaving very erratically, it's likely the cause is AVR microcontroller, which needs to be disabled.
+
+There are two ways to disable the AVR microcontroller:
+
+1) Switch SW1 on the Duo board towards the board edge.
+
+This will hold the AVR in reset. Unfortunately, even in reset, the JTAG pins are still active, and these share lines with the VGA port on the classic computing shield. If you are using the VideoNuLA verion of the cores, using additional colours can trigger the JTAG boundary scan test mode on the AVR, which causes very eratic behaviour (which will be very obvious because the audio buzzes loudly).
+
+2) Switch SW2 on the Duo board towards the board edge, and flash a program onto the AVR that disables JTAG:
+
+[code]
+void setup() {
+  // disable all the I/Os
+  for (int i = 0; i < 24; i++) {
+    pinMode(LED_PIN, INPUT_PULLUP);    
+  }
+  // disable JTAG
+  MCUCR = (1<<JTD); 
+  _NOP();
+  MCUCR = (1<<JTD);
+}
+void loop() {
+  delay(500);
+}
+[/code]
+
+## Programming the FPGA bitfile
+
+TBD
+
+## Programming the AVR microcontroller
+
+TBD

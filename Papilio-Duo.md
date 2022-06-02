@@ -34,22 +34,22 @@ These boards can still (as of 2022) be bought from Seeed Studio:
 
 The BBC Micro cores use the T65 6502 implementation. The BBC Maaster cores use Alan Daly's 65C02 implementation. Both of these are 100% cycle accurate, and this has been extensively tested.
 
-These cores include the following features:
-* Model B
-* Master 128
-* Original sRGB output @ 50Hz (identical in format to the BBC Micro sRGB output)
+These cores cover the following features:
+* Model B with a 6502 CPU
+* Master 128 with a 65C02 CPU
+* Original Video ULA (8 colours)
+* VideoNuLA (an extended colour palette with 4096 colours, and additional screen modes)
+* sRGB output @ 50Hz (identical in format to the BBC Micro sRGB output)
 * High quality VGA output @ 50Hz
 * High quality HDMI/DVI output via an external 12-bit RGBtoHDMI
-* VideoNuLA (an extended colour palette, and additional screen modes)
 * Internal 4MHz 65C02 Co Processor (for Tube Elite!)
 * PS/2 Keyboard
 * Single Joystick
-* Music 5000
+* Music 5000 support
 * MMFS SD Card File System (using a seperate SPI port &FEAx for maximum compatibility)
 * Integrated ICE 6502/65C02 debugger (uses USB Serial Port at 115,200 baud)
 
 There are a number of additional features present in the code base that are disabled due to space and/or I/O limitiations:
-* Dual Joystick
 * AMX Mouse
 * Beeb SID
 * Extenal PiTubeDirect Co Processor
@@ -278,6 +278,7 @@ The following hardware customizations are possible:
 # including a Beeb SID functionality
 # including AMX Mouse functionality
 # including a second joystick
+# connection an external PiTubeDirect Co Processor
 
 Doing this involves making changes to the top of bbc_micro_duo.vhd and recompiling:
 ```

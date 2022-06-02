@@ -13,6 +13,7 @@
 * [Programming the AVR Microcontroller](#programming-the-avr-microcontroller)
 * [Customizing BeebFpga](#customizing-beebfpga)
 * [Known Issues](#known-issues)
+* [Links](#links)
 
 ## Overview
 
@@ -315,3 +316,11 @@ If the AVR Microcontroller is not properly disabled, using VideoNuLA can inadver
 In VGA Mode, MODE 7 is 624 lines progressive rather than 625 line interlaced, which might affect any software that expects exact VSYNC timing. There are very few such examples, and most are specific test cases.
 
 In VGA Mode, software that dynamically switches between MODE 7 and another MODE will probably not work well. An example of this is the MODE4/7 test case.
+
+## Links
+
+* [Stardot BeebFpga Dev/Support thead](https://stardot.org.uk/forums/viewtopic.php?f=3&t=10295)
+* [BeebFpga releases](https://github.com/hoglet67/BeebFpga/wiki)
+* [BeebFpga sources](https://github.com/hoglet67/BeebFpga)
+* [BeebFpga wiki](https://github.com/hoglet67/BeebFpga/wiki)
+

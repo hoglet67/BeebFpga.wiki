@@ -32,9 +32,9 @@ These boards can still (as of 2022) be bought from Seeed Studio:
 * https://www.seeedstudio.com/Papilio-DUO-512KB-p-2328.html
 * https://www.seeedstudio.com/Classic-Computing-Shield-V1-01.html
 
-The BBC Micro cores use the T65 6502 implementation. The BBC Maaster cores use Alan Daly's 65C02 implementation. Both of these are 100% cycle accurate, and this has been extensively tested.
+The BBC Micro cores use the T65 6502 implementation. The BBC Maaster cores use Alan Daly's 65C02 implementation. Both of these are 100% cycle accurate, and have been extensively tested.
 
-These cores cover the following features:
+These BeebFpga Papili Duo cores cover the following features:
 * Model B with a 6502 CPU
 * Master 128 with a 65C02 CPU
 * Original Video ULA (8 colours)
@@ -57,20 +57,20 @@ There are a number of additional features present in the code base that are disa
 
 ## Jumper Options
 
-The block of jumpers on the Classic Computing Shield are:
+The block of jumpers on the Classic Computing Shield are used as follows:
 * Jumper 1: Video Mode (Off = RGBS, On = VGA)
 * Jumper 2: 6502 Co Processor (Off = Disabled, On = Enabled)
 * Jumper 3: Model (Off = Model B, On = Master 128)
 * Jumper 4: Video ULA Type (Off = Original ULA, On = VideoNuLA)
 * Jumper 5: Power-Up Reset of the Current Core
 
-Jumper 1 can be changed at any time, and the effect will be immediate.
+Jumper 1 can be changed at any time and the effect will be immediate.
 
 Jumper 2 can be changed at any time, but BREAK (F12) must then be pressed for the Beeb to restart in the new configuration.
 
-Jumpers 3 and 4 are read on power-up by a special boot loader core, so after changing these you need to completely power cycle the system.
+Jumpers 3 and 4 are read on power-up by a special boot loader core, so after changing these you need to completely power cycle the Papilio Duo.
 
-Jumper 5 will perform a power-up reset on the current core. It does not re-run the boot loader.
+Jumper 5 will trigger a power-up reset on the current core. It does not re-run the boot loader.
 
 Note, the jumpers are also connected to the push button switches:
 - Jumper 1 => Right Switch
@@ -99,11 +99,11 @@ The video is output on the VGA connector, using the following pins:
 
 To connect to a old-school Analog RGB Monitor (with a 6-pin DIN connector), a custom cable will need to be made.
 
-To connect to a more modern SCART-compatible TV, then a Spectrum Next Analog RGB cable can be used.
+To connect to a more modern SCART-compatible TV, then a Spectrum Next Analog RGB cable can be used. These are widely available.
 
 This mode provides maximum compatibility with pretty much all existing software.
 
-Note: Many TVs with SCART support both RGB and Composite, with selection being automatic based on the voltage on pin 16. If the voltage is 3V or above, then the TV should select the RGB input mode. This voltage can be sources from Pin 14 on the VGA connector, which outputs a fixed 3.3V (via a 82.5R resistor).
+Note: Many TVs with SCART support both RGB and Composite, with selection being automatic based on the voltage on SCART pin 16. If the voltage is 3V or above, then the TV should select the RGB input mode. This voltage can be sourced from pin 14 on the VGA connector, which outputs a fixed 3.3V (via a 82.5R resistor). This is how the Spectrum Next cables are wired.
  
 ### VGA Video
 

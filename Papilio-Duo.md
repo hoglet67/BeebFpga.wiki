@@ -278,10 +278,10 @@ Please contact hoglet if you want to know more about this.
 ### Customizing the Cores
 
 The following hardware customizations are possible:
-# including a second joystick
-# including support for AMX Mouse (using a mouse connected to the second PS/2 port)
-# including support for Beeb SID
-# connecting an external PiTubeDirect Co Processor
+* including a second joystick
+* including support for AMX Mouse (using a mouse connected to the second PS/2 port)
+* including support for Beeb SID
+* connecting an external PiTubeDirect Co Processor
 
 Doing this involves making changes to the top of bbc_micro_duo.vhd and recompiling:
 ```

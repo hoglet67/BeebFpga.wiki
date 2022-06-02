@@ -201,11 +201,11 @@ gtkterm -s 115200 -p /dev/ttyUSB1
 
 Once connected, if you hit the Reset button (on the Classic Computing shield) you shoulds see this screen:
 
-TBD: Attach image
+[[ images/duo/debugger1.png ]]
 
 Pressing return will stop the 6502 and give you the debugger command propmpt:
 
-TBD: Attach image
+[[ images/duo/debugger2.png ]]
 
 For further documentation on TCE 6502/65C02 see:
 https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference

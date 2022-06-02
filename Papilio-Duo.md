@@ -33,9 +33,9 @@ These boards can still (as of 2022) be bought from Seeed Studio:
 * https://www.seeedstudio.com/Papilio-DUO-512KB-p-2328.html
 * https://www.seeedstudio.com/Classic-Computing-Shield-V1-01.html
 
-The BBC Micro cores use the T65 6502 implementation. The BBC Maaster cores use Alan Daly's 65C02 implementation. Both of these are 100% cycle accurate, and have been extensively tested.
+The BBC Micro cores use the T65 6502 implementation. The BBC Master cores use Alan Daly's 65C02 implementation. Both of these are 100% cycle accurate, and have been extensively tested.
 
-These BeebFpga Papili Duo cores cover the following features:
+These BeebFpga Papilio Duo cores cover the following features:
 * Model B with a 6502 CPU
 * Master 128 with a 65C02 CPU
 * Original Video ULA (8 colours)
@@ -311,7 +311,7 @@ Please contact hoglet if you want to know more about this.
 
 If the AVR Microcontroller is not properly disabled, using VideoNuLA can inadvertantly trigger JTAG boundary scan test mode, which causes very eratic behaviour. This is covered above in: [Programming the AVR Microcontroller](#programming-the-avr-microcontroller).
 
-### Software compatability in VGA mode
+### Software compatibility in VGA mode
 
 In VGA Mode, MODE 7 is 624 lines progressive rather than 625 line interlaced, which might affect any software that expects exact VSYNC timing. There are very few such examples, and most are specific test cases.
 

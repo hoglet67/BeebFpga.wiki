@@ -169,6 +169,12 @@ Copy a BEEB.MMB file onto a FAT32 formatted Micro SD Card and place this in the 
 
 The SD Card must be 16GB or less in capacity (i.e. SDXC is not supported).
 
+An example BEEB.MMB file can be found here:
+* https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
+
+In addition, BeebFpga contains a script to build an MMB file containing many test images:
+* https://github.com/hoglet67/BeebFpga/blob/dev/test/build.sh
+
 ## Power
 
 BeebFPGA should be powered using the larger of the two USB conectors on the Papilio Duo.

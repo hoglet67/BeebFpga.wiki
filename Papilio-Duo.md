@@ -188,9 +188,9 @@ BeebFpga include the powerful ICE-6502/65C02 debugger, allowing software running
 This feature can be accessed using from PC over the Papilio's USB cable
 
 On Linux, you can use gtkterm:
-[code]
+```
 gtkterm -s 115200 -p /dev/ttyUSB1
-[/code]
+```
 
 Once connected, if you hit the Reset button (on the Classic Computing shield) you shoulds see this screen:
 
@@ -212,7 +212,7 @@ There is lots of documentation on the Gadget Factor website covering progamming 
 * https://papilio.cc/index.php?n=Papilio.DUOStart
 
 Here's the command I use for programming the bitstream into FLASH:
-[code]
+```
 # Program the Papilo Duo
 PAPILIO_LOADER=/opt/GadgetFactory/papilio-loader/programmer
 PROG=${PAPILIO_LOADER}/linux64/papilio-prog
@@ -220,7 +220,7 @@ BSCAN=${PAPILIO_LOADER}/bscan_spi_xc6slx9.bit
 sudo ${PROG} -v -f beeb_fpga_papilio_duo.bit -b ${BSCAN}  -sa -r
 # Reset the Papilio Duo
 sudo ${PROG} -c
-[/code]
+```
 
 ## Programming the AVR Microcontroller
 
@@ -237,8 +237,7 @@ If you are using a BeebFpga core containing the original ULA, then you shouldn't
 If you are using a BeebFpga core containing the the VideoNuLA, using additional colours can trigger the JTAG boundary scan test mode on the AVR, which causes very eratic behaviour (which will be very obvious because the audio buzzes loudly). If you hit this issue, then you need to use method (2) below.
 
 2) Switch SW2 on the Duo board away from the board edge and program the following sketch into the AVR Microcontroller:
-
-[code]
+```
 void setup() {
   // disable all the I/Os
   for (int i = 0; i < 24; i++) {
@@ -252,7 +251,7 @@ void setup() {
 void loop() {
   delay(500);
 }
-[/code]
+```
 The AVR Microcontroller can be programmed using the standard Arduino IDE, by setting the board type as an Arduino Leanoardo. This is probably the easiest way,
 
 Alternatively, you can install GadgetFactory's DesignLab, which includes a customized version of the Arduino IDE, that has specific support for the Papilio Duo as the board type. It's also possible to reprogram the AVR bootloader using this toolchain, not that you should ever have to do that....

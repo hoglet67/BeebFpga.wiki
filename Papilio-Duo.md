@@ -125,13 +125,11 @@ This mode provides very good compatibility with existing software, but there are
 
 This mode provides maximum compatibility with pretty much all existing software.
 
-The Classic Computing Shield needs to be split and the wing on the left hand side detached. This allows a cable for the 12-bit digital RGB video to be connected to RGBtoHDMI, via the RGBto HDMI 12-bit extender.
-
-Here is a photo of mine (designed for the v1 12-bit extender; v2 is slightly different):
+The Classic Computing Shield needs to be split and the wing on the left hand side detached. This allows a cable for the 12-bit digital RGB video to be connected to [RGBtoHDMI](https://github.com/hoglet67/RGBtoHDMI/wiki), via the RGBto HDMI 12-bit extender.
 
 [[ images/duo/rgbtohdmi.png]]
 
-A custom cable is will need to be made up:
+A custom cable is will need to be made up. Here is a photo of my cable (designed for the v1 [12-bit extender](https://github.com/hoglet67/RGBtoHDMI/wiki/Bill-of-Materials-%2812-Bit-Extender%29); v2 is slightly different):
 
 [[ images/duo/cable1.png]]
 

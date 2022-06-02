@@ -89,7 +89,7 @@ There are three ways to get video out of BeebFpga:
 
 In this mode BeebFPGA outputs an Analog sRGB video signal with identical characteristics to the original BBC Micro.
 
-The video is output on the VGA connector, using the following pins:
+The video is output on the VGA connector on the Classic Computing shield, using the following pins:
 - Pin 1: Red (0.7v)
 - Pin 2: Green (0.7v)
 - Pin 3: Blue (0.7v)
@@ -137,11 +137,11 @@ A custom cable is will need to be made up. Here is a photo of my cable (designed
 
 ## Keyboard
 
-Connect a PS/2 Keyboard to PS2/A connector
+Connect a PS/2 Keyboard to PS2/A connector on the Classic Computing shield.
 
-It's also possible to use a USB keyboard (via a purple PS/2 to USB adapter), but only if the keyboard support PS/2 mode (which is never clearly documented, so you just needs to try it).
+It's also possible to use a USB keyboard (via a purple PS/2 to USB adapter), but only if the keyboard supports PS/2 mode natively (which is never clearly documented, so you just needs to try it).
 
-The keyboard mapping is based on physical location compared to an original BBC Keyboard (at least where possible).
+The keyboard mapping is based on physical key location on an original BBC Keyboard (at least where possible).
 
 Some exceptions are:
 - F0 is mapped to F10
@@ -152,13 +152,13 @@ Some exceptions are:
 
 ## Joystick
 
-A standard 9-pin (Atari 2600, Commodore 64, classic Arcade) joystick that uses digital inputs can be connected to the JOYSTICK 1 port.
+A standard 9-pin (Atari 2600, Commodore 64, classic Arcade) joystick that uses digital inputs can be connected to the JOYSTICK 1 connector on the Classic Computing shield.
 
 This is mapped to the Beeb Analog Joystick 1.
 
 ## Audio
 
-Audio is available on the Audio 1 connector.
+Audio is available on the Audio 1 connector on the Classic Computing shield.
 
 The audio from the SN76489 (mono) and the Music 5000 (stereo) are mixed together inside BeebFpga, so there is no need to manually select the source.
 
@@ -187,18 +187,20 @@ In addition, BeebFpga contains a script to build an MMB file containing many tes
 
 BeebFPGA should be powered using the larger of the two USB conectors on the Papilio Duo.
 
+It draws ~250mA so can be powered from any USB port.
+
 ## Using the Debugger
 
-BeebFpga include the powerful ICE-6502/65C02 debugger, allowing software running on BeebFpga to debugged, using breakpoints, watchpoints, single-stepping, etc.
+BeebFpga includes the powerful ICE-6502/65C02 debugger, allowing software running on BeebFpga to debugged, using breakpoints, watchpoints, single-stepping, etc.
 
-This feature can be accessed using from PC over the Papilio's USB cable
+The debugger can be accessed using from PC over the Papilio's USB cable
 
 On Linux, you can use gtkterm:
 ```
 gtkterm -s 115200 -p /dev/ttyUSB1
 ```
 
-Once connected, if you hit the Reset button (on the Classic Computing shield) you shoulds see this screen:
+Once connected, if you hit the Reset button (on the Classic Computing shield) you should see this output on the serial terminal:
 
 [[ images/duo/debugger1.png ]]
 
@@ -211,10 +213,12 @@ For further documentation on TCE 6502/65C02 see:
 
 ## Programming the FPGA Bitfile
 
-The latest Papilio Duo bitfile (containing the 4 cores plius boot loader) can be found here:
+The latest Papilio Duo bitfile (containing the 4 cores plus a boot loader) can be found here:
 * https://github.com/hoglet67/BeebFpga/releases
 
-There is lots of documentation on the Gadget Factor website covering progamming the board:
+TODO: It will be there when I make the release....
+
+There is lots of documentation on the Gadget Factory website covering programming the Papilip Duo:
 * https://papilio.cc/index.php?n=Papilio.DUOStart
 
 Here's the command I use for programming the bitstream into FLASH:
@@ -230,17 +234,17 @@ sudo ${PROG} -c
 
 ## Programming the AVR Microcontroller
 
-The Papilio Duo contains an on-board AVR microcontroller (similar to an Arduino Leonardo). This shares many of the same signals that the Classic Computing sheild uses. If BeebFPGA starts behaving very erratically, it's likely the cause is AVR microcontroller, which needs to be disabled.
+The Papilio Duo includes an AVR microcontroller (similar to an Arduino Leonardo). This shares many of the same signals that the Classic Computing sheild uses. If BeebFPGA starts behaving very erratically, it's likely the cause is AVR microcontroller, which needs to be disabled.
 
 There are two ways to disable the AVR microcontroller:
 
 1) Switch SW1 on the Duo board towards the board edge.
 
-This will hold the AVR in reset. Unfortunately, even in reset, the JTAG pins are still active, and these share lines with the VGA port on the classic computing shield. 
+This will hold the AVR in reset. Unfortunately, even in reset, the AVR's JTAG pins are still active, and these share connections with the VGA port on the classic computing shield. 
 
-If you are using a BeebFpga core containing the original ULA, then you shouldn't have any problems.
+If you are using a BeebFpga core containing the original Video ULA, then you shouldn't have any problems.
 
-If you are using a BeebFpga core containing the the VideoNuLA, using additional colours can trigger the JTAG boundary scan test mode on the AVR, which causes very eratic behaviour (which will be very obvious because the audio buzzes loudly). If you hit this issue, then you need to use method (2) below.
+If you are using a BeebFpga core containing the VideoNuLA, using additional colours can trigger the JTAG boundary scan test mode on the AVR, which causes very eratic behaviour (which will be very obvious because the audio buzzes loudly). If you hit this issue, then you need to use method (2) below.
 
 2) Switch SW2 on the Duo board away from the board edge and program the following sketch into the AVR Microcontroller:
 ```
@@ -258,25 +262,25 @@ void loop() {
   delay(500);
 }
 ```
-The AVR Microcontroller can be programmed using the standard Arduino IDE, by setting the board type as an Arduino Leanoardo. This is probably the easiest way,
+The AVR Microcontroller can be programmed using the standard Arduino IDE, by setting the board type as an Arduino Leanoardo. This is probably the easiest way. You need to connect a second USB cable to the smaller USB connector to do the programming.
 
-Alternatively, you can install GadgetFactory's DesignLab, which includes a customized version of the Arduino IDE, that has specific support for the Papilio Duo as the board type. It's also possible to reprogram the AVR bootloader using this toolchain, not that you should ever have to do that....
+Alternatively, you can install GadgetFactory's DesignLab, which includes a customized version of the Arduino IDE that has specific support for the Papilio Duo as the board type. It's also possible to reprogram the AVR bootloader using this toolchain, not that you should ever have to do that....
 
 ## Customizing BeebFpga
 
 ### Customizing the ROMs
 
-The Sideways ROMs are included in the .bit file, and can be easily customized.
+The Sideways ROMs are included in the .bit file, and can be easily customized by rebuilding this file.
 
 Please contact hoglet if you want to know more about this.
 
 ### Customizing the Cores
 
 The following hardware customizations are possible:
-# including a Beeb SID functionality
-# including AMX Mouse functionality
 # including a second joystick
-# connection an external PiTubeDirect Co Processor
+# including support for AMX Mouse (using a mouse connected to the second PS/2 port)
+# including support for Beeb SID
+# connecting an external PiTubeDirect Co Processor
 
 Doing this involves making changes to the top of bbc_micro_duo.vhd and recompiling:
 ```
@@ -310,4 +314,4 @@ If the AVR Microcontroller is not properly disabled, using VideoNuLA can inadver
 
 In VGA Mode, MODE 7 is 624 lines progressive rather than 625 line interlaced, which might affect any software that expects exact VSYNC timing. There are very few such examples, and most are specific test cases.
 
-In VGA Mode, software that dynamically mode switches between MODE 7 and another MODE will probably not work. An example of this is the MODE4/7 Test case.
+In VGA Mode, software that dynamically switches between MODE 7 and another MODE will probably not work well. An example of this is the MODE4/7 test case.

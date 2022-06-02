@@ -1,4 +1,16 @@
-TBD: Contents
+## Contents
+
+* [Overview](#overview)
+* [Jumper Options](#jumper-options)
+* [Video Connections](#video-connections)
+* [Keyboard](#keyboard)
+* [Audio](#audio)
+* [SD Card](#sd-Card)
+* [Power](#power)
+* [Known Issues](#known-issues)
+* [Programming the FPGA Bitfile](#programming-the-fpga-bitfile)
+* [Programming the AVR Microcontroller](#programming-the-avr-microcontroller)
+* [Using the Debugger](#using-the-debugger)
 
 ## Overview
 

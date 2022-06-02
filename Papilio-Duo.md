@@ -8,10 +8,10 @@
 * [Audio](#audio)
 * [SD Card](#sd-Card)
 * [Power](#power)
-* [Known Issues](#known-issues)
+* [Using the Debugger](#using-the-debugger)
 * [Programming the FPGA Bitfile](#programming-the-fpga-bitfile)
 * [Programming the AVR Microcontroller](#programming-the-avr-microcontroller)
-* [Using the Debugger](#using-the-debugger)
+* [Known Issues](#known-issues)
 
 ## Overview
 
@@ -173,9 +173,27 @@ The SD Card must be 16GB or less in capacity (i.e. SDXC is not supported).
 
 BeebFPGA should be powered using the larger of the two USB conectors on the Papilio Duo.
 
-## Known Issues
+## Using the Debugger
 
-### Interference from the AVR microcontroller
+BeebFpga include the powerful ICE-6502/65C02 debugger, allowing software running on BeebFpga to debugged, using breakpoints, watchpoints, single-stepping, etc.
+
+This feature can be accessed using from PC over the Papilio's USB cable
+
+On Linux, you can use gtkterm:
+[code]
+gtkterm -s 115200 -p /dev/ttyUSB1
+[/code]
+
+Once connected, if you hit the Reset button (on the Classic Computing shield) you shoulds see this screen:
+
+[[ images/duo/debugger1.png ]]
+
+Pressing return will stop the 6502 and give you the debugger command propmpt:
+
+[[ images/duo/debugger2.png ]]
+
+For further documentation on TCE 6502/65C02 see:
+* https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
 
 ## Programming the FPGA Bitfile
 
@@ -231,27 +249,14 @@ The AVR Microcontroller can be programmed using the standard Arduino IDE, by set
 
 Alternatively, you can install GadgetFactory's DesignLab, which includes a customized version of the Arduino IDE, that has specific support for the Papilio Duo as the board type. It's also possible to reprogram the AVR bootloader using this toolchain, not that you should ever have to do that....
 
-## Using the Debugger
+## Known Issues
 
-BeebFpga include the powerful ICE-6502/65C02 debugger, allowing software running on BeebFpga to debugged, using breakpoints, watchpoints, single-stepping, etc.
+### Interference from the AVR microcontroller
 
-This feature can be accessed using from PC over the Papilio's USB cable
+If the AVR Microcontroller is not properly disabled, using VideoNuLA can inadvertantly trigger JTAG boundary scan test mode, which causes very eratic behaviour. This is covered above in: [Programming the AVR Microcontroller](#programming-the-avr-microcontroller).
 
-On Linux, you can use gtkterm:
-[code]
-gtkterm -s 115200 -p /dev/ttyUSB1
-[/code]
+### Software compatability in VGA mode
 
-Once connected, if you hit the Reset button (on the Classic Computing shield) you shoulds see this screen:
+In VGA Mode, MODE 7 is 624 lines progressive rather than 625 line interlaced, which might affect any software that expects exact VSYNC timing. There are very few such examples, and most are specific test cases.
 
-[[ images/duo/debugger1.png ]]
-
-Pressing return will stop the 6502 and give you the debugger command propmpt:
-
-[[ images/duo/debugger2.png ]]
-
-For further documentation on TCE 6502/65C02 see:
-* https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
-
-
-
+In VGA Mode, software that dynamically mode switches between MODE 7 and another MODE will probably not work. An example of this is the MODE4/7 Test case.

@@ -4,6 +4,7 @@
 * [Jumper Options](#jumper-options)
 * [Video Connections](#video-connections)
 * [Keyboard](#keyboard)
+* [Joystick](#joystick)
 * [Audio](#audio)
 * [SD Card](#sd-Card)
 * [Power](#power)
@@ -148,6 +149,12 @@ Some exceptions are:
 - @ is mapped to the ~' key
 - \ and | are not currently mapped (TODO: fix this!)
 
+## Joystick
+
+A standard 9-pin (Atari 2600, Commodore 64, classic Arcade) joystick that uses digital inputs can be connected to the JOYSTICK 1 port.
+
+This is mapped to the Beeb Analog Joystick 1.
+
 ## Audio
 
 Audio is available on the Audio 1 connector.
@@ -196,13 +203,13 @@ void loop() {
 }
 [/code]
 
-## Programming the FPGA bitfile
+## Programming the FPGA Bitfile
 
 TBD
 
-## Programming the AVR microcontroller
+## Programming the AVR Microcontroller
 
-TBD
+The AVR Microcontroller can be programmed 
 
 ## Using the Debugger
 
@@ -224,7 +231,7 @@ Pressing return will stop the 6502 and give you the debugger command propmpt:
 [[ images/duo/debugger2.png ]]
 
 For further documentation on TCE 6502/65C02 see:
-https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
+* https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
 
 
 

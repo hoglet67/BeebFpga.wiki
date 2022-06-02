@@ -46,12 +46,22 @@ The block of jumpers on the Classic Computing Shield are:
 * Jumper 2: 6502 Co Processor (Off = Disabled, On = Enabled)
 * Jumper 3: Model (Off = Model B, On = Master 128)
 * Jumper 4: Video ULA Type (Off = Original ULA, On = VideoNuLA)
+* Jumper 5: Power-Up Reset of the Current Core
 
 Jumper 1 can be changed at any time, and the effect will be immediate.
 
 Jumper 2 can be changed at any time, but BREAK (F12) must then be pressed for the Beeb to restart in the new configuration.
 
-Jumpers 3 and 4 are read on power-up by a special boot loader core, so after changing these you need to power cycle the system.
+Jumpers 3 and 4 are read on power-up by a special boot loader core, so after changing these you need to completely power cycle the system.
+
+Jumper 5 will perform a power-up reset on the current core. It does not re-run the boot loader.
+
+Note, the jumpers are also connected to the push button switches:
+- Jumper 1 => Right Switch
+- Jumper 2 => Down Switch
+- Jumper 3 => Up Switch
+- Jumper 4 => Left Switch
+- Jumper 5 => Reset Switch
 
 ## Video Connections
 

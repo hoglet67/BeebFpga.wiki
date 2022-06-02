@@ -25,6 +25,8 @@ The BeebFpga project includes four cores for the Papilio Duo:
 * a BBC Micro (Model B) core with VideoNuLA
 * a BBC Master core with VideoNuLA
 
+All four cores are combined with a boot loader and Master/Model B ROM images into a single FPGA bitstream that can be programmed into the Papilio Duo configuration FLASH.
+
 These cores are designed to work with:
 * the [Papilio Duo](http://papilio.cc/index.php?n=Papilio.PapilioDUOHardwareGuide) (either the 512KB or the 2MB model)
 * the [Classic Computing Shield](http://papilio.cc/index.php?n=Papilio.ClassicComputingShield)

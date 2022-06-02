@@ -11,6 +11,7 @@
 * [Using the Debugger](#using-the-debugger)
 * [Programming the FPGA Bitfile](#programming-the-fpga-bitfile)
 * [Programming the AVR Microcontroller](#programming-the-avr-microcontroller)
+* [Customizing BeebFpga](#customizing-beebfpga)
 * [Known Issues](#known-issues)
 
 ## Overview
@@ -262,6 +263,43 @@ void loop() {
 The AVR Microcontroller can be programmed using the standard Arduino IDE, by setting the board type as an Arduino Leanoardo. This is probably the easiest way,
 
 Alternatively, you can install GadgetFactory's DesignLab, which includes a customized version of the Arduino IDE, that has specific support for the Papilio Duo as the board type. It's also possible to reprogram the AVR bootloader using this toolchain, not that you should ever have to do that....
+
+## Customizing BeebFpga
+
+### Customizing the ROMs
+
+The Sideways ROMs are included in the .bit file, and can be easily customized.
+
+Please contact hoglet if you want to know more about this.
+
+### Customizing the Cores
+
+The following hardware customizations are possible:
+# including a Beeb SID functionality
+# including AMX Mouse functionality
+# including a second joystick
+
+Doing this involves making changes to the top of bbc_micro_duo.vhd and recompiling:
+```
+-- Generic top-level entity for Papilio Duo board
+entity bbc_micro_duo is
+    generic (
+        IncludeAMXMouse    : boolean := false;  -- Also must enable pullup on accel_io(8,9) in .ucf file
+        IncludeSPISD       : boolean := true;
+        IncludeSID         : boolean := false;
+        IncludeMusic5000   : boolean := true;
+        IncludeICEDebugger : boolean := true;
+        IncludeCoPro6502   : boolean := true;
+        IncludeCoProExt    : boolean := false;   -- Also helps to enable pulldown on D0/accel_io(8) in .ucf file
+        IncludeRGBtoHDMI   : boolean := true;
+        IncludeVideoNuLA   : boolean := false;
+        IncludeBootstrap   : boolean := true;
+        IncludeMaster      : boolean := false;
+        IncludeMinimal     : boolean := false   -- Creates a build to test
+                                                -- 4x16K ROM Images
+    );
+```
+Please contact hoglet if you want to know more about this.
 
 ## Known Issues
 

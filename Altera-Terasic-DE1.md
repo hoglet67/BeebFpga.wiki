@@ -11,3 +11,7 @@ The key switches are as follows:
 * SW2 - BBC B DIP 2 - Screen Mode
 * SW1 - BBC B DIP 1 - Screen Mode
 * SW0 - BBC B DIP 0 - Screen Mode
+
+## SPI Tube Connections
+
+See: [[DE1 SPI Tube Connections]]

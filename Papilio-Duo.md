@@ -167,6 +167,13 @@ The audio from the SN76489 (mono) and the Music 5000 (stereo) are mixed together
 
 BeebFPGA support the widely used MMFSv1 SD Card file, which uses the MMB container for 200K disk images.
 
+It supports MMFS via a byte-wide SPI port style interface at &FEAx (where Econet would be).
+
+This approach has three advantages over a User port connected device:
+- it's faster than using a 6522 connected device
+- it improves compatibility with existing software that uses the User Port
+- it's smaller than adding a second dedicated 6522
+
 Copy a BEEB.MMB file onto a FAT32 formatted Micro SD Card and place this in the SD Card slot.
 
 The SD Card must be 16GB or less in capacity (i.e. SDXC is not supported).

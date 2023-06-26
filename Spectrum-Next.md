@@ -15,17 +15,20 @@
 * [Examples](#examples)
 
 This page has been updated to reflect the Beta 8 release, which will be available soon here:
+
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-The Beta 8 release adds the following features:
+The Beta 8 release adds the following major feature:
 * External Pi Tube Coprocessor support using the PiTubeDirect Pi Firmware
-* VideoNuLA: Implement attribute mode 3 (Thomson)
+
+The Beta 8 release adds the following minor features:
+* VideoNuLA now implements attribute mode 3 (Thomson)
 * T65 6502 Core updated to the version from AtomBusMon
 * Synchronize HDMI audio enable signal (prevents rare HDMI black screen crash)
 
 ## Important: Changes for Beta 4 and later
 
-Important: The Beta 4 release requires version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
+Important: The Beta 4 and later releases require version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
 
 Earlier releases can be found here:
 * [Beta 7](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta7) (2022-06-17)
@@ -55,16 +58,16 @@ These cores include a common set of features:
 * Beeb SID support
 * Music 5000 support
 * Internal 4MHz 65C02 Co Processor (for Tube Elite!)
-* External PiTubeDirect Co Processor (see notes below)
+* External PiTubeDirect Co Processor, see [Co Processor Support](#co-processor-support) below
 * VideoNuLA (an extended colour palette, and additional screen modes)
 * MMFS SD Card File System
 * Integrated ICE 6502/65C02 debugger (uses the Joystick 2 connector as a 115,200 baud serial port)
 
 ## Known Issues
 
-- The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz without any interpolation/decimation. This may be addressed in a future release.
+* The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz without any interpolation/decimation. This may be addressed in a future release.
 
-- The Spec Next keyboard mapping is not ideal for many BBC games. This may be improved in a future release.
+* The Spec Next keyboard mapping is not ideal for many BBC games. This may be improved in a future release.
 
 ## Installation
 
@@ -438,34 +441,19 @@ crc0F = 4274
 ```
 ## Co Processor Support
 
-BeebFPGA provides support for:
+BeebFPGA provides:
 * an internal 4MHz 65C02 Co Processor (for Tube Elite!)
 * an external PiTubeDirect Co Processor (using the Raspberry Pi Accelerator)
 
-The Internal Co Processor is always available, as it's included in the FPGA design itself.
+The Internal Co Processor is always available, as it's included in the FPGA itself.
 
-The External Co Processor requires a Pi Accelerator to be present, and that this is running the PiTubeDirect firmware. Specifically, the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) release of PiTubeDirect must be used. This release should be unzipped onto a blank FAT32 formatted SD card.
+The External Co Processor requires a Pi Accelerator to be present, and this needs to be running the PiTubeDirect firmware. Specifically, the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) release of PiTubeDirect must be used. This release should be unzipped onto a blank FAT32 formatted SD card.
 
-### Co Processor Configuration on the Model B Core
+PiTubeDirect also provides a second display, using the mini-HDMI port on the Raspberry Pi.
 
-On the Model B the Config-9 button can be used to cycle between the Co Processors options:
-* Off
-* Internal
-* External (if available)
-
-The default is Off.
-
-This default can by modified by editing the Model B core's beeb.cfg file and changing the copro setting:
-```
-; Co Processor selection
-;     0=disabled
-;     1=internal
-;     2=external
-copro = 0
-```
 ### Co Processor selection on the Master Core
 
-On the Master the Co Processor selection is controlled by MOS's build-in *CONFIGURE command:
+On the Master core the Co Processor is selected using the build-in *CONFIGURE command:
 
 To enable Co Processor support:
 ```
@@ -492,7 +480,7 @@ The defaults are:
 *CONFIGURE NOTUBE
 *CONFIGURE EXTUBE
 ```
-These defaults can by modified by editing the Master core's beeb.cfg file and changing the cmos0f/cmos10 settings:
+These defaults can by modified by editing the Master core beeb.cfg file and changing the cmos0f/cmos10 settings:
 ```
 ; cmos0f bit 0 is 0:NOTUBE 1:TUBE
 
@@ -508,21 +496,40 @@ cmos10 = 80
 ; Default to *CONFIGURE EXTUBE
 cmos10 = 84
 ```
+### Co Processor Configuration on the Model B Core
+
+On the Model B there is no build in command for Co Processor selection. Instead, the Config-9 button can be used to cycle between the available options:
+* Off
+* Internal
+* External (if available)
+
+The default is Off.
+
+This default can by modified by editing the Model B core beeb.cfg file and changing the copro setting:
+```
+; Co Processor selection
+;     0=disabled
+;     1=internal
+;     2=external
+copro = 0
+```
 ### External Co Processor detection
 
-When the FPGA core boots, it passively detects the presence of the external Co Processor by looking for a specific value (0x55) asserted on the data bus by the PiTubeDirect firmware using weak pullups. Only if this value is detected is the external Co Processor bus interface enabled. This prevents the possiblity of bus conflicts between BeebFPGA and the Pi if other firmware (such as the NextPi firmware) is installed.
+When the FPGA core boots, it passively detects the presence of the external Co Processor by looking for a specific value (0x55) on the data bus between the FPGA and the Pi. The PiTubeDirect firmware outputs this value when not selected using weak pullups. Only if this value is detected is the external Co Processor bus interface enabled. This prevents the possiblity of bus conflicts between FPGA and the Pi if other firmware (such as the NextPi firmware) is installed.
 
-The boot screen will indicate whether the external Co Processor has been detected, for example:
+The BeebFPGA boot screen will indicate whether the external Co Processor has been detected, for example:
 * External PiTube detected (0x55)
 * External PiTube not detected (0xXX)
 
+Important: You must be running the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) release of PiTubeDirect for this detection to work.
+
 ### External Co Processor usage
 
-The PiTubeDirect firmware implements multiple different BBC Micro Co Processor.
+The PiTubeDirect firmware implements many different BBC Micro Co Processors.
 
-It will default to Co Pro number 24, which is a very fast 65C02 that uses "JIT" technology to run at an equivalent speed of 500MHz.
+It will default to Co Pro number 24, which is a very fast 65C02 that uses "JIT" technology to run at an equivalent speed of about 500MHz.
 
-To select another Co Processor, use:
+To select another Co Processor use:
 ```
 *FX 151,230,n
 ```
@@ -558,7 +565,7 @@ The following values of n are supported:
 ```
 ### External Co Processor Test Programs
 
-The External Co Processor has some built-in test programs.
+The External 65C02 Co Processor(s) include some built-in test programs that are copied into memory when the Co Processor is first selected.
 
 1. SPHERE Test
 
@@ -604,10 +611,9 @@ This is a 65C02 test suite written by Klaus Dormann.
 ```
 CALL&C000
 ```
+### Using the PI HDMI Port as a second display
 
-### VDU Driver
-
-PiTubeDirect also includes a VDU driver allowing HDMI output and many screen modes. See [Pi-VDU-Driver](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Driver) and [Pi-VDU-Fonts](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Fonts) for more details.
+PiTubeDirect also includes a VDU driver allowing HDMI output from the Pi with many screen modes. See [Pi-VDU-Driver](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Driver) and [Pi-VDU-Fonts](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Fonts) for more details.
 
 To enable this, edit the cmdline.txt file on the Pi SD Card and set vdu=1
 

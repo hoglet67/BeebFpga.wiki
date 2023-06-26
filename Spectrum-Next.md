@@ -74,7 +74,19 @@ These cores include a common set of features:
 The latest version of the Spectrum Next BeebFpga cores can be found here:
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-It contains the following files:
+There are two release bundles:
+- beeb_fpga_spec_next_YYYYMMDD_HHMM_MMFS.zip
+- beeb_fpga_spec_next_YYYYMMDD_HHMM_MMFS2.zip
+
+These differ in the file system that is include: MMFS or MMFS2.
+
+MMFS is a stable SD card file system that provides access to thousands of disk images within a single container file (aka a BEEB.MMB file).
+
+MMFS2 is an alternative file system that is still in development that dispenses with the MMB container file, and allows individual .ssd and/or .dsd disk images to be directly used.
+
+The rest of this wiki page assumes the use of MMFS.
+
+The MMFS release bundle contains the following files:
 ```
 ./machines/bbcmaster/adfs.rom
 ./machines/bbcmaster/basic4.rom

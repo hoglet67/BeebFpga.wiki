@@ -14,7 +14,7 @@
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
 
-This page has been updated to reflect the Beta 8 release, which will be available soon here:
+This page has been updated to reflect the Beta 8 release, which is available here:
 
 https://github.com/hoglet67/BeebFpga/releases/latest
 

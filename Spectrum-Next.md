@@ -1,6 +1,6 @@
 ## Contents
 
-* [Important: Changes for Beta 4](#important-changes-for-beta-4)
+* [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
 * [Installation](#installation)
@@ -10,33 +10,31 @@
 * [Membrane Keyboard Mapping](#membrane-keyboard-mapping)
 * [PS/2 Keyboard Mapping](#ps2-keyboard-mapping)
 * [Core Configuration](#core-configuration)
+* [Co Processor Support](#co-processor-support)
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
 
-## Important: Changes for Beta 4
-
-This page has been updated to reflect the Beta 4 release, which is now available here:
+This page has been updated to reflect the Beta 8 release, which will be available soon here:
 https://github.com/hoglet67/BeebFpga/releases/latest
+
+The Beta 8 release adds the following features:
+* External Pi Tube Coprocessor support using the PiTubeDirect Pi Firmware
+* VideoNuLA: Implement attribute mode 3 (Thomson)
+* T65 6502 Core updated to the version from AtomBusMon
+* Synchronize HDMI audio enable signal (prevents rare HDMI black screen crash)
+
+## Important: Changes for Beta 4 and later
 
 Important: The Beta 4 release requires version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
 
-An old version of this page covering the Beta 1 release can be found [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
-
-An old version of this page covering the Beta 2 release can be found [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/e63afb7071fd38a08009459d3bdc0f8e8bc005aa)
-
-An old version of this page covering the Beta 3 release can be found [here](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/5b6836be5af7ce551731eaaca82d29b2051ccc7b)
-
-The Beta 4 release adds the following features:
-* Compatible with lastest Spec Next cors (needs Next Core 3.01.08 or later to run)
-* Added an optional Beeb FPGA splash screen and ROM CRC checking
-* Added support for the ICE-6502 Debugger (using Joystick 2 as a 115,200 baud serial port)
-* Reads Spec Next config.ini for defaults (like video mode, keyboard type)
-* Added new beeb.cfg file with an extensive set of BBC Core specific config options
-* Improves quality of 12MHz VideoNuLA attribute mode sampling
-* Sideways RAM wiped on core startup
-* UserID correctly set in the .bit file to distinguish Master and Model B bitstreams
-
-Note: This release is now integrated with the standard Spec Next configuration files, which are used to determine the default video mode and keyboard type. All settings can be overridden in a Beeb-specific configuration file (beeb.cfg) in the Beeb Core directory.
+Earlier releases can be found here:
+* [Beta 7](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta7) (2022-06-17)
+* [Beta 6](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta6) (2022-06-08)
+* [Beta 5](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta5) (2022-04-08)
+* [Beta 4](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta4) (2020-09-21) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/424d405827db499181ded73019a9cfbf5b185950)
+* [Beta 3](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta3) (2020-04-24) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/5b6836be5af7ce551731eaaca82d29b2051ccc7b)
+* [Beta 2](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta2) (2020-03-19) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/e63afb7071fd38a08009459d3bdc0f8e8bc005aa)
+* [Beta 1](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta1) (2020-03-09) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
 
 ## Overview
 
@@ -57,14 +55,10 @@ These cores include a common set of features:
 * Beeb SID support
 * Music 5000 support
 * Internal 4MHz 65C02 Co Processor (for Tube Elite!)
-* VideoNuLA (an extended colour palette, and additiona screen modes)
+* External PiTubeDirect Co Processor (see notes below)
+* VideoNuLA (an extended colour palette, and additional screen modes)
 * MMFS SD Card File System
 * Integrated ICE 6502/65C02 debugger (uses the Joystick 2 connector as a 115,200 baud serial port)
-
-There are further features in develoment that are currently disabled in this release:
-- an external Pi Tube Direct Co Processor (uses the Pi Accelerator connector)
-
-These are disabled because of possibile compatability issues with the normal use of the Spectrum Next Pi Accelerator.
 
 ## Known Issues
 
@@ -217,7 +211,7 @@ It's important to note that changing the aspect ratio doesn't actually change th
 
 There are two further configuration options:
 
-* Config-9 - Internal 65C02 Co Processor on/off. The default is off. A Control-BREAK is needed after changing this setting.
+* Config-9 - On the Model B this cycles between the available Co Processor Modes: Off, Internal, External if available. The default is off. A Control-BREAK is needed after changing this setting.
 
 * Config-0 - Debug on/off. The default is off. This setting enabled the ICE-6502/65C02 debugger; see [ICE Debugger](#ice-debugger) for more details. In addition, this setting adds a 1-pixel wide green border to the image, so you can determine whether the TV is overscanning or not. Many TVs (especially LG) will overscan 576p video.
 
@@ -338,12 +332,6 @@ These apply to both the BBC Master and  BBC Micro (Model B) cores:
 
 hdmi_aspect = 0
 
-; Internal 6502 Co Processor
-;     0=off
-;     1=on
-
-copro = 0
-
 ; ICE Debugger (via UART on Joystick2)
 ;     0=off
 ;     1=on
@@ -418,6 +406,13 @@ crc0F = 64af
 ; BBC Model B specific settings
 ; =====================================
 
+; Co Processor selection
+;     0=disabled
+;     1=internal
+;     2=external
+
+copro = 0
+
 ; Keyboard DIP settings
 ; See p246 of Advanced User Guide
 
@@ -441,6 +436,92 @@ crc0D = 0000
 crc0E = 36b8
 crc0F = 4274
 ```
+## Co Processor Support
+
+BeebFPGA provides support for:
+* Internal 4MHz 65C02 Co Processor (for Tube Elite!)
+* External PiTubeDirect Co Processor
+
+The Internal Co Processor is always available, as it's included in the FPGA design itself.
+
+The External Co Processor requires a Pi Accelerator to be present, and that this is running the PiTubeDirect firmware. Specifically, the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) release of PiTubeDirect must be used. This release should be unzipped onto a blank FAT32 formatted SD card.
+
+When the BeebFPGA core boots, it passively detects the presence of the external Co Processor by looking for a specific value (0x55) asserted on the data bus by the PiTubeDirect firmware using weak pullups. Only if this value is detected is the external Co Processor bus interface enabled. This prevents the possiblity of bus conflicts between BeebFPGA and the Pi if other firmware (such as the NextPi firmware) is installed.
+
+The boot screen will indicate whether the external Co Processor has been detected, for example:
+* External PiTube detected (0x55)
+* External PiTube not detected (0xXX)
+
+The External Co Processor will default to a very fast 65C02 core. To change to another Co Processor, use:
+```
+*FX 151,230,n
+
+ n   Processor
+ 0   65C02 (fast)
+ 1   65C02 (3MHz, for games compatbility)
+ 2   65C102 (fast)
+ 3   65C102 (4MHz, for games compatbility)
+ 4   Z80 (1.21)
+ 5   Z80 (2.00)
+ 6   Z80 (2.2c)
+ 7   Z80 (2.30)
+ 8   80286
+ 9   MC6809
+11   PDP-11
+12   ARM2
+13   32016
+14   Disable
+15   ARM Native
+16   LIB65C02 64K
+17   LIB65C02 256K Turbo
+18   65C816 (Dossy)
+19   65C816 (ReCo)
+20   OPC5LS
+21   OPC6
+22   OPC7
+24 * 65C02 (JIT)
+28   Ferranti F100-L
+```
+PiTubeDirect also includes a VDU driver allowing HDMI output and many screen modes. See [Pi-VDU-Driver](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Driver) and [Pi-VDU-Fonts](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Fonts) for more details.
+
+On the Model B the Config-9 button can be used to cycle between the available Co Processors:
+* Off
+* Internal
+* External
+
+The default is Off, but this may be changed by editing the copro property in the beeb.cfg file.
+
+On the Master the Co Processor selection is controlled by MOS *CONFIGURE commands:
+
+To enable Co Processor support:
+```
+*CONFIGURE TUBE
+```
+To enable Co Processor support:
+```
+*CONFIGURE NOTUBE
+```
+To select the internal Co Processor:
+```
+*CONFIGURE INTUBE
+```
+To select the external Co Processor:
+```
+*CONFIGURE EXTUBE
+```
+The defaults are:
+```
+*CONFIGURE NOTUBE
+*CONFIGURE EXTUBE
+```
+The *STATUS command will display the current configuration.
+
+The defaults can by modified in the beeb.cfg file using the cmos0f and cmos10 settings:
+```
+; cmos0f bit 0 is 0:NOTUBE 1:TUBE
+; cmos10 bit 2 is 0:INTUBE 1:EXTUBE
+```
+
 ## ICE Debugger
 
 The BBC Cores now include a powerful ICE ("In-Circuit-Emulator) debugger, to allow machine code programs running on the core to be debugger.

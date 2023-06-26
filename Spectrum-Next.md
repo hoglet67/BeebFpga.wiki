@@ -378,8 +378,8 @@ cmos0B = 63 ; ADFS startup options, keyboard settings, floppy params
 cmos0C = 20 ; Keyboard auto-repeat delay
 cmos0D = 08 ; Keyboard auto-repeat rate
 cmos0E = 0A ; Printer ignore character
-cmos0F = 2D ; Default printer type, serial baud rate, ignore status and TUBE select
-cmos10 = 80 ; Default serial data format, auto boot option, int/ext TUBE, bell amplitude
+cmos0F = 2C ; Default printer type, serial baud rate, ignore status and TUBE select
+cmos10 = 84 ; Default serial data format, auto boot option, int/ext TUBE, bell amplitude
 
 ; ROM CRCs, for checking during boot
 
@@ -439,23 +439,97 @@ crc0F = 4274
 ## Co Processor Support
 
 BeebFPGA provides support for:
-* Internal 4MHz 65C02 Co Processor (for Tube Elite!)
-* External PiTubeDirect Co Processor
+* an internal 4MHz 65C02 Co Processor (for Tube Elite!)
+* an external PiTubeDirect Co Processor (using the Raspberry Pi Accelerator)
 
 The Internal Co Processor is always available, as it's included in the FPGA design itself.
 
 The External Co Processor requires a Pi Accelerator to be present, and that this is running the PiTubeDirect firmware. Specifically, the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) release of PiTubeDirect must be used. This release should be unzipped onto a blank FAT32 formatted SD card.
 
-When the BeebFPGA core boots, it passively detects the presence of the external Co Processor by looking for a specific value (0x55) asserted on the data bus by the PiTubeDirect firmware using weak pullups. Only if this value is detected is the external Co Processor bus interface enabled. This prevents the possiblity of bus conflicts between BeebFPGA and the Pi if other firmware (such as the NextPi firmware) is installed.
+### Co Processor Configuration on the Model B Core
+
+On the Model B the Config-9 button can be used to cycle between the Co Processors options:
+* Off
+* Internal
+* External (if available)
+
+The default is Off.
+
+This default can by modified by editing the Model B core's beeb.cfg file and changing the copro setting:
+```
+; Co Processor selection
+;     0=disabled
+;     1=internal
+;     2=external
+copro = 0
+```
+### Co Processor selection on the Master Core
+
+On the Master the Co Processor selection is controlled by MOS's build-in *CONFIGURE command:
+
+To enable Co Processor support:
+```
+*CONFIGURE TUBE
+```
+To disable Co Processor support:
+```
+*CONFIGURE NOTUBE
+```
+To give the internal Co Processor priority use:
+```
+*CONFIGURE INTUBE
+```
+To give the external Co Processor priority use:
+```
+*CONFIGURE EXTUBE
+```
+After changing these settings, Ctrl-BREAK must be used.
+
+The *STATUS command will display the current configuration.
+
+The defaults are:
+```
+*CONFIGURE NOTUBE
+*CONFIGURE EXTUBE
+```
+These defaults can by modified by editing the Master core's beeb.cfg file and changing the cmos0f/cmos10 settings:
+```
+; cmos0f bit 0 is 0:NOTUBE 1:TUBE
+
+; Default to *CONFIGURE NOTUBE
+cmos0F = 2C
+; Default to *CONFIGURE TUBE
+cmos0F = 2D
+
+; cmos10 bit 2 is 0:INTUBE 1:EXTUBE
+
+; Default to *CONFIGURE INTUBE
+cmos10 = 80
+; Default to *CONFIGURE EXTUBE
+cmos10 = 84
+```
+### External Co Processor detection
+
+When the FPGA core boots, it passively detects the presence of the external Co Processor by looking for a specific value (0x55) asserted on the data bus by the PiTubeDirect firmware using weak pullups. Only if this value is detected is the external Co Processor bus interface enabled. This prevents the possiblity of bus conflicts between BeebFPGA and the Pi if other firmware (such as the NextPi firmware) is installed.
 
 The boot screen will indicate whether the external Co Processor has been detected, for example:
 * External PiTube detected (0x55)
 * External PiTube not detected (0xXX)
 
-The External Co Processor will default to a very fast 65C02 core. To change to another Co Processor, use:
+### External Co Processor usage
+
+The PiTubeDirect firmware implements multiple different BBC Micro Co Processor.
+
+It will default to Co Pro number 24, which is a very fast 65C02 that uses "JIT" technology to run at an equivalent speed of 500MHz.
+
+To select another Co Processor, use:
 ```
 *FX 151,230,n
+```
+then press Ctrl-BREAK.
 
+The following values of n are supported:
+```
  n   Processor
  0   65C02 (fast)
  1   65C02 (3MHz, for games compatbility)
@@ -482,45 +556,60 @@ The External Co Processor will default to a very fast 65C02 core. To change to a
 24 * 65C02 (JIT)
 28   Ferranti F100-L
 ```
+### External Co Processor Test Programs
+
+The External Co Processor has some built-in test programs.
+
+1. SPHERE Test
+
+This is a simple graphical test.
+```
+OLD
+LIST
+RUN
+```
+LIST will show the PiTubeDirect firmware version.
+
+2. TRIANGLE Test
+
+This is another simple graphical test.
+```
+PAGE=&C00
+OLD
+RUN
+```
+3. CLOCKSP
+
+This is a standard BBC benchmark.
+```
+PAGE=&1000
+OLD
+RUN
+````
+4. Co Proessor List
+
+This will list the available Co Processors.
+```
+CALL &2000
+```
+5. 6502 DORMANN Tests
+
+This is a 6502 test suite written by Klaus Dormann.
+```
+CALL&3400
+```
+6. 65C02 DORMANN Tests
+
+This is a 65C02 test suite written by Klaus Dormann.
+```
+CALL&C000
+```
+
+### VDU Driver
+
 PiTubeDirect also includes a VDU driver allowing HDMI output and many screen modes. See [Pi-VDU-Driver](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Driver) and [Pi-VDU-Fonts](https://github.com/hoglet67/PiTubeDirect/wiki/Pi-VDU-Fonts) for more details.
 
-On the Model B the Config-9 button can be used to cycle between the available Co Processors:
-* Off
-* Internal
-* External
-
-The default is Off, but this may be changed by editing the copro property in the beeb.cfg file.
-
-On the Master the Co Processor selection is controlled by MOS *CONFIGURE commands:
-
-To enable Co Processor support:
-```
-*CONFIGURE TUBE
-```
-To enable Co Processor support:
-```
-*CONFIGURE NOTUBE
-```
-To select the internal Co Processor:
-```
-*CONFIGURE INTUBE
-```
-To select the external Co Processor:
-```
-*CONFIGURE EXTUBE
-```
-The defaults are:
-```
-*CONFIGURE NOTUBE
-*CONFIGURE EXTUBE
-```
-The *STATUS command will display the current configuration.
-
-The defaults can by modified in the beeb.cfg file using the cmos0f and cmos10 settings:
-```
-; cmos0f bit 0 is 0:NOTUBE 1:TUBE
-; cmos10 bit 2 is 0:INTUBE 1:EXTUBE
-```
+To enable this, edit the cmdline.txt file on the Pi SD Card and set vdu=1
 
 ## ICE Debugger
 

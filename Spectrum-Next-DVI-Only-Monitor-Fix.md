@@ -4,7 +4,7 @@ HDMI is based on the DVI. It uses the same [TMDS](https://en.wikipedia.org/wiki/
 
 Although HDMI is intended to be backwards comaptible with DVI, some older DVI monitors will not display a HDMI signal that includes this additional audio data.
 
-The Spectrum Next core supports audio data on HDMI, and the FPGA core enables this by. The Spectrum Next firmware does allow HDMI audio to be disabled by including a property HDMISound=0 in the CONFIG.INI file. Unfortunately the firmware applies this property quite late in the boot sequence. The net effect of this is some older DVI monitors display a blank boot screen, making hard to configure the core, or to load additional cores.
+The Spectrum Next core supports audio data on HDMI, and the FPGA core enables this by default. The Spectrum Next firmware does allow HDMI audio to be disabled by including a property HDMISound=0 in the CONFIG.INI file. Unfortunately the firmware applies this property quite late in the boot sequence. The net effect of this is some older DVI monitors display a blank boot screen, making hard to configure the core, or to load additional cores.
 
 The solution to this is to build a custom version of the firmware (the TBBLUE.FW file) with the following change to [update_video_settings()](https://gitlab.com/thesmog358/tbblue/-/blob/master/src/firmware/app/src/config.c#L219) 
 

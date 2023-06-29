@@ -73,7 +73,7 @@ On the Spectrum Next SD card do the following:
 
 1. Save a copy of the existing /TBBLUE.FW, for example by renaming it to /TBBLUE.OLD
 1. Copy your new TBBLUE.FW file to /TBBLUE.FW
-1. Edit the /machines/NEXT/CONFIG.INI file and set HDMISound=0
+1. Edit the /machines/next/CONFIG.INI file and set HDMISound=0
 
 
 

@@ -14,23 +14,26 @@
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
 
-This page has been updated to reflect the Beta 8 release, which is available here:
+This page has been updated to reflect the Beta 9 release, which is available here:
 
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-The Beta 8 release adds the following major feature:
-* External Pi Tube Coprocessor support using the PiTubeDirect Pi Firmware
+The Beta 9 release adds the following major feature:
+* Support for the KS2 machines (with the Artix 7 FPGA)
 
-The Beta 8 release adds the following minor features:
-* VideoNuLA now implements attribute mode 3 (Thomson)
-* T65 6502 Core updated to the version from AtomBusMon
-* Synchronize HDMI audio enable signal (prevents rare HDMI black screen crash)
+The Beta 9 release adds the following minor features:
+* Add leds (including motor) to PS2 keyboard (thanks to Dominic Beesley)
+* Fix mouse direction and delay (thanks to Dominic Beesley)
+* Update ADFS to work with the Spec Next SD card (needs a seperate ADFS partition)
+
+The ADFS change allows second processors running on the PiTubeDirect on the Pi Accelerator to access an ADFS hard-disk based file system. This is necessary for second processors like the 80186 (DOSPlus) and the 32016 (Panos).
 
 ## Important: Changes for Beta 4 and later
 
 Important: The Beta 4 and later releases require version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
 
 Earlier releases can be found here:
+* [Beta 8](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta8) (2023-07-26)
 * [Beta 7](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta7) (2022-06-17)
 * [Beta 6](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta6) (2022-06-08)
 * [Beta 5](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta5) (2022-04-08)

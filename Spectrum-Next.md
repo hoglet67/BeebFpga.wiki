@@ -462,7 +462,7 @@ BeebFPGA provides:
 
 The Internal Co Processor is always available, as it's included in the FPGA itself.
 
-The External Co Processor requires a Pi Accelerator to be present, and this needs to be running the PiTubeDirect firmware. Specifically, the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) release of PiTubeDirect must be used. This release should be unzipped onto a blank FAT32 formatted SD card.
+The External Co Processor requires a Pi Accelerator to be present, and this needs to be running the PiTubeDirect firmware. Specifically, the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) or [indigo-alpha](https://github.com/hoglet67/PiTubeDirect/releases) releases of PiTubeDirect must be used. This release should be unzipped onto a blank FAT32 formatted SD card.
 
 PiTubeDirect also provides a second display, using the mini-HDMI port on the Raspberry Pi.
 

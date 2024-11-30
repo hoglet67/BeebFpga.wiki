@@ -96,6 +96,7 @@ The MMFS release bundle contains the following files:
 ./machines/bbcmaster/beeb.cfg
 ./machines/bbcmaster/blank.rom
 ./machines/bbcmaster/core.bit
+./machines/bbcmaster/core2.bit
 ./machines/bbcmaster/core.cfg
 ./machines/bbcmaster/dfs.rom
 ./machines/bbcmaster/edit.rom

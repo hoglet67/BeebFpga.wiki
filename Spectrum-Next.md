@@ -110,6 +110,7 @@ The MMFS release bundle contains the following files:
 ./machines/bbcmodelb/beeb.cfg
 ./machines/bbcmodelb/blank.rom
 ./machines/bbcmodelb/core.bit
+./machines/bbcmodelb/core2.bit
 ./machines/bbcmodelb/core.cfg
 ./machines/bbcmodelb/os12.rom
 ./machines/bbcmodelb/rammas6.rom

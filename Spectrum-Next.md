@@ -136,9 +136,9 @@ The BBC Master core preloads the following ROMs:
 * Basic 4 (ROM 12)
 * Edit (ROM 11)
 * View Sheet (ROM 10)
-* DFS (ROM 9)
-* Owl Logo (ROM 8)
-* MMFS (ROM 3; a SD Card File System)
+* MMFS (ROM 9; a SD Card File System)
+* DFS (ROM 8)
+* Owl Logo (ROM 3)
 
 The ROMs are preloaded by the Spec Next Multi-Core loader. Control is then passed to the Beeb core, which validates each of the ROMs by doing a CRC check, before starting the core. This only takes a few seconds, and is useful because of ROM corruption issues (that are hopefully now resolved).
 

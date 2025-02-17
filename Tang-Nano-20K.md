@@ -17,7 +17,7 @@ These share a common features set:
    * HDMI audio output
    * S/PDIF audio output
    * I2S on-board audio output (that directly connects to an 8 ohm speaker)
-   * Analog audio output (coming soon) usimg internal 1-bit DAC
+   * Analog audio output (coming soon) using internal 1-bit DAC
    * Digital volume control
 * PS/2 Keyboard
 * PS/2 Mouse (coming soon)

@@ -37,12 +37,17 @@ There isn't yet an officicial release, so need to build it from source using the
 
 # Connecting up the Tang Nano 20K
 
-A minimal setup for BeebFPGA on the Tang Nano 20K uses the following external devices:
+The USB-C port on the Tang Nano 20K serves three purpose:
+* a power input (5V @ 500mA max)
+* access to the integrated programmer (/dev/USB0 on Linux)
+* access to the TangNano20K> console and the BeebFPGA ICE-65C02 Debugger (/dev/USB1 on Linux)
+
+A minimal setup for BeebFPGA on the Tang Nano 20K uses the following external peripheral:
 * a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support refresh rates of 50Hz.
 * a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32, and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
-* a PS/2 keyboard. This should be connected to pin 73 (Clock), pin 74 (Data), Ground (0V) and VCC (3.3V). 
+* a PS/2 keyboard. This should be connected to pin 73 (Clock), pin 74 (Data), Ground (0V) and VCC (3.3V).
 
-IMPORTANT: The Tang Nano 20K is a 3.3V device and is NOT 5V tolerant (i.e. voltages greater than 3.3V may damage the inputs). PS/2 keyboards are designed to be powered from 5V. The PS/2 clock and data lines are "open collector" with the keyboard including resistors (~10KB) that pull these up to VCC. To safely connect a PS/2 keyboard you need to do one of the following:
+IMPORTANT: The Tang Nano 20K is a 3.3V device and is NOT 5V tolerant (i.e. voltages above 3.3V may damage the inputs). PS/2 keyboards are designed to be powered from 5V. The PS/2 clock and data lines are "open collector" with the keyboard including resistors (~10KB) that pull these up to VCC. To safely connect a PS/2 keyboard you need to do one of the following:
 1. power the keyboard from VCC=3.3V and hope that it still works (many do, some don't but no damage will occur)
 1. power the keyboard from VCC=5V and clamp the clock and data lines to 3.3V using 3.3V zener diodes (to 0V)
 1. power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V)

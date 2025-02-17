@@ -1,6 +1,7 @@
 # Introduction
 
 This thread contains a few notes to help you get up and running with BeebFpga on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html).
+![IMG_3182](https://github.com/user-attachments/assets/b7330d70-1e1e-4984-b925-b8671e8ac6ed)
 
 BeebFpga on the Tang Nano 20K provides:
 * a BBC Micro (Model B) configuration, using the cycle accurate T65 6502 implementation
@@ -219,18 +220,185 @@ A note of caution: the Tang Nano 20K is a 3.3V device and is not 5V tolerant (i.
 1. power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V)
 1. power the keyboard from VCC=5V and use a cheap level shifter between it and the Tang Nano 20K
 
-Other supported connections:
-* pin 
+Supported external connections:
+* PS/2 Keboard (Clock: pin 73; Data: pin 74)
+* PS/2 Mouse (Clock: pin 75; Data: pin 77)
+* S/PDIF digital audio (pin 86) [ needs a few passive components for signal conditioning ]
+* Analog audio output [ coming soon; needs a few passive components for signal conditioning ]
+* Dual joysticks [ future aspiration, using the DualShock 2 (DS2) CLK/ATTN/CMD/DATA standard ]
 
-
-
-
-
-
-
-
-# Testing BeebFpga
+# Using BeebFpga
 
 If the programming is successful, you should see the familiar BBC Computer 32K screen on the HDMI output.
 
-TODO
+## Buttons on the Tang Nano 20K
+
+Pressing button S1 on the Tang Nano 20K will cycle through:
+- BBC Model B (Co Processor off) [ default ]
+- BBC Master 128 (Co Processor off)
+- BBC Model B (Co Processor on)
+- BBC Master 128 (Co Processor on)
+
+Pressing button S2 on the Tang Nano 20K will cycle through:
+- HDMI output [ default ]
+- DVI output
+
+If .you are met with a black screen on startup, try pressing S2.
+
+## Config options on the PS/2 Keyboard
+
+The PS/2 keyboard provide access to several other configuration options:
+- Ctrl-Alt F1 Decreate audio volume
+- Ctrl-Alt F2 Increase audio volume 
+- Ctrl-Alt F3 Toggle the S/PDIF audio between the resampler output (48KHz) and direct from the Music 5000 (46.875KHz)
+- Ctrl-Alt F4 Toggle the Music 5000 Low Pass filter On (default) and Off
+- Ctrl-Alt F5 Toggle the HDMI audio between resampler output (48KHz) and the old internal Mixer (no resampling)
+
+The volume control is part of the resampler and has a linear range of 0 to 255, with the default being 63. The above controls currently work in steps of one, so it can take a lot of key presses to make a noticable different. We'll change to a logorithmic range soon with fewer steps.
+
+## Programming optionbs
+
+The 6 onboard LEDs can be controlled by writing to &FC50. Values between &80 and &BF will active the LEDs, with bits 5..0 of the value setting the controlling the individual LEDs.
+
+The RGB LED can be controlled by reading/writing the following locations:
+- &FC51 (Red)
+- &FC52 (Green)
+- &FC53 (Blue)
+The range is 0 to 255 but values above 63 are very bright indeed. You have been warned.
+
+The resampler volume can also be read/written through location &FC54.
+
+## Use of the MMFS SD Card File System
+
+MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in the Beeb FPGA Cores. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and is a concatenation of 511 raw 200KB 80-track disc images.
+
+There are two limitations with MMFS's use of the SD Card:
+- BEEB.MMB must be one of the first 16 files in the root directory
+- BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
+
+Here is a link to a standard BEEB.MMB file:
+https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
+
+It contains the following
+- Disk 0: Stairway to Hell Archive MENU
+- Disk 1: Beeb FPGA Support Disk
+- Disk 2: MMFS 1.44 ROM images
+- Disk 3: Klaus Dormann 6502 Test Suite
+- Disk 4: Bruce Clark BCD Test Suite
+- Disks 20-252: Stairway to Hell Archive Disks
+- Disk 299: 6502 Co Processor Life
+- Disks 301-315: Beeb SID Demos
+- Disk 320: Music 5000 System Disk
+- Disks 323-352: Music 5000 Compilation Disks
+- Disk 360: Bad Apple
+- Disk 370: Video NulA System Disk
+- Disk 371-377: Video NulA Demo Disks (gallery, games, etc)
+- Disk 400-437: Retro Software Games
+
+See the examples section below for some things to actually try out!
+
+The complete MMFS Command Reference can be found here:
+https://github.com/hoglet67/MMFS/wiki/Command-Reference
+
+## ICE-65C02 Debugger
+
+The Debugger version of the BeebFPGA contained the ICE-65C02 debugger.
+
+To use this, start a terminal program and connect to the USB serial port.
+
+For example, on Linux:
+```
+gtkterm -p /dev/ttyUSB1 -s 115200
+```
+When the core boots (or when pressing button S1) you should see a banner like:
+
+[TODO refresh this]
+```
+ICE-65C02 In-Circuit Emulator version 0.981
+Compiled at 16:19:10 on Dec 15 2019
+8 watches/breakpoints implemented
+Tracing every 1 instructions while single stepping
+CPU free running...
+```
+Hitting return in the terminal emulator should get you a command prompt:
+```
+>>
+```
+You can then type help:
+```
+>> help
+```
+Further documention can be found here:
+https://github.com/hoglet67/AtomBusMon/wiki
+
+In particular, there is a command reference here:
+https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
+
+## Examples from standard the MMFS disk image
+
+These instructions all assume the Master version of the Core is loaded, and the membrane keyboard is being used.
+
+### Planetoids
+
+- Shift-BREAK to boot STH Menu
+- 43
+- E
+- Enter
+
+### Rocket Raid
+
+- Shift-BREAK to boot STH Menu
+- 47
+- T
+- Enter
+
+### Pheonix (by Tricky)
+
+- *DBOOT 436
+
+### Tube Elite
+
+- Enable the Co Processor by pressing Config-9 (Yellow + 9)
+- Control Break (Control = GRAPH key)
+- *DIN 45
+- *TUBEELT
+- Press Space
+- Press F0 (Extend-0) to launch
+
+The flight controls are documented here:
+http://www.elitehomepage.org/playguide.htm#A14
+
+And here's a scan of the original "Space Trader's Flight Training Manual":
+https://openretro.org/file/37a540d376344ac9add72431ecf70ab46dfb7fe4
+
+The Spec Next keyboard layout is not ideal for this!
+
+### Music 5000
+
+- *DBOOT 320
+- *DBOOT 320
+- Use Up/Down/Enter to select "Load program"
+- enter filename: ppach
+- Enter to "Run program"
+
+Other music files on this disc are:
+- concert
+- pavane
+- ppach
+- jukebox
+
+After pressing Escape, F0 (Extend-0) will return to the menu.
+
+### Beeb SID
+
+- *UNPLUG 9
+- Control BREAK
+- *DBOOT 305
+( or any disk from 301 to 315)
+
+### VideoNuLA Gallery 1/2
+
+- *UNPLUG 9
+- Control BREAK
+- *DBOOT 371 or *DBOOT 372
+

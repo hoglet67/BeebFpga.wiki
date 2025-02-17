@@ -35,7 +35,36 @@ BeebFpga for the Tang Nano 20K is still in development. The latest code can be f
 
 There isn't yet an officicial release, so need to build it from source using the Gowin EDA IDA. This is covered next.
 
-# Installing Gowin EDA
+# Connecting up the Tang Nano 20K
+
+A minimal setup for BeebFPGA on the Tang Nano 20K uses the following external devices:
+* a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support refresh rates of 50Hz.
+* a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32, and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
+* a PS/2 keyboard. This should be connected to pin 73 (Clock), pin 74 (Data), Ground (0V) and VCC (3.3V). 
+
+IMPORTANT: The Tang Nano 20K is a 3.3V device and is NOT 5V tolerant (i.e. voltages greater than 3.3V may damage the inputs). PS/2 keyboards are designed to be powered from 5V. The PS/2 clock and data lines are "open collector" with the keyboard including resistors (~10KB) that pull these up to VCC. To safely connect a PS/2 keyboard you need to do one of the following:
+1. power the keyboard from VCC=3.3V and hope that it still works (many do, some don't but no damage will occur)
+1. power the keyboard from VCC=5V and clamp the clock and data lines to 3.3V using 3.3V zener diodes (to 0V)
+1. power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V)
+1. power the keyboard from VCC=5V and use a cheap level shifter between it and the Tang Nano 20K
+
+External connections to the DIP header:
+* PS/2 Keboard (Clock: pin 73; Data: pin 74)
+* PS/2 Mouse (Clock: pin 75; Data: pin 77)
+* S/PDIF digital audio (pin 86) [ needs a few passive components for signal conditioning ]
+* Analog audio output [ coming soon; needs a few passive components for signal conditioning ]
+* Dual joysticks [ future aspiration, using the DualShock 2 (DS2) CLK/ATTN/CMD/DATA standard ]
+
+# Programming the Tang Nano 20K
+
+There are several steps to this:
+1. Installing the Gowin EDA Development/Programming software
+2. Building BeebFpga from the source files in github
+3. Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)
+4. Programming the ROM Image (into external FLASH)
+5. Programming the FPGA Bitstream (into either FPGA SRAM or external FLASH)
+
+## Installing Gowin EDA
 
 You need to download and install the latest version of the "Gowin EDA" IDE which is used for developing and programming the Gowin family of FPGAs. This can be found on the Gowin website.
 
@@ -66,7 +95,7 @@ tar xf Gowin_V1.9.11_linux.tar.gz
 ```
 (this URL actually seems to bypass the requirement to register, but it's polite to do so anyway)
 
-# Building BeebFpga
+## Building BeebFpga from the source files in github
 
 First, make sure you have git installed:
 ```
@@ -94,13 +123,6 @@ Once the project is open:
 - a few WARNINGs are normal, but there should be no ERRORs
 
 If the build is successful, then you can continue on to the programming step.
-
-# Programming the Tang Nano 20K
-
-There are actually three parts to this:
-1. Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)
-2. Programming the ROM Image (into external FLASH)
-3. Programming the FPGA Bitstream (into either FPGA SRAM or external FLASH)
 
 ## Programming the MS5351 Clock Generator
 
@@ -208,25 +230,6 @@ Once the board is detected, you should see a "device" line that starts with GW2A
 
 Click on the device line to select it, then select Program.
 
-# Connections
-
-A minimal setup for BeebFPGA on the Tang Nano 20K uses the following external devices:
-* a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support refresh rates of 50Hz.
-* a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32, and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
-* a PS/2 keyboard. This should be connected to pin 73 (Clock), pin 74 (Data), Ground (0V) and VCC (3.3V). 
-
-A note of caution: the Tang Nano 20K is a 3.3V device and is not 5V tolerant (i.e. voltages greater than 3.3V may damage the inputs). PS/2 keyboards are designed to be powered from 5V. The PS/2 clock and data lines are "open collector" with the keyboard including resistors (~10KB) that pull these up to VCC. To safely connect a PS/2 keyboard you need to do one of the following:
-1. power the keyboard from VCC=3.3V and hope that it still works (many do, some don't but no damage will occur)
-1. power the keyboard from VCC=5V and clamp the clock and data lines to 3.3V using 3.3V zener diodes (to 0V)
-1. power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V)
-1. power the keyboard from VCC=5V and use a cheap level shifter between it and the Tang Nano 20K
-
-Supported external connections:
-* PS/2 Keboard (Clock: pin 73; Data: pin 74)
-* PS/2 Mouse (Clock: pin 75; Data: pin 77)
-* S/PDIF digital audio (pin 86) [ needs a few passive components for signal conditioning ]
-* Analog audio output [ coming soon; needs a few passive components for signal conditioning ]
-* Dual joysticks [ future aspiration, using the DualShock 2 (DS2) CLK/ATTN/CMD/DATA standard ]
 
 # Using BeebFpga
 

@@ -42,7 +42,7 @@ The USB-C port on the Tang Nano 20K serves three purpose:
 * access to the integrated programmer (/dev/USB0 on Linux)
 * access to the TangNano20K> console and the BeebFPGA ICE-65C02 Debugger (/dev/USB1 on Linux)
 
-A minimal setup for BeebFPGA on the Tang Nano 20K uses the following external peripheral:
+A minimal setup for BeebFPGA on the Tang Nano 20K uses the following external peripherals:
 * a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support refresh rates of 50Hz.
 * a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32, and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
 * a PS/2 keyboard. This should be connected to pin 73 (Clock), pin 74 (Data), Ground (0V) and VCC (3.3V).
@@ -53,7 +53,7 @@ IMPORTANT: The Tang Nano 20K is a 3.3V device and is NOT 5V tolerant (i.e. volta
 1. power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V)
 1. power the keyboard from VCC=5V and use a cheap level shifter between it and the Tang Nano 20K
 
-External connections to the DIP header:
+External connections on the DIP header:
 * PS/2 Keboard (Clock: pin 73; Data: pin 74)
 * PS/2 Mouse (Clock: pin 75; Data: pin 77)
 * S/PDIF digital audio (pin 86) [ needs a few passive components for signal conditioning ]

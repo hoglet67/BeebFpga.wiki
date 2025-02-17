@@ -33,7 +33,7 @@ These share a common features set:
 
 BeebFpga for the Tang Nano 20K is still in development. The latest code can be found in github on the [dev-tang-debugger](https://github.com/hoglet67/BeebFpga/tree/dev-tang-debugger) branch.
 
-There isn't yet an officicial release, so need to build it from source using the Gowin EDA IDA. This is covered next.
+There isn't yet an officicial release, so need to build it from source using the Gowin EDA IDA. This is covered later on.
 
 # Connecting up the Tang Nano 20K
 

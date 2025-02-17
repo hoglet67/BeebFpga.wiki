@@ -9,7 +9,11 @@ BeebFpga on the Tang Nano 20K provides:
 
 These share a common features set:
 * High quality HDMI/DVI output @ 50Hz
-* High quality 48KHz stero digital audio using resampler baseed on a 3840-tap polyphase filter:
+* PSG (76489) audio (mono)
+* SID audio (mono)
+* Music 5000 audio with/without a low pass filter (stereo)
+* High quality audio resampler/mixer based on a 3840-tap polyphase filter:
+   * Three input sources: PSG, SID and Music 5000
    * HDMI audio output
    * S/PDIF audio output
    * I2S on-board audio output (that directly connects to an 8 ohm speaker)
@@ -18,9 +22,6 @@ These share a common features set:
 * PS/2 Keyboard
 * PS/2 Mouse (coming soon)
 * Dual Joystick support (coming soon)
-* PSG (76489) audio (mono)
-* SID audio (mono)
-* Music 5000 audio with/without a low pass filter (stereo)
 * Internal 4MHz 65C02 Co Processor (for Tube Elite!)
 * VideoNuLA (an extended colour palette, and additional screen modes)
 * SD Card File System supported by MMFSv1 and MMFSv2 file systems

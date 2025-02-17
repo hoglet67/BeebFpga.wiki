@@ -2,6 +2,33 @@
 
 This thread contains a few notes to help you get up and running with BeebFpga on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html).
 
+BeebFpga on the Tang Nano 20K provides:
+* a BBC Micro (Model B) configuration, using the cycle accurate T65 6502 implementation
+* a BBC Master configuration, using Alan Daly's 65C02 implementation
+
+These share a common features set:
+* High quality HDMI/DVI output @ 50Hz
+* High quality 48KHz stero digital audio using resampler baseed on a 3840-tap polyphase filter:
+   * HDMI audio output
+   * S/PDIF audio output
+   * I2S on-board audio output (that directly connects to an 8 ohm speaker)
+   * Analog audio output (coming soon) usimg internal 1-bit DAC
+   * Digital volume control
+* PS/2 Keyboard
+* PS/2 Mouse (coming soon)
+* Dual Joystick support (coming soon)
+* PSG (76489) audio (mono)
+* SID audio (mono)
+* Music 5000 audio with/without a low pass filter (stereo)
+* Internal 4MHz 65C02 Co Processor (for Tube Elite!)
+* VideoNuLA (an extended colour palette, and additional screen modes)
+* SD Card File System supported by MMFSv1 and MMFSv2 file systems
+* Integrated ICE 6502/65C02 debugger
+* Software control of the 6 onboard LEDs via ?&FC50
+* Software control of the RGB LED via ?&FC51/2/3
+* Software control of the digital volume control via ?&FC54
+* Various configuation options (via the PS/2 keyboard)
+
 BeebFpga for the Tang Nano 20K is still in development. The latest code can be found in github on the [dev-tang-debugger](https://github.com/hoglet67/BeebFpga/tree/dev-tang-debugger) branch.
 
 There isn't yet an officicial release, so need to build it from source using the Gowin EDA IDA. This is covered next.
@@ -178,6 +205,29 @@ You should immediately see Cable Setting dialog box. If the Gowin USB cable has 
 Once the board is detected, you should see a "device" line that starts with GW2AR and is setup for the FPGA SRAM option.
 
 Click on the device line to select it, then select Program.
+
+# Connections
+
+A minimal setup for BeebFPGA on the Tang Nano 20K uses the following external devices:
+* a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support refresh rates of 50Hz.
+* a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32, and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
+* a PS/2 keyboard. This should be connected to pin 73 (Clock), pin 74 (Data), Ground (0V) and VCC (3.3V). 
+
+A note of caution: the Tang Nano 20K is a 3.3V device and is not 5V tolerant (i.e. voltages greater than 3.3V may damage the inputs). PS/2 keyboards are designed to be powered from 5V. The PS/2 clock and data lines are "open collector" with the keyboard including resistors (~10KB) that pull these up to VCC. To safely connect a PS/2 keyboard you need to do one of the following:
+1. power the keyboard from VCC=3.3V and hope that it still works (many do, some don't but no damage will occur)
+1. power the keyboard from VCC=5V and clamp the clock and data lines to 3.3V using 3.3V zener diodes (to 0V)
+1. power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V)
+1. power the keyboard from VCC=5V and use a cheap level shifter between it and the Tang Nano 20K
+
+Other supported connections:
+* pin 
+
+
+
+
+
+
+
 
 # Testing BeebFpga
 

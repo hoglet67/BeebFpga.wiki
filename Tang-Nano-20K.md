@@ -8,8 +8,8 @@
 * [Building BeebFpga from the source files in github](#building-beebfpga-from-the-source-files-in-github)
 * [Programming the Tang Nano 20K](#programming-the-tang-nano-20k)
    * [Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)](#K#programming-the-ms5351-clock-generator)
-   * [Programming the ROM Image (into external FLASH)](#programming-the-beeb-rom-image)
-   * [Programming the FPGA Bitstream (into either FPGA SRAM or external FLASH)](#programming-the-fpga-bitstream-image)
+   * [Programming the ROM Image (into external FLASH)](#programming-the-rom-image)
+   * [Programming the FPGA Bitstream(into either FPGA SRAM or external FLASH)](#programming-the-fpga-bitstream)
 * [Using BeebFpga](#using-beebfpga)
 
 # Introduction
@@ -214,7 +214,7 @@ Unfortunately, the parameters that pll_clk chooses are:
 
 The ratio here is (130 + 218453/1048575) / (29 + 660213/1048575) which works out to 1125.0000311552 / 256. That's an error of 27.6 parts per billion, which may not seem much. On a scope, one clock will be sliding past the other at 28ns per second. At this rate, a 48KHz audio sample (20.833us) will be dropped every 744 seconds (12 minutes). Or worse, several samples will be corrupted causing a audible click.
 
-## Programming the Beeb ROM image
+## Programming the ROM image
 
 On startup, BeebFpga loads a set of standard ROMs from external FLASH. So this needs to be programmed with an appropriate set of BBC ROMs. A standard set of ROMs (for both the Model B and Master) are included in ~/BeebFpga/roms directory, together with a build script that concatenates them together. The result is a single 512KB file that contains (upto) sixteen 16KB ROMs for the Model B and another sixteen for the Master. There's are plenty of slots free if you want to add ROMs of your own.
 
@@ -248,13 +248,15 @@ At this point, nothing else needs to be connected, but you might as well also co
 
 ### Using the Programmer part of Gowin EDA
 
-In Gowin EDA, launch the Programmer from the Tools/Programmer menu (or by clicking on the Programmer icon in the toolbar): ![ProgrammerIcon](https://github.com/user-attachments/assets/4d76d5c3-ba8e-402e-b9ad-10dc5cdc8bed)
+In Gowin EDA, launch the Programmer by clicking the Programmer icon:
+
+![ProgrammerIcon](https://github.com/user-attachments/assets/4d76d5c3-ba8e-402e-b9ad-10dc5cdc8bed)
 
 You should immediately see Cable Setting dialog box:
 
 ![CableSettings](https://github.com/user-attachments/assets/8850005b-ce02-46c4-81d4-5e4a899a4548)
 
-If the Gowin USB cable has been detected, click Save to acknowledge this. If not, then try the Query/Detect cable option. If this fails then you likely have a driver problem. Consult the Gowin documentation for instructions on installing the cable drivers.
+If the Gowin USB cable has been detected, click save to acknowledge this. If not, then try the Query/Detect cable option. If this fails then you likely have a driver problem. Consult the Gowin documentation for instructions on installing the cable drivers.
 
 Once the Tang Nano 20K board is detected, you should see a "device" line that starts with GW2AR. Click on the device line to select it:
 
@@ -281,7 +283,6 @@ Info:	Program and Verify flash successfully.
 Info:	Finished.
 Info:	Cost 21.12 second(s)
 ```
-
 ### Using the Programmer_cli command line tool
 
 An alternative method of programming is to use the programmer_cli command line tool directly:
@@ -322,7 +323,7 @@ $ cat 2025-02-18.log
 ```
 For some reason, when invoked like this the tool is unable to find the data directory.
 
-## Programming the FPGA Bitstream image
+## Programming the FPGA Bitstream
 
 The FPGA bitstream can be programmed into either:
 - SRAM, which is quick but non-persistant
@@ -332,14 +333,16 @@ It's recommended you start with the SRAM option as this leaves the default Tang 
 
 ### Using the Programmer part of Gowin EDA
 
-If you still have the programmer open (from programming the ROM image) then close it, and re-open to get the default device configuration:
+If you still have the programmer open, close and re-open it to get the default device configuration:
+
 ![Screenshot from 2025-02-18 16-49-39](https://github.com/user-attachments/assets/84bbf89d-49f2-4087-a022-f5a0f0bb4237)
 
-To program into SRAM, just click the Program button on the tool bar: 
+To program into SRAM, just click the Program button on the tool bar:
+ 
 ![ProgramIcon](https://github.com/user-attachments/assets/a8675bd6-0666-4a1d-b09e-bd6a300555db)
-just click the program button:
 
 To program into FLASH, you first need to edit the device configuration (as decribed above) to:
+
 ![DeviceConfigurationBitstream](https://github.com/user-attachments/assets/aa2ef9cf-1a37-4493-880a-5271df0e1174)
 
 ### Using the Programmer_cli command line tool
@@ -356,11 +359,11 @@ $PROG --run 37 --cable-index 5 --device GW2AR-18 --fsFile ~/atom/BeebFpga/src/go
 ```
 # Using BeebFpga
 
-If the programming is successful, you should see the familiar BBC Computer 32K screen on the HDMI output.
+If the programming is successful you should see the familiar BBC Computer 32K screen on the HDMI monitor.
 
 ## Buttons on the Tang Nano 20K
 
-Pressing button S1 on the Tang Nano 20K will cycle through:
+Pressing button S1 on the Tang Nano 20K will cycle through four machine configurations:
 - BBC Model B (Co Processor off) [ default ]
 - BBC Master 128 (Co Processor off)
 - BBC Model B (Co Processor on)
@@ -370,34 +373,34 @@ Pressing button S2 on the Tang Nano 20K will cycle through:
 - HDMI output [ default ]
 - DVI output
 
-If .you are met with a black screen on startup, try pressing S2.
+If you are using a DVI monitor and are met with a black screen on startup, try pressing S2 to switch to DVI mode.
 
 ## Config options on the PS/2 Keyboard
 
 The PS/2 keyboard provide access to several other configuration options:
-- Ctrl-Alt F1 Decreate audio volume
-- Ctrl-Alt F2 Increase audio volume 
+- Ctrl-Alt F1 Decrease resampler volume
+- Ctrl-Alt F2 Increase resampler volume 
 - Ctrl-Alt F3 Toggle the S/PDIF audio between the resampler output (48KHz) and direct from the Music 5000 (46.875KHz)
-- Ctrl-Alt F4 Toggle the Music 5000 Low Pass filter On (default) and Off
-- Ctrl-Alt F5 Toggle the HDMI audio between resampler output (48KHz) and the old internal Mixer (no resampling)
+- Ctrl-Alt F4 Toggle the Music 5000 Low Pass filter on (default) and off
+- Ctrl-Alt F5 Toggle the HDMI audio between the resampler output (48KHz) and the old internal Mixer (no volume or resampling)
 
 The volume control is part of the resampler and has a linear range of 0 to 255, with the default being 63. The above controls currently work in steps of one, so it can take a lot of key presses to make a noticable different. We'll change to a logorithmic range soon with fewer steps.
 
-## Programming options
+## Controlling the Tang Nano 20K from BASIC
 
-The 6 onboard LEDs can be controlled by writing to &FC50. Values between &80 and &BF will active the LEDs, with bits 5..0 of the value setting the controlling the individual LEDs.
+The 6 onboard LEDs can be controlled by writing to location &FC50. Values between &80 and &BF will activate the LEDs, with bits 5..0 of the value setting the controlling the individual LEDs.
 
 The RGB LED can be controlled by reading/writing the following locations:
 - &FC51 (Red)
 - &FC52 (Green)
 - &FC53 (Blue)
-The range is 0 to 255 but values above 63 are very bright indeed. You have been warned.
+The range is 0 to 255 but values above 63 are seriously bright. You have been warned. If you do try 255, please be careful not to look directly at the LED.
 
-The resampler volume can also be read/written through location &FC54.
+The resampler volume can be read/written through location &FC54.
 
 ## Use of the MMFS SD Card File System
 
-MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in the Beeb FPGA Cores. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and is a concatenation of 511 raw 200KB 80-track disc images.
+MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in Beeb FPGA. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and is a concatenation of 511 raw 200KB 80-track disc images.
 
 There are two limitations with MMFS's use of the SD Card:
 - BEEB.MMB must be one of the first 16 files in the root directory

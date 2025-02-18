@@ -13,32 +13,32 @@
 
 # Introduction
 
-This thread contains a few notes to help you get up and running with BeebFpga on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html).
+This wiki page contains a few notes to help you get up and running with BeebFpga on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html):
 ![IMG_3182](https://github.com/user-attachments/assets/b7330d70-1e1e-4984-b925-b8671e8ac6ed)
 
 BeebFpga on the Tang Nano 20K provides:
-* a BBC Micro (Model B) configuration, using the cycle accurate T65 6502 implementation
-* a BBC Master configuration, using Alan Daly's 65C02 implementation
+* a BBC Model B configuration
+* a BBC Master configuration
 
 These share a common features set:
 * High quality HDMI/DVI output @ 50Hz
 * PSG (76489) audio (mono)
 * SID audio (mono)
 * Music 5000 audio with/without a low pass filter (stereo)
-* High quality audio resampler/mixer based on a 3840-tap polyphase filter:
+* High quality audio mixer/resampler based on a 3840 tap polyphase filter:
    * Three input sources: PSG, SID and Music 5000
+   * Digital volume control
    * HDMI audio output
    * S/PDIF audio output
    * I2S on-board audio output (that directly connects to an 8 ohm speaker)
    * Analog audio output (coming soon) using internal 1-bit DAC
-   * Digital volume control
 * PS/2 Keyboard
-* PS/2 Mouse (coming soon)
-* Dual Joystick support (coming soon)
+* PS/2 Mouse
+* Dual Shock 2 Joystick support (coming soon)
 * Internal 4MHz 65C02 Co Processor (for Tube Elite!)
 * VideoNuLA (an extended colour palette, and additional screen modes)
-* SD Card File System supported by MMFSv1 and MMFSv2 file systems
-* Integrated ICE 6502/65C02 debugger
+* SD Card File System supported by MMFS and MMFS2 file systems
+* Integrated ICE 65C02 debugger
 * Software control of the 6 onboard LEDs via ?&FC50
 * Software control of the RGB LED via ?&FC51/2/3
 * Software control of the digital volume control via ?&FC54
@@ -46,32 +46,32 @@ These share a common features set:
 
 BeebFpga for the Tang Nano 20K is still in development. The latest code can be found in github on the [dev-tang-debugger](https://github.com/hoglet67/BeebFpga/tree/dev-tang-debugger) branch.
 
-There isn't yet an officicial release, so need to build it from source using the Gowin EDA IDA. This is covered later on.
+There isn't yet an officicial release, so you'll need to build it from source using the Gowin EDA IDA. This is covered later on and is very straight forward.
 
 # Summary of the Tang Nano 20K
 
-This section provides a brief summary of [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) FPGA board. This is a low cost (about £30 delivered) FPGA board manufactured by SiPEED that uses a Gowin FPGA.
+This section provides a brief summary of the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) FPGA board. This is a low cost (about £30 delivered) FPGA board manufactured by SiPEED that uses a Gowin FPGA.
 
-Gowin GW2AR-LV18QN88C8/I7:
+The Gowin GW2AR-LV18QN88C8/I7 FPGA has the following features:
 * 20K LUTs (about 2x that of the LX9)
 * 92KB usable block RAM (about 1.5x that of the LX9)
 * 48 18x18 multipliers (about 3x that of the LX9)
 * two PLLs (LX9 has four)
 * 8MB SDR SDRAM (2Mx32) that can run with a random access cycle time of ~125ns
 
-Tang Nano 20K board:
+The SiPEED Tang Nano 20K board has the following features:
 * 8MB QSPI flash
-* 34 general purpose I/O pins (on a 40-pin DIP header, some shared with the below peripherals which is a shame...)
+* 34 general purpose I/O pins (on a 40-pin DIP header, some shared with the below peripherals)
 * 27 MHz Oscillator
-* MS5351 Programmable Clock Generator with three output
+* MS5351 Programmable Clock Generator with additional three clock outputs feeding the FPGA
 * HDMI connector (full size) [ shares 2 GPIOs for EDID ]
 * LCD connector (MIPI DPI) [ shares 12 GPIOs ]
-* Micro SD Card [ shares 2 GPIOs ]
-* 6x LED [ shares 6 GPIOs]
+* Micro SD Card slot [ shares 2 GPIOs ]
+* 6x LEDs [ shares 6 GPIOs]
 * 1x RGB LED [shares 1 GPIO ]
-* 2x Buttons
+* 3x Push buttons
 * 1x MAX98357A I2S DAC + Class D Amplifier (separate speaker out pads)
-* BL616 micro-controller running closed-source firmware providing:
+* BL616 micro-controller (running closed-source) firmware providing:
     * JTAG programming of FPGA
     * FTDI USB UART emulation
     * an additional SPI channel between FPGA and BL616 [ uses 4 GPIOs ]
@@ -83,29 +83,27 @@ The USB-C port on the Tang Nano 20K serves three purpose:
 * access to the integrated programmer (/dev/USB0 on Linux)
 * access to the TangNano20K> console and the BeebFPGA ICE-65C02 Debugger (/dev/USB1 on Linux)
 
-A minimal setup for BeebFPGA on the Tang Nano 20K uses the following external peripherals:
+A minimal setup for BeebFPGA on the Tang Nano 20K needs the following:
 * a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support refresh rates of 50Hz.
-* a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32, and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
-* a PS/2 keyboard. This should be connected to pin 73 (Clock), pin 74 (Data), Ground (0V) and VCC (3.3V).
+* a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32 and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
+* a PS/2 keyboard.
 
 IMPORTANT: The Tang Nano 20K is a 3.3V device and is NOT 5V tolerant (i.e. voltages above 3.3V may damage the inputs). PS/2 keyboards are designed to be powered from 5V. The PS/2 clock and data lines are "open collector" with the keyboard including resistors (~10KB) that pull these up to VCC. To safely connect a PS/2 keyboard you need to do one of the following:
-1. power the keyboard from VCC=3.3V and hope that it still works (many do, some don't but no damage will occur)
-1. power the keyboard from VCC=5V and clamp the clock and data lines to 3.3V using 3.3V zener diodes (to 0V)
-1. power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V)
-1. power the keyboard from VCC=5V and use a cheap level shifter between it and the Tang Nano 20K
+1. Power the keyboard from VCC=3.3V and hope that it works reliably (many do, some don't but no damage will occur).
+2. Power the keyboard from VCC=5V and clamp the clock and data lines to 3.3V using 3.3V zener diodes (to 0V).
+3. Power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V).
+4. Power the keyboard from VCC=5V and use a cheap level shifter between it and the Tang Nano 20K.
 
 External connections on the DIP header:
 * PS/2 Keboard (Clock: pin 73; Data: pin 74)
 * PS/2 Mouse (Clock: pin 75; Data: pin 77)
 * S/PDIF digital audio (pin 86) [ needs a few passive components for signal conditioning ]
 * Analog audio output [ coming soon; needs a few passive components for signal conditioning ]
-* Dual joysticks [ future aspiration, using the DualShock 2 (DS2) CLK/ATTN/CMD/DATA standard ]
+* Dual Shock 2 joysticks [ future aspiration, using the DualShock 2 (DS2) CLK/ATTN/CMD/DATA standard ]
 
 ![tang_nano_20k_pinlabel](https://github.com/user-attachments/assets/a9c529ad-accd-4d90-b8be-8db859436af3)
 
-# Building BeebFPGA for the Tang Nano 20K from source
-
-# Installing Gowin EDA
+# Installing the Gowin EDA Development/Programming software
 
 You need to download and install the latest version of the "Gowin EDA" IDE which is used for developing and programming the Gowin family of FPGAs. This can be found on the Gowin website.
 

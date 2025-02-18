@@ -251,7 +251,7 @@ You should immediately see Cable Setting dialog box. If the Gowin USB cable has 
 
 Once the board is detected, you should see a "device" line that starts with GW2AR. Click on the device line to select it. Then
 
-# Programming the FPGA Bitstream image
+## Programming the FPGA Bitstream image
 
 The FPGA bitstream can be programmed into either:
 - FPGA SRAM, which is quick but non-persistant

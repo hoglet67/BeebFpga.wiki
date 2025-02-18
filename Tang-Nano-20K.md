@@ -1,6 +1,7 @@
 # Contents
 
 * [Introduction](#introduction)
+* [Summary of the BeebFpga](#summary-of-beebfpga)
 * [Summary of the Tang Nano 20K](#summary-of-the-tang-nano-20k)
 * [Connecting up the Tang Nano 20K](#connecting-up-the-tang-nano-20k)
 * [Installing the Gowin EDA Software](#installing-the-gowin-eda-software)
@@ -15,6 +16,8 @@
 
 This wiki page contains a few notes to help you get up and running with BeebFpga on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html):
 ![IMG_3182](https://github.com/user-attachments/assets/b7330d70-1e1e-4984-b925-b8671e8ac6ed)
+
+# Summary of BeebFpga
 
 BeebFpga on the Tang Nano 20K provides:
 * a BBC Model B configuration

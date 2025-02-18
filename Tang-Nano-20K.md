@@ -1,3 +1,11 @@
+# Contents
+
+* [Introduction](#introduction)
+* [Summary of the Tang Nano 20K](#summary-of-the-tang-nano-20k)
+* [Connecting up the Tang Nano 20K](#connecting-up-the-tang-nano-20k)
+* [Programming the Tang Nano 20K](#programming-the-tang-nano-20k)
+* [Using BeebFpga](#using-beebfpga)
+
 # Introduction
 
 This thread contains a few notes to help you get up and running with BeebFpga on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html).
@@ -35,7 +43,7 @@ BeebFpga for the Tang Nano 20K is still in development. The latest code can be f
 
 There isn't yet an officicial release, so need to build it from source using the Gowin EDA IDA. This is covered later on.
 
-# Tang Nano 20K Summary
+# Summary of the Tang Nano 20K
 
 This section provides a brief summary of [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) FPGA board. This is a low cost (about £30 delivered) FPGA board manufactured by SiPEED that uses a Gowin FPGA.
 
@@ -265,7 +273,6 @@ Once the board is detected, you should see a "device" line that starts with GW2A
 
 Click on the device line to select it, then select Program.
 
-
 # Using BeebFpga
 
 If the programming is successful, you should see the familiar BBC Computer 32K screen on the HDMI output.
@@ -295,7 +302,7 @@ The PS/2 keyboard provide access to several other configuration options:
 
 The volume control is part of the resampler and has a linear range of 0 to 255, with the default being 63. The above controls currently work in steps of one, so it can take a lot of key presses to make a noticable different. We'll change to a logorithmic range soon with fewer steps.
 
-## Programming optionbs
+## Programming options
 
 The 6 onboard LEDs can be controlled by writing to &FC50. Values between &80 and &BF will active the LEDs, with bits 5..0 of the value setting the controlling the individual LEDs.
 

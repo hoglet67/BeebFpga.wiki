@@ -3,7 +3,7 @@
 * [Introduction](#introduction)
 * [Summary of the Tang Nano 20K](#summary-of-the-tang-nano-20k)
 * [Connecting up the Tang Nano 20K](#connecting-up-the-tang-nano-20k)
-* [Installing the Gowin EDA Software](#installing-the-gowin-eda-software
+* [Installing the Gowin EDA Software](#installing-the-gowin-eda-software)
 * [Building BeebFpga from the source files in github](#building-beebfpga-from-the-source-files-in-github)
 * [Programming the Tang Nano 20K](#programming-the-tang-nano-20k)
    * [Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)](#K#programming-the-ms5351-clock-generator)

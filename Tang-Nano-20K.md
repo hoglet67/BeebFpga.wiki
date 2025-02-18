@@ -161,7 +161,8 @@ The only difference between the projects is the Debugger project includes the IC
 
 Once the project is open:
 - select the Process tab
-- click on the green circular arrow icon in the tool bar to start a build
+- click on the ![BuildIcon](https://github.com/user-attachments/assets/aad59430-240b-4447-a37f-fc880a1b9532)
+ icon in the tool bar to start a build
 - building takes a few minutes, so go and make a cup of tea!
 - a few WARNINGs are normal, but there should be no ERRORs
 
@@ -275,15 +276,43 @@ $ cat 2025-02-18.log
 2025-02-18 16:28:54,420 - ERROR :
 268@bitstream: contents--[Errno 2] No such file or directory: 'data/spi/gao_bridges/0000081B.fs'
 ```
-
+For some reason, when invoked like this the tool is unable to find the data directory.
 
 ### Using the Programmer part of Gowin EDA
 
 In Gowin EDA, launch the Programmer from the Tools/Programmer menu (or by clicking on the Programmer icon in the toolbar, or selecting the Programmer from the Process tab).
 
-You should immediately see Cable Setting dialog box. If the Gowin USB cable has been detected, click Save to acknowledge this. If not, then try the Query/Detect cable option. If this fails then you likely have driver problem. Consult the Gowin documentation for help.
+You should immediately see Cable Setting dialog box:
 
-Once the board is detected, you should see a "device" line that starts with GW2AR. Click on the device line to select it. Then
+![CableSettings](https://github.com/user-attachments/assets/8850005b-ce02-46c4-81d4-5e4a899a4548)
+
+If the Gowin USB cable has been detected, click Save to acknowledge this. If not, then try the Query/Detect cable option. If this fails then you likely have driver problem. Consult the Gowin documentation for help.
+
+Once the board is detected, you should see a "device" line that starts with GW2AR. Click on the device line to select it:
+
+![Screenshot from 2025-02-18 16-17-50](https://github.com/user-attachments/assets/3db11d60-fb1a-44e2-9bf5-5b4f59ef7da7)
+
+Then select the Edit/Condigure Device menu and changethe fields as follows:
+
+![DeviceConfiguration](https://github.com/user-attachments/assets/746884bc-a84e-475b-bf7a-aabbfc1b736f)
+
+Click Save then click the Program button on the tool bar: 
+![ProgramIcon](https://github.com/user-attachments/assets/a8675bd6-0666-4a1d-b09e-bd6a300555db)
+
+You should get a Progress bar, and the following log messages in the output window:
+```
+Info:	Target Cable: Gowin USB Cable(WINUSB)/0/820/null@2.5MHz
+Info:	Target Device: GW2AR-18C(0x0000081B)
+Info:	Operation "exFlash C Bin Erase,Program,Verify thru GAO-Bridge" for device#1...
+Info:	Loading GAO-Bridge...
+Info:	Gao-Bridge User Code is: 0x0000B8DF
+Info:	Status Code is: 0x00006020
+Info:	Try to program spi-flash: 0xEF4017!
+Info:	Erasing 128 sectors from address 0x500000 to 0x580000...
+Info:	Program and Verify flash successfully.
+Info:	Finished.
+Info:	Cost 21.12 second(s)
+```
 
 ## Programming the FPGA Bitstream image
 
@@ -301,13 +330,19 @@ programmer_cli --cable-index 5 --device GW2AR-18 --run 2 --fsFile ~/BeebFpga/src
 
 ### Using the Programmer part of Gowin EDA
 
-If you still have the programmer open (from programming the ROM image) then close it, and re-open to get the default device configuration.
+If you still have the programmer open (from programming the ROM image) then close it, and re-open to get the default device configuration:
+![Screenshot from 2025-02-18 16-49-39](https://github.com/user-attachments/assets/84bbf89d-49f2-4087-a022-f5a0f0bb4237)
 
-You should immediately see Cable Setting dialog box. If the Gowin USB cable has been detected, click Save to acknowledge this. If not, then try the Query/Detect cable option. If this fails then you likely have driver problem. Consult the Gowin documentation for help.
+To program into SRAM, just click the Program button on the tool bar: 
+![ProgramIcon](https://github.com/user-attachments/assets/a8675bd6-0666-4a1d-b09e-bd6a300555db)
+just click the program button:
 
-Once the board is detected, you should see a "device" line that starts with GW2AR and is setup for the FPGA SRAM option.
 
-Click on the device line to select it, then select Program.
+To program into FLASH, you need edit the device configuration (as decribed above) to:
+ 
+
+
+
 
 # Using BeebFpga
 

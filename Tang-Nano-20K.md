@@ -35,6 +35,34 @@ BeebFpga for the Tang Nano 20K is still in development. The latest code can be f
 
 There isn't yet an officicial release, so need to build it from source using the Gowin EDA IDA. This is covered later on.
 
+# Tang Nano 20K Summary
+
+This section provides a brief summary of [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) FPGA board. This is a low cost (about £30 delivered) FPGA board manufactured by SiPEED that uses a Gowin FPGA.
+
+Gowin GW2AR-LV18QN88C8/I7:
+* 20K LUTs (about 2x that of the LX9)
+* 92KB usable block RAM (about 1.5x that of the LX9)
+* 48 18x18 multipliers (about 3x that of the LX9)
+* two PLLs (LX9 has four)
+* 8MB SDR SDRAM (2Mx32) that can run with a random access cycle time of ~125ns
+
+Tang Nano 20K board:
+* 8MB QSPI flash
+* 34 general purpose I/O pins (on a 40-pin DIP header, some shared with the below peripherals which is a shame...)
+* 27 MHz Oscillator
+* MS5351 Programmable Clock Generator with three output
+* HDMI connector (full size) [ shares 2 GPIOs for EDID ]
+* LCD connector (MIPI DPI) [ shares 12 GPIOs ]
+* Micro SD Card [ shares 2 GPIOs ]
+* 6x LED [ shares 6 GPIOs]
+* 1x RGB LED [shares 1 GPIO ]
+* 2x Buttons
+* 1x MAX98357A I2S DAC + Class D Amplifier (separate speaker out pads)
+* BL616 micro-controller running closed-source firmware providing:
+    * JTAG programming of FPGA
+    * FTDI USB UART emulation
+    * an additional SPI channel between FPGA and BL616 [ uses 4 GPIOs ]
+
 # Connecting up the Tang Nano 20K
 
 The USB-C port on the Tang Nano 20K serves three purpose:

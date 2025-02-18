@@ -3,9 +3,8 @@
 * [Introduction](#introduction)
 * [Summary of the Tang Nano 20K](#summary-of-the-tang-nano-20k)
 * [Connecting up the Tang Nano 20K](#connecting-up-the-tang-nano-20k)
-* [Building BeebFPGA for the Tang Nano 20K from source]#)_
-   * [Installing the Gowin EDA Development/Programming software](#installing-gowin-eda)
-   * [Building BeebFpga from the source files in github](#building-beebfpga-from-the-source-files-in-github)
+* [Installing the Gowin EDA Development/Programming software](#installing-gowin-eda)
+* [Building BeebFpga from the source files in github](#building-beebfpga-from-the-source-files-in-github)
 * [Programming the Tang Nano 20K](#programming-the-tang-nano-20k)
    * [Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)](#K#programming-the-ms5351-clock-generator)
    * [Programming the ROM Image (into external FLASH)](#programming-the-beeb-rom-image)
@@ -106,7 +105,7 @@ External connections on the DIP header:
 
 # Building BeebFPGA for the Tang Nano 20K from source
 
-## Installing Gowin EDA
+# Installing Gowin EDA
 
 You need to download and install the latest version of the "Gowin EDA" IDE which is used for developing and programming the Gowin family of FPGAs. This can be found on the Gowin website.
 
@@ -137,7 +136,7 @@ tar xf Gowin_V1.9.11_linux.tar.gz
 ```
 (this URL actually seems to bypass the requirement to register, but it's polite to do so anyway)
 
-## Building BeebFpga from the source files in github
+# Building BeebFpga from the source files in github
 
 First, make sure you have git installed:
 ```
@@ -166,6 +165,8 @@ Once the project is open:
 - a few WARNINGs are normal, but there should be no ERRORs
 
 If the build is successful, then you can continue on to the programming step.
+
+# Programming the Tang Nano 20K
 
 ## Programming the MS5351 Clock Generator
 

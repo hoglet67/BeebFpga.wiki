@@ -1,25 +1,25 @@
 # Contents
 
 * [Introduction](#introduction)
-* [Summary of the BeebFpga](#summary-of-beebfpga)
+* [Summary of the Beeb FPGA](#summary-of-beeb-fpga)
 * [Summary of the Tang Nano 20K](#summary-of-the-tang-nano-20k)
 * [Connecting up the Tang Nano 20K](#connecting-up-the-tang-nano-20k)
 * [Installing the Gowin EDA Software](#installing-the-gowin-eda-software)
-* [Building BeebFpga from the source files in github](#building-beebfpga-from-the-source-files-in-github)
+* [Building Beeb FPGA from the source files in github](#building-beeb-fpga-from-the-source-files-in-github)
 * [Programming the Tang Nano 20K](#programming-the-tang-nano-20k)
    * [Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)](#K#programming-the-ms5351-clock-generator)
    * [Programming the ROM Image (into external FLASH)](#programming-the-rom-image)
    * [Programming the FPGA Bitstream(into either FPGA SRAM or external FLASH)](#programming-the-fpga-bitstream)
-* [Using BeebFpga](#using-beebfpga)
+* [Using Beeb FPGA](#using-beeb-fpga)
 
 # Introduction
 
-This wiki page contains a few notes to help you get up and running with BeebFpga on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html):
+This wiki page contains a few notes to help you get up and running with Beeb FPGA on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html):
 ![IMG_3182](https://github.com/user-attachments/assets/b7330d70-1e1e-4984-b925-b8671e8ac6ed)
 
-# Summary of BeebFpga
+# Summary of Beeb FPGA
 
-BeebFpga on the Tang Nano 20K provides:
+Beeb FPGA on the Tang Nano 20K provides:
 * a BBC Model B configuration
 * a BBC Master configuration
 
@@ -47,7 +47,7 @@ These share a common features set:
 * Software control of the digital volume control via ?&FC54
 * Various configuation options (via the PS/2 keyboard)
 
-BeebFpga for the Tang Nano 20K is still in development. The latest code can be found in github on the [dev-tang-debugger](https://github.com/hoglet67/BeebFpga/tree/dev-tang-debugger) branch.
+Beeb FPGA for the Tang Nano 20K is still in development. The latest code can be found in github on the [dev-tang-debugger](https://github.com/hoglet67/Beeb FPGA/tree/dev-tang-debugger) branch.
 
 There isn't yet an officicial release, so you'll need to build it from source using the Gowin EDA IDA. This is covered later on and is very straight forward.
 
@@ -84,11 +84,11 @@ The SiPEED Tang Nano 20K board has the following features:
 The USB-C port on the Tang Nano 20K serves three purpose:
 * a power input (5V @ 500mA max)
 * access to the integrated programmer (/dev/USB0 on Linux)
-* access to the TangNano20K> console and the BeebFPGA ICE-65C02 Debugger (/dev/USB1 on Linux)
+* access to the TangNano20K> console and the Beeb FPGA ICE-65C02 Debugger (/dev/USB1 on Linux)
 
-A minimal setup for BeebFPGA on the Tang Nano 20K needs the following:
+A minimal setup for Beeb FPGA on the Tang Nano 20K needs the following:
 * a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support refresh rates of 50Hz.
-* a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32 and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
+* a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32 and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/Beeb FPGA/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
 * a PS/2 keyboard.
 
 IMPORTANT: The Tang Nano 20K is a 3.3V device and is NOT 5V tolerant (i.e. voltages above 3.3V may damage the inputs). PS/2 keyboards are designed to be powered from 5V. The PS/2 clock and data lines are "open collector" with the keyboard including resistors (~10KB) that pull these up to VCC. To safely connect a PS/2 keyboard you need to do one of the following:
@@ -124,7 +124,7 @@ There are two different versions available:
 * the Education Edition (V1.9.10.03 at the time of writing). This needs no license.
 * the Full Edition (V1.9.11 at the time of writing). This needs (free) license that can take a couple of days to arrive.
 
-Either version will build BeebFpga.
+Either version will build Beeb FPGA.
 
 On Linux the download is a tar file (currently Gowin_V1.9.11_linux.tar.gz) and can be unpacked anywhere you like.
 
@@ -137,13 +137,13 @@ tar xf Gowin_V1.9.11_linux.tar.gz
 ```
 This URL actually seems to bypass the requirement to register but it's polite to do so anyway.
 
-# Building BeebFpga from the source files in github
+# Building Beeb FPGA from the source files in github
 
 First, make sure you have git installed:
 ```
 sudo apt-get install git
 ```
-Then clone the dev-tang-debugger branch of the BeebFpga github repository:
+Then clone the dev-tang-debugger branch of the Beeb FPGA github repository:
 ```
 git clone -b dev-tang-debugger https://github.com/hoglet67/BeebFpga.git
 ```
@@ -152,7 +152,7 @@ Start Gowin EDA:
 export PATH=~/gowin/v1.9.11/IDE/bin:$PATH
 gw_ide
 ```
-Select "Open Project" from the Quick Start panel and navigate to one of the two BeebFpga gowin projects:
+Select "Open Project" from the Quick Start panel and navigate to one of the two Beeb FPGA gowin projects:
 * The "No Debugger" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_nodebugger/tang20k.gprj```
 * The "Debugger" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_debugger/tang20k.gprj```
 
@@ -169,14 +169,14 @@ If the build is successful then you can continue on to the programming step.
 
 # Programming the Tang Nano 20K
 
-There are three parts to programming BeebFPGA onto the Tang Nano 20K:
+There are three parts to programming Beeb FPGA onto the Tang Nano 20K:
 * Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)
 * Programming the ROM Image (into external FLASH)
 * Programming the FPGA Bitstream (into either FPGA SRAM or external FLASH)
 
 ## Programming the MS5351 Clock Generator
 
-BeebFpga currently gets it's clock(s) from the external MS5351 clock generator:
+Beeb FPGA currently gets it's clock(s) from the external MS5351 clock generator:
 - the CLK0 output should to be set to 27MHz; this is required.
 - the CLK1 output should to be set to 6.144MHz; this is used for the on board I2S and the external S/PDIF digital audio.
 - the CLK2 output is not currently used.
@@ -216,7 +216,7 @@ The ratio here is (130 + 218453/1048575) / (29 + 660213/1048575) which works out
 
 ## Programming the ROM image
 
-On startup, BeebFpga loads a set of standard ROMs from external FLASH. So this needs to be programmed with an appropriate set of BBC ROMs. A standard set of ROMs (for both the Model B and Master) are included in ~/BeebFpga/roms directory, together with a build script that concatenates them together. The result is a single 512KB file that contains (upto) sixteen 16KB ROMs for the Model B and another sixteen for the Master. There's are plenty of slots free if you want to add ROMs of your own.
+On startup, Beeb FPGA loads a set of standard ROMs from external FLASH. So this needs to be programmed with an appropriate set of BBC ROMs. A standard set of ROMs (for both the Model B and Master) are included in ~/BeebFpga/roms directory, together with a build script that concatenates them together. The result is a single 512KB file that contains (upto) sixteen 16KB ROMs for the Model B and another sixteen for the Master. There's are plenty of slots free if you want to add ROMs of your own.
 
 To build the ROM image run the following commands:
 ```
@@ -329,7 +329,7 @@ The FPGA bitstream can be programmed into either:
 - SRAM, which is quick but non-persistant
 - External FLASH, which is slower but survive power being cycles
 
-It's recommended you start with the SRAM option as this leaves the default Tang Nano 20K "Litex" program intact. Once your are happy with BeebFpga, then you can program it into FLASH if you prefer.
+It's recommended you start with the SRAM option as this leaves the default Tang Nano 20K "Litex" program intact. Once your are happy with Beeb FPGA, then you can program it into FLASH if you prefer.
 
 ### Using the Programmer part of Gowin EDA
 
@@ -357,7 +357,7 @@ To program into FLASH:
 PROG=~/gowin/v1.9.11/Programmer/bin/programmer_cli
 $PROG --run 37 --cable-index 5 --device GW2AR-18 --fsFile ~/atom/BeebFpga/src/gowin/tang20k/tang20k_nodebugger/impl/pnr/tang20k.fs
 ```
-# Using BeebFpga
+# Using Beeb FPGA
 
 If the programming is successful you should see the familiar BBC Computer 32K screen on the HDMI monitor.
 
@@ -432,7 +432,7 @@ https://github.com/hoglet67/MMFS/wiki/Command-Reference
 
 ## ICE-65C02 Debugger
 
-The Debugger version of the BeebFPGA contained the ICE-65C02 debugger.
+The Debugger version of the Beeb FPGA includes the ICE-65C02 debugger.
 
 To use this, start a terminal program and connect to the USB serial port.
 

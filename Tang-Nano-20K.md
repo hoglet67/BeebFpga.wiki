@@ -442,10 +442,9 @@ gtkterm -p /dev/ttyUSB1 -s 115200
 ```
 When the core boots (or when pressing button S1) you should see a banner like:
 
-[TODO refresh this]
 ```
-ICE-65C02 In-Circuit Emulator version 0.981
-Compiled at 16:19:10 on Dec 15 2019
+ICE-65C02 In-Circuit Emulator version 0.998
+Compiled at 10:22:33 on Feb  8 2022
 8 watches/breakpoints implemented
 Tracing every 1 instructions while single stepping
 CPU free running...

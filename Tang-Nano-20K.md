@@ -60,6 +60,8 @@ External connections on the DIP header:
 * Analog audio output [ coming soon; needs a few passive components for signal conditioning ]
 * Dual joysticks [ future aspiration, using the DualShock 2 (DS2) CLK/ATTN/CMD/DATA standard ]
 
+![tang_nano_20k_pinlabel](https://github.com/user-attachments/assets/a9c529ad-accd-4d90-b8be-8db859436af3)
+
 # Programming the Tang Nano 20K
 
 There are several steps to this:

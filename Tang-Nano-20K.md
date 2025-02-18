@@ -458,14 +458,16 @@ You can then type help:
 >> help
 ```
 Further documention can be found here:
+
 https://github.com/hoglet67/AtomBusMon/wiki
 
 In particular, there is a command reference here:
+
 https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
 
 ## Examples from standard the MMFS disk image
 
-These instructions all assume the Master version of the Core is loaded, and the membrane keyboard is being used.
+These instructions all assume the Master configuration of the Beeb FPGA is being used.
 
 ### Planetoids
 
@@ -487,20 +489,20 @@ These instructions all assume the Master version of the Core is loaded, and the 
 
 ### Tube Elite
 
-- Enable the Co Processor by pressing Config-9 (Yellow + 9)
-- Control Break (Control = GRAPH key)
+- Press S1 until you get to the Master configuration with the Co Pro enabled
+- Control Break
 - *DIN 45
 - *TUBEELT
 - Press Space
-- Press F0 (Extend-0) to launch
+- Press F10 (=F0) to launch
 
 The flight controls are documented here:
+
 http://www.elitehomepage.org/playguide.htm#A14
 
 And here's a scan of the original "Space Trader's Flight Training Manual":
-https://openretro.org/file/37a540d376344ac9add72431ecf70ab46dfb7fe4
 
-The Spec Next keyboard layout is not ideal for this!
+https://openretro.org/file/37a540d376344ac9add72431ecf70ab46dfb7fe4
 
 ### Music 5000
 
@@ -516,18 +518,20 @@ Other music files on this disc are:
 - ppach
 - jukebox
 
-After pressing Escape, F0 (Extend-0) will return to the menu.
+You can try other disks by pressing Escape to get to the % command prompt.
+```
+%*DIN 322
+%*CAT
+%"JEM" LOAD RUN
+```
+
+After pressing Escape, F10 (=F0) will return to the menu.
 
 ### Beeb SID
 
-- *UNPLUG 9
-- Control BREAK
 - *DBOOT 305
 ( or any disk from 301 to 315)
 
 ### VideoNuLA Gallery 1/2
 
-- *UNPLUG 9
-- Control BREAK
 - *DBOOT 371 or *DBOOT 372
-

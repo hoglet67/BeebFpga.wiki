@@ -240,8 +240,42 @@ Connect the Tang Nano 20K to your machine with the provided USB-C cable.
 At this point, nothing else needs to be connected, but you might as well also connect a HDMI cable.
 
 ### Using the Programmer_cli command line tool
+```
+PROG=~/gowin/v1.9.11/Programmer/bin/programmer_cli
+$PROG --cable-index 5 --device GW2AR-18 --run 39 --spiaddr 0x500000 --mcuFile ~/BeebFpga/roms/tmp/tang_image_combined_MMFS.bin
+```
+Note 1: Depending on your operating system, you might need to change the cable-index value:
+```
+  --cable-index <int>   Select a number for USB cable:
+                        0: Gowin USB Cable(GWU2X);
+                        1: Gowin USB Cable(FT2CH);
+                        2: Parallel Port(LPT);
+                        3: Digilent USB Device;
+                        4: USB Debugger A;
+                        5: Gowin USB Cable(WINUSB);
+```
+Both 5 and 1 work for me on Linux.
 
-TODO
+Note 2: programmer_cli doesn't seem to like being invoked from the PATH variable, as the below session shows:
+```
+$ export PATH=~/gowin/v1.9.11/Programmer/bin:$PATH
+$ programmer_cli --cable-index 5 --device GW2AR-18 --run 39 --spiaddr 0x500000 --mcuFile ~/atom/BeebFpga/roms/tmp/tang_image_combined_MMFS.bin
+ Target Cable: Gowin USB Cable(WINUSB)/0/None/null@2.5MHz
+ Target Device: GW2AR-18(0x0000081B)
+ Operation "exFlash C Bin Erase,Program,Verify thru GAO-Bridge" for device#1...
+Preparing data...: [#########################] 100%                 
+ Loading GAO-Bridge...
+
+Error: Error found!  
+
+$ ls -lt | head -2
+total 2060348
+-rw-rw-r--   1 dmb dmb         133 Feb 18 16:28 2025-02-18.log
+$ cat 2025-02-18.log 
+2025-02-18 16:28:54,420 - ERROR :
+268@bitstream: contents--[Errno 2] No such file or directory: 'data/spi/gao_bridges/0000081B.fs'
+```
+
 
 ### Using the Programmer part of Gowin EDA
 
@@ -261,7 +295,9 @@ It's recommended you start with the FPGA SRAM option, as this leaves the default
 
 ### Using the Programmer_cli command line tool
 
-TODO
+```
+programmer_cli --cable-index 5 --device GW2AR-18 --run 2 --fsFile ~/BeebFpga/src/gowin/tang20k/tang20k_nodebugger/impl/pnr/tang20k.fs
+```
 
 ### Using the Programmer part of Gowin EDA
 

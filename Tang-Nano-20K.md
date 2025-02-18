@@ -3,7 +3,7 @@
 * [Introduction](#introduction)
 * [Summary of the Tang Nano 20K](#summary-of-the-tang-nano-20k)
 * [Connecting up the Tang Nano 20K](#connecting-up-the-tang-nano-20k)
-* [Installing the Gowin EDA Development/Programming software](#installing-the-gowin-eda-developmentprogramming-software
+* [Installing the Gowin EDA Software](#installing-the-gowin-eda-software
 * [Building BeebFpga from the source files in github](#building-beebfpga-from-the-source-files-in-github)
 * [Programming the Tang Nano 20K](#programming-the-tang-nano-20k)
    * [Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)](#K#programming-the-ms5351-clock-generator)
@@ -103,7 +103,7 @@ External connections on the DIP header:
 
 ![tang_nano_20k_pinlabel](https://github.com/user-attachments/assets/a9c529ad-accd-4d90-b8be-8db859436af3)
 
-# Installing the Gowin EDA Development/Programming software
+# Installing the Gowin EDA Software
 
 You need to download and install the latest version of the "Gowin EDA" IDE which is used for developing and programming the Gowin family of FPGAs. This can be found on the Gowin website.
 

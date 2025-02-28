@@ -7,5 +7,6 @@ It currently runs on multiple FPGA boards:
 - [[Spectrum Next]] (with SCART, VGA or HDMI output)
 - [[Pynq Z2]] (with HDMI output)
 - [[Altera Terasic DE1]] (with SCART or VGA output)
+- [[Tang Nano 20K]] (with HDMI output, currently in development)
 
 Follow the above links to the board specific documentation.

@@ -23,7 +23,7 @@ Beeb FPGA on the Tang Nano 20K provides:
 * a BBC Model B configuration
 * a BBC Master configuration
 
-These share a common features set:
+These share a common feature set:
 * High quality HDMI/DVI output @ 50Hz
 * PSG (76489) audio (mono)
 * SID audio (mono)
@@ -45,18 +45,18 @@ These share a common features set:
 * Software control of the 6 onboard LEDs via ?&FC50
 * Software control of the RGB LED via ?&FC51/2/3
 * Software control of the digital volume control via ?&FC54
-* Various configuation options (via the PS/2 keyboard)
+* Various configuration options (via the PS/2 keyboard)
 
 Beeb FPGA for the Tang Nano 20K is still in development. The latest code can be found in github on the [dev-tang-debugger](https://github.com/hoglet67/Beeb FPGA/tree/dev-tang-debugger) branch.
 
-There isn't yet an officicial release, so you'll need to build it from source using the Gowin EDA IDA. This is covered later on and is very straight forward.
+There isn't yet an official release, so you'll need to build it from source using the Gowin EDA IDA. This is covered later on and is very straightforward.
 
 # Summary of the Tang Nano 20K
 
-This section provides a brief summary of the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) FPGA board. This is a low cost (about £30 delivered) FPGA board manufactured by SiPEED that uses a Gowin FPGA.
+This section provides a brief summary of the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html) FPGA board. This is a low cost (about £30 delivered) FPGA board manufactured by Sipeed that uses a Gowin FPGA.
 
 The Gowin GW2AR-LV18QN88C8/I7 FPGA has the following features:
-* 20K LUTs (about 2x that of the LX9)
+* 20K LUTs (about 2x that of the Spartan-6 LX9)
 * 92KB usable block RAM (about 1.5x that of the LX9)
 * 48 18x18 multipliers (about 3x that of the LX9)
 * two PLLs (LX9 has four)
@@ -84,21 +84,21 @@ The SiPEED Tang Nano 20K board has the following features:
 The USB-C port on the Tang Nano 20K serves three purpose:
 * a power input (5V @ 500mA max)
 * access to the integrated programmer (/dev/USB0 on Linux)
-* access to the TangNano20K> console and the Beeb FPGA ICE-65C02 Debugger (/dev/USB1 on Linux)
+* access to the TangNano20K console and the Beeb FPGA ICE-65C02 Debugger (/dev/USB1 on Linux)
 
 A minimal setup for Beeb FPGA on the Tang Nano 20K needs the following:
-* a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support refresh rates of 50Hz.
+* a HDMI (or DVI) monitor, connected to the HDMI connector. This needs to support a refresh rate of 50Hz.
 * a SD Card, plugged into the Micro SD Card. This needs to be formatted with FAT32 and contain a BEEB.MMB file. You can find a sample file [here](https://github.com/hoglet67/Beeb FPGA/releases/download/specnext_beta1/BEEB.MMB.zip). Unzip the file onto a freshly formatted card.
 * a PS/2 keyboard.
 
 IMPORTANT: The Tang Nano 20K is a 3.3V device and is NOT 5V tolerant (i.e. voltages above 3.3V may damage the inputs). PS/2 keyboards are designed to be powered from 5V. The PS/2 clock and data lines are "open collector" with the keyboard including resistors (~10KB) that pull these up to VCC. To safely connect a PS/2 keyboard you need to do one of the following:
-1. Power the keyboard from VCC=3.3V and hope that it works reliably (many do, some don't but no damage will occur).
+1. Power the keyboard from VCC=3.3V and hope that it works reliably (many do, some don't, but no damage will occur).
 2. Power the keyboard from VCC=5V and clamp the clock and data lines to 3.3V using 3.3V zener diodes (to 0V).
 3. Power the keyboard from VCC=5V and reduce clock and data voltages to 3.3V using 10K resistors (to 0V).
 4. Power the keyboard from VCC=5V and use a cheap level shifter between it and the Tang Nano 20K.
 
 External connections on the DIP header:
-* PS/2 Keboard (Clock: pin 73; Data: pin 74)
+* PS/2 Keyboard (Clock: pin 73; Data: pin 74)
 * PS/2 Mouse (Clock: pin 75; Data: pin 77)
 * S/PDIF digital audio (pin 86) [ needs a few passive components for signal conditioning ]
 * Analog audio output [ coming soon; needs a few passive components for signal conditioning ]
@@ -122,7 +122,7 @@ Gowin EDA supports the Windows, Linux and MacOS operating systems.
 
 There are two different versions available:
 * the Education Edition (V1.9.10.03 at the time of writing). This needs no license.
-* the Full Edition (V1.9.11 at the time of writing). This needs (free) license that can take a couple of days to arrive.
+* the Full Edition (V1.9.11 at the time of writing). This needs a (free) license that can take a couple of days to arrive.
 
 Either version will build Beeb FPGA.
 
@@ -156,13 +156,13 @@ Select "Open Project" from the Quick Start panel and navigate to one of the two 
 * The "No Debugger" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_nodebugger/tang20k.gprj```
 * The "Debugger" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_debugger/tang20k.gprj```
 
-The only difference between the projects is the Debugger project includes the ICE-65C02 Debugger. This allows 6502 machine code to be debugged through a simple command-line interface (through the serial USB connection). The only disadvantage is this increases the build time.
+The only difference between the projects is that the Debugger project includes the ICE-65C02 Debugger. This allows 6502 machine code to be debugged through a simple command-line interface (through the serial USB connection). The only disadvantage is an increase in build time.
 
 Once the project is open:
 * select the Process tab (so you can easily monitor the build progress)
 * click on the ![BuildIcon](https://github.com/user-attachments/assets/aad59430-240b-4447-a37f-fc880a1b9532)
  icon in the tool bar to start a build
-* building takes a few minutes, so go and make a cup of tea!
+* building may take a few minutes, so go and make a cup of tea!
 * a few WARNINGs are normal, but there should be no ERRORs
 
 If the build is successful then you can continue on to the programming step.
@@ -176,12 +176,12 @@ There are three parts to programming Beeb FPGA onto the Tang Nano 20K:
 
 ## Programming the MS5351 Clock Generator
 
-Beeb FPGA currently gets it's clock(s) from the external MS5351 clock generator:
+Beeb FPGA currently gets its clock(s) from the external MS5351 clock generator:
 - the CLK0 output should to be set to 27MHz; this is required.
 - the CLK1 output should to be set to 6.144MHz; this is used for the on board I2S and the external S/PDIF digital audio.
 - the CLK2 output is not currently used.
 
-It's important that CLK0 and CLK1 are configured following the procedure below, otherwise you might get occasional glitches on the digital audio outputs (for the reasons explained later on).
+It's important that CLK0 and CLK1 are configured following the procedure below, otherwise you might get occasional glitches on the digital audio outputs (for reasons explained later on).
 
 You'll need a serial terminal program for this step.
 
@@ -212,11 +212,11 @@ Unfortunately, the parameters that pll_clk chooses are:
 * CLK0 (27MHz): 29,660213,1048575
 * CLK1 (6.144MHz): 130,218453,1048575
 
-The ratio here is (130 + 218453/1048575) / (29 + 660213/1048575) which works out to 1125.0000311552 / 256. That's an error of 27.6 parts per billion, which may not seem much. On a scope, one clock will be sliding past the other at 28ns per second. At this rate, a 48KHz audio sample (20.833us) will be dropped every 744 seconds (12 minutes). Or worse, several samples will be corrupted causing a audible click.
+The ratio here is (130 + 218453/1048575) / (29 + 660213/1048575) which works out to 1125.0000311552 / 256. That's an error of 27.6 parts per billion, which may not seem much. On a scope, one clock will be sliding past the other at 28ns per second. At this rate, a 48KHz audio sample (20.833us) will be dropped every 744 seconds (12 minutes). Or worse, several samples will be corrupted causing an audible click.
 
 ## Programming the ROM image
 
-On startup, Beeb FPGA loads a set of standard ROMs from external FLASH. So this needs to be programmed with an appropriate set of BBC ROMs. A standard set of ROMs (for both the Model B and Master) are included in ~/BeebFpga/roms directory, together with a build script that concatenates them together. The result is a single 512KB file that contains (upto) sixteen 16KB ROMs for the Model B and another sixteen for the Master. There's are plenty of slots free if you want to add ROMs of your own.
+On startup, Beeb FPGA loads a set of standard ROMs from external FLASH. So this needs to be programmed with an appropriate set of BBC ROMs. A standard set of ROMs (for both the Model B and Master) are included in ~/BeebFpga/roms directory, together with a build script that concatenates them together. The result is a single 512KB file that contains (up to) sixteen 16KB ROMs for the Model B and another sixteen for the Master. There's are plenty of slots free if you want to add ROMs of your own.
 
 To build the ROM image run the following commands:
 ```
@@ -234,7 +234,7 @@ On a TANG Nano 20K program to external FLASH address 0x500000
 ```
 The images can be found in the ~/BeebFpga/roms/tmp directory.
 
-Two different images have been built. There differ only in whether they include the MMFS or the MMFS2 file system. If you are unfamiliar with the BBC family of machines, it's probably best to go with MMFS for now.
+Two different images have been built. They differ only in whether they include the MMFS or the MMFS2 file system. If you are unfamiliar with the BBC family of machines, it's probably best to go with MMFS for now.
 
 The chosen image needs to be programmed to address 0x500000 in the serial FLASH chip on the Tang Nano 20K.
 
@@ -290,7 +290,7 @@ An alternative method of programming is to use the programmer_cli command line t
 PROG=~/gowin/v1.9.11/Programmer/bin/programmer_cli
 $PROG --cable-index 5 --device GW2AR-18 --run 39 --spiaddr 0x500000 --mcuFile ~/BeebFpga/roms/tmp/tang_image_combined_MMFS.bin
 ```
-Note 1: Depending on your operating system, you might need to change the cable-index value:
+Note 1: Depending on your operating system, you might need to change the cable-index value, or you might not need it at all:
 ```
   --cable-index <int>   Select a number for USB cable:
                         0: Gowin USB Cable(GWU2X);
@@ -302,7 +302,7 @@ Note 1: Depending on your operating system, you might need to change the cable-i
 ```
 Both 5 and 1 work (for me) on Linux.
 
-Note 2: programmer_cli doesn't seem to like being invoked from the PATH variable, as the below session shows:
+Note 2: programmer_cli doesn't seem to like being invoked from the PATH variable, as the session below shows:
 ```
 $ export PATH=~/gowin/v1.9.11/Programmer/bin:$PATH
 $ programmer_cli --cable-index 5 --device GW2AR-18 --run 39 --spiaddr 0x500000 --mcuFile ~/atom/BeebFpga/roms/tmp/tang_image_combined_MMFS.bin
@@ -326,8 +326,8 @@ For some reason, when invoked like this the tool is unable to find the data dire
 ## Programming the FPGA Bitstream
 
 The FPGA bitstream can be programmed into either:
-- SRAM, which is quick but non-persistant
-- External FLASH, which is slower but survive power being cycles
+- SRAM, which is quick but non-persistent
+- External FLASH, which is slower but survives power cycles
 
 It's recommended you start with the SRAM option as this leaves the default Tang Nano 20K "Litex" program intact. Once your are happy with Beeb FPGA, then you can program it into FLASH if you prefer.
 
@@ -341,7 +341,7 @@ To program into SRAM, just click the Program button on the tool bar:
  
 ![ProgramIcon](https://github.com/user-attachments/assets/a8675bd6-0666-4a1d-b09e-bd6a300555db)
 
-To program into FLASH, you first need to edit the device configuration (as decribed above) to:
+To program into FLASH, you first need to edit the device configuration (as described above) to:
 
 ![DeviceConfigurationBitstream](https://github.com/user-attachments/assets/aa2ef9cf-1a37-4493-880a-5271df0e1174)
 
@@ -359,7 +359,7 @@ $PROG --run 37 --cable-index 5 --device GW2AR-18 --fsFile ~/atom/BeebFpga/src/go
 ```
 # Using Beeb FPGA
 
-If the programming is successful you should see the familiar BBC Computer 32K screen on the HDMI monitor.
+If the programming is successful you should see the familiar BBC Computer 32K screen on the HDMI monitor. (If you have a DVI monitor and get no picture, see below to switch modes)
 
 ## Buttons on the Tang Nano 20K
 
@@ -384,11 +384,11 @@ The PS/2 keyboard provide access to several other configuration options:
 - Ctrl-Alt F4 Toggle the Music 5000 Low Pass filter on (default) and off
 - Ctrl-Alt F5 Toggle the HDMI audio between the resampler output (48KHz) and the old internal Mixer (no volume or resampling)
 
-The volume control is part of the resampler and has a linear range of 0 to 255, with the default being 63. The above controls currently work in steps of one, so it can take a lot of key presses to make a noticable different. We'll change to a logorithmic range soon with fewer steps.
+The volume control is part of the resampler and has a log-volume range of 20 steps, with the default at the middle volume.
 
 ## Controlling the Tang Nano 20K from BASIC
 
-The 6 onboard LEDs can be controlled by writing to location &FC50. Values between &80 and &BF will activate the LEDs, with bits 5..0 of the value setting the controlling the individual LEDs.
+The 6 onboard LEDs can be controlled by writing to location &FC50 in the host address space. Values between &80 and &BF will activate the LEDs, with bits 5..0 of the value setting the controlling the individual LEDs.
 
 The RGB LED can be controlled by reading/writing the following locations:
 - &FC51 (Red)
@@ -397,6 +397,8 @@ The RGB LED can be controlled by reading/writing the following locations:
 The range is 0 to 255 but values above 63 are seriously bright. You have been warned. If you do try 255, please be careful not to look directly at the LED.
 
 The resampler volume can be read/written through location &FC54.
+
+If you're running a BBC or Master with second processor enabled, note that your Basic program doesn't have easy access to the host address space.
 
 ## Use of the MMFS SD Card File System
 
@@ -421,8 +423,8 @@ It contains the following
 - Disk 320: Music 5000 System Disk
 - Disks 323-352: Music 5000 Compilation Disks
 - Disk 360: Bad Apple
-- Disk 370: Video NulA System Disk
-- Disk 371-377: Video NulA Demo Disks (gallery, games, etc)
+- Disk 370: Video NuLA System Disk
+- Disk 371-377: Video NuLA Demo Disks (gallery, games, etc)
 - Disk 400-437: Retro Software Games
 
 See the examples section below for some things to actually try out!
@@ -457,7 +459,7 @@ You can then type help:
 ```
 >> help
 ```
-Further documention can be found here:
+Further documentation can be found here:
 
 https://github.com/hoglet67/AtomBusMon/wiki
 
@@ -465,7 +467,7 @@ In particular, there is a command reference here:
 
 https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
 
-## Examples from standard the MMFS disk image
+## Examples from the standard MMFS disk image
 
 These instructions all assume the Master configuration of the Beeb FPGA is being used.
 
@@ -483,7 +485,7 @@ These instructions all assume the Master configuration of the Beeb FPGA is being
 - T
 - Enter
 
-### Pheonix (by Tricky)
+### Phoenix (by Tricky)
 
 - *DBOOT 436
 

@@ -178,7 +178,7 @@ There are three parts to programming Beeb FPGA onto the Tang Nano 20K:
 
 Beeb FPGA currently gets its clock(s) from the external MS5351 clock generator:
 - the CLK0 output should to be set to 27MHz; this is required.
-- the CLK1 output should to be set to 6.144MHz; this is used for the on board I2S and the external S/PDIF digital audio.
+- the CLK1 output should to be set to 24.576MHz; this is used for the on board I2S, external I2S and external S/PDIF digital audio.
 - the CLK2 output is not currently used.
 
 It's important that CLK0 and CLK1 are configured following the procedure below, otherwise you might get occasional glitches on the digital audio outputs (for reasons explained later on).
@@ -197,29 +197,28 @@ In the Terminal type ^X ^C (Control-X Control-C) and you should see the TangNano
 
 Enter the following commands:
 ```
-TangNano20K />pll P0:30,18,25 D0@P0:28,4,9 D1@P0:125,0,1 O0@D0 O1@D1
-TangNano20K />pll_clk -s
-```
-Latest:
-```
 TangNano20K />pll P0:35,1217,3125 D0@P0:32,96,125 D1@P0:36,0,1 O0@D0 O1@D1
 TangNano20K />pll_clk -s
 ```
-
-
+This configures the MS5351 as follows:
+```
+ 25.000MHz x (35 + 1217 / 3125) = 884.736MHz (intenal PLL)
+884.736MHz / (32 +   96 /  125) =  27.000MHz (CLK0 output)
+884.736MHz / (36 +    0 /    1) =  24.576MHz (CLK1 output)
+```
 So why are we not using the more well known pll_clk command?
 ```
-TangNano20K />pll_clk O0=27M O1=6144K -s
+TangNano20K />pll_clk O0=27M O1=24576K -s
 ```
 Using pll_clk will appear to work, but the parameters selected by the SiPEED BL616 firmware result in clocks that will drift over time.
 
-In more detail, the ratio between the 27MHz and 6.144MHz should be exactly 1125/256 so clocks will remain phase locked.
+In more detail, the ratio between the 27MHz and 24.576MHz should be exactly 1125/1024 so clocks will remain phase locked.
 
 Unfortunately, the parameters that pll_clk chooses are:
 * CLK0 (27MHz): 29,660213,1048575
-* CLK1 (6.144MHz): 130,218453,1048575
+* CLK1 (24.576MHz): 32,578900,1048575
 
-The ratio here is (130 + 218453/1048575) / (29 + 660213/1048575) which works out to 1125.0000311552 / 256. That's an error of 27.6 parts per billion, which may not seem much. On a scope, one clock will be sliding past the other at 28ns per second. At this rate, a 48KHz audio sample (20.833us) will be dropped every 744 seconds (12 minutes). Or worse, several samples will be corrupted causing an audible click.
+The ratio here is (32 + 578900/1048575) / (29 + 660213/1048575) which works out to 1125.0000063488 / 1024. That's an error of 5.6 parts per billion, which may not seem much. On a scope, one clock will be sliding past the other at ~6ns per second. At this rate, a 48KHz audio sample (20.833us) will be dropped every 3720 seconds (62 minutes). Or worse, several samples will be corrupted causing an audible click.
 
 ## Programming the ROM image
 

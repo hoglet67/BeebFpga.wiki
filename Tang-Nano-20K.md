@@ -7,7 +7,7 @@
 * [Installing the Gowin EDA Software](#installing-the-gowin-eda-software)
 * [Building Beeb FPGA from the source files in github](#building-beeb-fpga-from-the-source-files-in-github)
 * [Programming the Tang Nano 20K](#programming-the-tang-nano-20k)
-   * [Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)](#K#programming-the-ms5351-clock-generator)
+   * [Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)](#programming-the-ms5351-clock-generator)
    * [Programming the ROM Image (into external FLASH)](#programming-the-rom-image)
    * [Programming the FPGA Bitstream(into either FPGA SRAM or external FLASH)](#programming-the-fpga-bitstream)
 * [Using Beeb FPGA](#using-beeb-fpga)
@@ -200,6 +200,13 @@ Enter the following commands:
 TangNano20K />pll P0:30,18,25 D0@P0:28,4,9 D1@P0:125,0,1 O0@D0 O1@D1
 TangNano20K />pll_clk -s
 ```
+Latest:
+```
+TangNano20K />pll P0:35,1217,3125 D0@P0:32,96,125 D1@P0:36,0,1 O0@D0 O1@D1
+TangNano20K />pll_clk -s
+```
+
+
 So why are we not using the more well known pll_clk command?
 ```
 TangNano20K />pll_clk O0=27M O1=6144K -s

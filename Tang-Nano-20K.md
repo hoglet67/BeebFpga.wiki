@@ -7,7 +7,7 @@
 * [Installing the Gowin EDA Software](#installing-the-gowin-eda-software)
 * [Building Beeb FPGA from the source files in github](#building-beeb-fpga-from-the-source-files-in-github)
 * [Programming the Tang Nano 20K](#programming-the-tang-nano-20k)
-   * [Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)](#programming-the-ms5351-clock-generator)
+   * [Programming the MS5351 Clock Generator (to configure 27MHz and 24.576MHz clocks)](#programming-the-ms5351-clock-generator)
    * [Programming the ROM Image (into external FLASH)](#programming-the-rom-image)
    * [Programming the FPGA Bitstream(into either FPGA SRAM or external FLASH)](#programming-the-fpga-bitstream)
 * [Using Beeb FPGA](#using-beeb-fpga)

@@ -14,8 +14,11 @@
 
 # Introduction
 
-This wiki page contains a few notes to help you get up and running with Beeb FPGA on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html):
+This wiki page contains a few notes to help you get up and running with Beeb FPGA on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html).
+I minimal setup comprises just the Tang Nano 20K and a PS/2 Keyboard.
 ![IMG_3182](https://github.com/user-attachments/assets/b7330d70-1e1e-4984-b925-b8671e8ac6ed)
+
+I compete setup might use the [TangNano20KDock](https://github.com/hoglet67/TangNano20KDock) PCB:
 ![TangNano20KDock1](https://github.com/user-attachments/assets/e4e9d2f3-22fd-4bcc-8b5d-d6f89f71da10)
 
 # Summary of Beeb FPGA
@@ -35,20 +38,22 @@ These share a common feature set:
    * HDMI audio output
    * S/PDIF audio output
    * I2S on-board audio output (that directly connects to an 8 ohm speaker)
-   * Analog audio output (coming soon) using internal 1-bit DAC
+   * Analog audio output using an internal 1-bit DAC
+   * Analog audio output using an external 24-bit CS4354 DAC
 * PS/2 Keyboard
 * PS/2 Mouse
-* Dual Shock 2 Joystick support (coming soon)
+* Dual Atari joystick support
 * Internal 4MHz 65C02 Co Processor (for Tube Elite!)
+* External PiTubeDirect Co Processor
 * VideoNuLA (an extended colour palette, and additional screen modes)
 * SD Card File System supported by MMFS and MMFS2 file systems
 * Integrated ICE 65C02 debugger
 * Software control of the 6 onboard LEDs via ?&FC50
 * Software control of the RGB LED via ?&FC51/2/3
 * Software control of the digital volume control via ?&FC54
-* Various configuration options (via the PS/2 keyboard)
+* Various configuration options (via the PS/2 keyboard) and jumpers for power-on defaults
 
-Beeb FPGA for the Tang Nano 20K is still in development. The latest code can be found in github on the [dev-tang-debugger](https://github.com/hoglet67/Beeb FPGA/tree/dev-tang-debugger) branch.
+Beeb FPGA for the Tang Nano 20K is still in development. The latest code can be found in github on the [dev](https://github.com/hoglet67/BeebFpga/tree/dev) branch.
 
 There isn't yet an official release, so you'll need to build it from source using the Gowin EDA IDA. This is covered later on and is very straightforward.
 
@@ -100,12 +105,14 @@ IMPORTANT: The Tang Nano 20K is a 3.3V device and is NOT 5V tolerant (i.e. volta
 
 External connections on the DIP header:
 * PS/2 Keyboard (Clock: pin 73; Data: pin 74)
-* PS/2 Mouse (Clock: pin 75; Data: pin 77)
+* PS/2 Mouse (Clock: pin 85; Data: pin 80)
 * S/PDIF digital audio (pin 86) [ needs a few passive components for signal conditioning ]
-* Analog audio output [ coming soon; needs a few passive components for signal conditioning ]
-* Dual Shock 2 joysticks [ future aspiration, using the DualShock 2 (DS2) CLK/ATTN/CMD/DATA standard ]
+* Analog audio output (Left: pin 42; Right pin 41 [ needs a few passive components for signal conditioning ]
 
 ![tang_nano_20k_pinlabel](https://github.com/user-attachments/assets/a9c529ad-accd-4d90-b8be-8db859436af3)
+
+For additional connections, see the PDF schematic for the TangNano20KDock PCB:
+https://github.com/hoglet67/TangNano20KDock/blob/master/v1/tangnano20k_dock.pdf
 
 # Installing the Gowin EDA Software
 
@@ -153,11 +160,17 @@ Start Gowin EDA:
 export PATH=~/gowin/v1.9.11/IDE/bin:$PATH
 gw_ide
 ```
-Select "Open Project" from the Quick Start panel and navigate to one of the two Beeb FPGA gowin projects:
-* The "No Debugger" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_nodebugger/tang20k.gprj```
-* The "Debugger" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_debugger/tang20k.gprj```
+Select "Open Project" from the Quick Start panel and navigate to one of the four Beeb FPGA gowin projects:
+* The "NoDebugger VGA" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_nodebugger_vga/tang20k.gprj```
+* The "NoDebugger PiTube" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_nodebugger_pitube/tang20k.gprj```
+* The "Debugger VGA" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_debugger_vga/tang20k.gprj```
+* The "Debugger PiTube" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_debugger_pitube/tang20k.gprj```
 
-The only difference between the projects is that the Debugger project includes the ICE-65C02 Debugger. This allows 6502 machine code to be debugged through a simple command-line interface (through the serial USB connection). The only disadvantage is an increase in build time.
+The Debugger projects includes the ICE-65C02 Debugger. This allows 6502 machine code to be debugged through a simple command-line interface (through the serial USB connection). The only disadvantage is an increase in build time.
+
+The VGA projects support an external 50Hz VGA interface, using on-board high speed 1-bit DACs to get 4-bit R/G/B (with some external signal conditioning components).
+
+The PiTube projects support an external PiTubeDirect Co Processor (this also repurposes the signals to the onboard LEDs).
 
 Once the project is open:
 * select the Process tab (so you can easily monitor the build progress)
@@ -171,7 +184,7 @@ If the build is successful then you can continue on to the programming step.
 # Programming the Tang Nano 20K
 
 There are three parts to programming Beeb FPGA onto the Tang Nano 20K:
-* Programming the MS5351 Clock Generator (to configure 27MHz and 6.144MHz clocks)
+* Programming the MS5351 Clock Generator (to configure 27MHz and 24.576MHz clocks)
 * Programming the ROM Image (into external FLASH)
 * Programming the FPGA Bitstream (into either FPGA SRAM or external FLASH)
 
@@ -186,7 +199,7 @@ It's important that CLK0 and CLK1 are configured following the procedure below, 
 
 You'll need a serial terminal program for this step.
 
-The expected baud rate is 115,200 baud. 
+The expected baud rate is 115,200 baud.
 
 Connect up the Tang Nano 20K with the USB-C cable and start your terminal program.
 
@@ -366,36 +379,79 @@ $PROG --run 37 --cable-index 5 --device GW2AR-18 --fsFile ~/atom/BeebFpga/src/go
 ```
 # Using Beeb FPGA
 
-If the programming is successful you should see the familiar BBC Computer 32K screen on the HDMI monitor. (If you have a DVI monitor and get no picture, see below to switch modes)
+If the programming is successful you should see the familiar BBC Computer 32K screen on the HDMI monitor. If you have a DVI monitor and get no picture, see below for how to select DVI mode.
+
+## Configuration options on the PS/2 Keyboard
+
+Several configuration options can be accessed from the PS/2 keyboard by pressing the "config modifier" key in conjunction with one of F1..F10. There are several ways to invoke the config modifier:
+* Ctrl-Left Alt
+* Right Alt
+* The S2 button on the Nano
+* The boot button on the Nano
+
+The available configuration options are
+ * Config-F1 = Volume down (clamped at MinVolume = 0)
+ * Config-F2 = Volume up   (clamped at MaxVolume = 20)
+ * Config-F3 = Volume default (10)
+ * Config-F4 = M5K Filter (On/Off)
+ * Config-F5 = Audio Source (Mixer/Legacy)
+ * Config-F6 = HDMI Aspect Ratio (Auto/DVI/16:9/4:3) [**]
+ * Config-F7 = Co Pro (Off/Int/Ext) [**]
+ * Config-F8 = Machine (Beeb/Master) [**]
+ * Config-F9 = Reserved for serial
+ * Config-F10 = Spare
+
+The volume control is part of the resampler and has a log-volume range of 21 steps (0..20), with a default of fairly quiet (10).
+
+The defaults for options marked [**] can be set with the external config jumpers.
+
+The BREAK key is mapped to F12.
+
+## Configuration jumpers
+
+On the TangNano20K Dock board there are six external config jumpers that allow the default configuration to be set:
+```
+Config-0   - Machine Type: Off=Beeb On=Master
+Config-1   - Co Pro Config: Off=NOTUBE On=TUBE
+Config-2   - Co Pro Config: Off=INTUBE Off=EXTUBE
+Config-3/4 - HDMI Config: Off/Off=HDMI Auto; Off/On=HDMI 4:3; On/Off=AR 16:9; On/On=DVI Mode
+Config-5   - Spare (might get used for default volume)
+```
+If you have a DVI monitor that doesn't support HDMI, then you will get a blank screen unless you fit jumpers at Config-3 and Config-4
+
+If the Dock is not used, these jumpers will all appear to be in the off state, so to invole DVI mode press Config=F6 once.
 
 ## Buttons on the Tang Nano 20K
 
-Pressing button S1 on the Tang Nano 20K will cycle through four machine configurations:
-- BBC Model B (Co Processor off) [ default ]
-- BBC Master 128 (Co Processor off)
-- BBC Model B (Co Processor on)
-- BBC Master 128 (Co Processor on)
+Pressing button S1 will perform a power up reset (and force the configuration jumpers to be re-read).
 
-Pressing button S2 on the Tang Nano 20K will cycle through:
-- HDMI output [ default ]
-- DVI output
+Pressing button S2 will act as a config modifier (in conjunction with F1..F10).
 
-If you are using a DVI monitor and are met with a black screen on startup, try pressing S2 to switch to DVI mode.
+## LEDs
 
-## Config options on the PS/2 Keyboard
+The Tang Nano 20K has six LEDs.
 
-The PS/2 keyboard provide access to several other configuration options:
-- Ctrl-Alt F1 Decrease resampler volume
-- Ctrl-Alt F2 Increase resampler volume 
-- Ctrl-Alt F3 Toggle the S/PDIF audio between the resampler output (48KHz) and direct from the Music 5000 (46.875KHz)
-- Ctrl-Alt F4 Toggle the Music 5000 Low Pass filter on (default) and off
-- Ctrl-Alt F5 Toggle the HDMI audio between the resampler output (48KHz) and the old internal Mixer (no volume or resampling)
+LED1 is closes to the USB socket (at front of the dock)
 
-The volume control is part of the resampler and has a log-volume range of 20 steps, with the default at the middle volume.
+In the VGA builds, these default to the following indications:
+* LED 6 - Beeb Caps Lock
+* LED 5 - Beeb Shift Lock
+* LED 4 - Music 5000 Filter(on=Filter On, off=Filter Off)
+* LED 3 - Video mode (on=HDMI mode, off=DVI mode)
+* LED 2 - Audio source (on=resampler, off=legacy)
+* LED 1 - Audio clipping
+
+In the PiTube builds, the LEDs pins are re-purposed as part of the Tube:
+* LED 6 - nRST
+* LED 5 - A2
+* LED 4 - A1
+* LED 3 - nTube
+* LED 2 - RnW
+* LED 1 - A0
 
 ## Controlling the Tang Nano 20K from BASIC
 
-The 6 onboard LEDs can be controlled by writing to location &FC50 in the host address space. Values between &80 and &BF will activate the LEDs, with bits 5..0 of the value setting the controlling the individual LEDs.
+In the VGA builds, the 6 onboard LEDs can be controlled by writing to location &FC50 in the host address space. Values between &80 and &BF will activate the LEDs, with bits 5..0 of the value setting the controlling the individual LEDs.
 
 The RGB LED can be controlled by reading/writing the following locations:
 - &FC51 (Red)

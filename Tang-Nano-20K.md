@@ -1,5 +1,6 @@
 # TODO
 
+* Add notes on the TangNano20K doc (describe each connector and each jumper block and power warnings)
 * Add notes about using ADFS 1.57 with the [2GB Disk Image](https://www.dropbox.com/s/emmkpvzbz4rdzc0/2GB.7z?dl=0)
 
 # Contents

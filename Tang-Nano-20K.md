@@ -1,3 +1,7 @@
+# TODO
+
+* Add notes about using ADFS 1.57 with the [2GB Disk Image](https://www.dropbox.com/s/emmkpvzbz4rdzc0/2GB.7z?dl=0)
+
 # Contents
 
 * [Introduction](#introduction)
@@ -18,7 +22,7 @@ This wiki page contains a few notes to help you get up and running with Beeb FPG
 I minimal setup comprises just the Tang Nano 20K and a PS/2 Keyboard.
 ![IMG_3182](https://github.com/user-attachments/assets/b7330d70-1e1e-4984-b925-b8671e8ac6ed)
 
-I compete setup might use the [TangNano20KDock](https://github.com/hoglet67/TangNano20KDock) PCB:
+A more comprehensive setup might use the [TangNano20K Dock](https://github.com/hoglet67/TangNano20KDock) PCB:
 ![TangNano20KDock1](https://github.com/user-attachments/assets/e4e9d2f3-22fd-4bcc-8b5d-d6f89f71da10)
 
 # Summary of Beeb FPGA
@@ -38,8 +42,8 @@ These share a common feature set:
    * HDMI audio output
    * S/PDIF audio output
    * I2S on-board audio output (that directly connects to an 8 ohm speaker)
-   * Analog audio output using an internal 1-bit DAC
-   * Analog audio output using an external 24-bit CS4354 DAC
+   * Analogue audio output using an internal 1-bit DAC
+   * Analogue audio output using an external 24-bit CS4354 DAC
 * PS/2 Keyboard
 * PS/2 Mouse
 * Dual Atari joystick support
@@ -166,11 +170,11 @@ Select "Open Project" from the Quick Start panel and navigate to one of the four
 * The "Debugger VGA" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_debugger_vga/tang20k.gprj```
 * The "Debugger PiTube" project is at  ```~/BeebFpga/src/gowin/tang20k/tang20k_debugger_pitube/tang20k.gprj```
 
-The Debugger projects includes the ICE-65C02 Debugger. This allows 6502 machine code to be debugged through a simple command-line interface (through the serial USB connection). The only disadvantage is an increase in build time.
+The "Debugger" projects includes the ICE-65C02 Debugger. This allows 6502 machine code to be debugged through a simple command-line interface (through the serial USB connection). The only disadvantage is an increase in build time.
 
-The VGA projects support an external 50Hz VGA interface, using on-board high speed 1-bit DACs to get 4-bit R/G/B (with some external signal conditioning components).
+The "VGA" projects support an external 50Hz VGA interface, using on-board high speed 1-bit DACs to get 4-bit R/G/B (with some external signal conditioning components).
 
-The PiTube projects support an external PiTubeDirect Co Processor (this also repurposes the signals to the onboard LEDs).
+The "PiTube" projects support an external PiTubeDirect Co Processor (this also repurposes the signals to the onboard LEDs).
 
 Once the project is open:
 * select the Process tab (so you can easily monitor the build progress)
@@ -417,9 +421,7 @@ Config-2   - Co Pro Config: Off=INTUBE Off=EXTUBE
 Config-3/4 - HDMI Config: Off/Off=HDMI Auto; Off/On=HDMI 4:3; On/Off=AR 16:9; On/On=DVI Mode
 Config-5   - Spare (might get used for default volume)
 ```
-If you have a DVI monitor that doesn't support HDMI, then you will get a blank screen unless you fit jumpers at Config-3 and Config-4
-
-If the Dock is not used, these jumpers will all appear to be in the off state, so to invole DVI mode press Config=F6 once.
+If you have a DVI monitor that doesn't support HDMI, then you will get a blank screen unless you fit jumpers at Config-3 and Config-4. If the Dock is not used, these jumpers will all appear to be in the off state, so to invoke DVI mode press Config=F6 once.
 
 ## Buttons on the Tang Nano 20K
 
@@ -431,7 +433,7 @@ Pressing button S2 will act as a config modifier (in conjunction with F1..F10).
 
 The Tang Nano 20K has six LEDs.
 
-LED1 is closes to the USB socket (at front of the dock)
+LED1 is closest to the USB socket (at front of the dock)
 
 In the VGA builds, these default to the following indications:
 * LED 6 - Beeb Caps Lock
@@ -441,7 +443,7 @@ In the VGA builds, these default to the following indications:
 * LED 2 - Audio source (on=resampler, off=legacy)
 * LED 1 - Audio clipping
 
-In the PiTube builds, the LEDs pins are re-purposed as part of the Tube:
+In the PiTube builds, the LEDs pins are re-purposed to form part of the Tube interface:
 * LED 6 - nRST
 * LED 5 - A2
 * LED 4 - A1

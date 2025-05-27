@@ -16,6 +16,7 @@
 
 This wiki page contains a few notes to help you get up and running with Beeb FPGA on the [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html):
 ![IMG_3182](https://github.com/user-attachments/assets/b7330d70-1e1e-4984-b925-b8671e8ac6ed)
+![image](https://github.com/user-attachments/assets/fe8551fe-41b2-484c-812b-96a77c73408e)
 
 # Summary of Beeb FPGA
 

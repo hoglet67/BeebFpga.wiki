@@ -448,9 +448,9 @@ In the VGA builds, these default to the following indications:
 * LED 6 - Beeb Caps Lock
 * LED 5 - Beeb Shift Lock
 * LED 4 - Music 5000 Filter(on=Filter On, off=Filter Off)
-* LED 3 - Video mode (on=HDMI mode, off=DVI mode)
+* LED 3 - Audio clipping
 * LED 2 - Audio source (on=resampler, off=legacy)
-* LED 1 - Audio clipping
+* LED 1 - Video mode (on=HDMI mode, off=DVI mode)
 
 In the PiTube builds, the LEDs pins are re-purposed to form part of the Tube interface:
 * LED 6 - nRST
@@ -459,6 +459,8 @@ In the PiTube builds, the LEDs pins are re-purposed to form part of the Tube int
 * LED 3 - nTube
 * LED 2 - RnW
 * LED 1 - A0
+
+Note: the Clipping LED was chosen to alias with nTUBE as it's normally off (high). This ensures if VGA build is ever incorrectly loaded onto a PiTube jumpered hardware, the likelihood of a data bus conflict (between the Pi and the VGA data) is reduced.
 
 ## Controlling the Tang Nano 20K from BASIC
 

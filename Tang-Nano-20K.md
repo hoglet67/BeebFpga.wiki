@@ -16,6 +16,14 @@
    * [Programming the ROM Image (into external FLASH)](#programming-the-rom-image)
    * [Programming the FPGA Bitstream(into either FPGA SRAM or external FLASH)](#programming-the-fpga-bitstream)
 * [Using Beeb FPGA](#using-beeb-fpga)
+   * [Configuration options on the keyboard](#configuration-options-on-the-ps2-keyboard)
+   * [Configuration jumpers](#configuration-jumpers)
+   * [Buttons on the Tang Nano 20K](#buttons-on-the-tang-nano-20k)
+   * [LEDs](#leds)
+   * [Controlling the Tang Nano 20K from BASIC](#controlling-the-tang-nano-20k-from-basic)
+   * [ICE-65C02 Debugger](#ice-65c02-debugger)
+   * [Use of the MMFS SD Card File System](#use-of-the-mmfs-sd-card-file-system)
+   * [Examples from the standard MMFS disk image](#examples-from-the-standard-mmfs-disk-image)
 
 # Introduction
 
@@ -386,7 +394,7 @@ $PROG --run 37 --cable-index 5 --device GW2AR-18 --fsFile ~/atom/BeebFpga/src/go
 
 If the programming is successful you should see the familiar BBC Computer 32K screen on the HDMI monitor. If you have a DVI monitor and get no picture, see below for how to select DVI mode.
 
-## Configuration options on the PS/2 Keyboard
+## Configuration options on the keyboard
 
 Several configuration options can be accessed from the PS/2 keyboard by pressing the "config modifier" key in conjunction with one of F1..F10. There are several ways to invoke the config modifier:
 * Ctrl-Left Alt
@@ -466,38 +474,6 @@ The resampler volume can be read/written through location &FC54.
 
 If you're running a BBC or Master with second processor enabled, note that your Basic program doesn't have easy access to the host address space.
 
-## Use of the MMFS SD Card File System
-
-MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in Beeb FPGA. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and is a concatenation of 511 raw 200KB 80-track disc images.
-
-There are two limitations with MMFS's use of the SD Card:
-- BEEB.MMB must be one of the first 16 files in the root directory
-- BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
-
-Here is a link to a standard BEEB.MMB file:
-https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
-
-It contains the following
-- Disk 0: Stairway to Hell Archive MENU
-- Disk 1: Beeb FPGA Support Disk
-- Disk 2: MMFS 1.44 ROM images
-- Disk 3: Klaus Dormann 6502 Test Suite
-- Disk 4: Bruce Clark BCD Test Suite
-- Disks 20-252: Stairway to Hell Archive Disks
-- Disk 299: 6502 Co Processor Life
-- Disks 301-315: Beeb SID Demos
-- Disk 320: Music 5000 System Disk
-- Disks 323-352: Music 5000 Compilation Disks
-- Disk 360: Bad Apple
-- Disk 370: Video NuLA System Disk
-- Disk 371-377: Video NuLA Demo Disks (gallery, games, etc)
-- Disk 400-437: Retro Software Games
-
-See the examples section below for some things to actually try out!
-
-The complete MMFS Command Reference can be found here:
-https://github.com/hoglet67/MMFS/wiki/Command-Reference
-
 ## ICE-65C02 Debugger
 
 The Debugger version of the Beeb FPGA includes the ICE-65C02 debugger.
@@ -532,6 +508,39 @@ https://github.com/hoglet67/AtomBusMon/wiki
 In particular, there is a command reference here:
 
 https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
+
+## Use of the MMFS SD Card File System
+
+MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in Beeb FPGA. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and is a concatenation of 511 raw 200KB 80-track disc images.
+
+There are two limitations with MMFS's use of the SD Card:
+- BEEB.MMB must be one of the first 16 files in the root directory
+- BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
+
+Here is a link to a standard BEEB.MMB file:
+https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
+
+It contains the following
+- Disk 0: Stairway to Hell Archive MENU
+- Disk 1: Beeb FPGA Support Disk
+- Disk 2: MMFS 1.44 ROM images
+- Disk 3: Klaus Dormann 6502 Test Suite
+- Disk 4: Bruce Clark BCD Test Suite
+- Disks 20-252: Stairway to Hell Archive Disks
+- Disk 299: 6502 Co Processor Life
+- Disks 301-315: Beeb SID Demos
+- Disk 320: Music 5000 System Disk
+- Disks 323-352: Music 5000 Compilation Disks
+- Disk 360: Bad Apple
+- Disk 370: Video NuLA System Disk
+- Disk 371-377: Video NuLA Demo Disks (gallery, games, etc)
+- Disk 400-437: Retro Software Games
+
+See the examples section below for some things to actually try out!
+
+The complete MMFS Command Reference can be found here:
+https://github.com/hoglet67/MMFS/wiki/Command-Reference
+
 
 ## Examples from the standard MMFS disk image
 

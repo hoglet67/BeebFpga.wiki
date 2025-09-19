@@ -224,7 +224,7 @@ In the Terminal type ^X ^C (Control-X Control-C) and you should see the TangNano
 
 Enter the following commands:
 ```
-TangNano20K />pll P0:35,1217,3125 D0@P0:32,96,125 D1@P0:36,0,1 O0@D0 O1@D1
+TangNano20K />pll P0:35,1217,3125 D0@P0:32,96,125 D1@P0:36,0,1 D2@P0:9,27,125 O0@D0 O1@D1 O2@D2
 TangNano20K />pll_clk -s
 ```
 This configures the MS5351 as follows:
@@ -232,7 +232,10 @@ This configures the MS5351 as follows:
  25.000MHz x (35 + 1217 / 3125) = 884.736MHz (intenal PLL)
 884.736MHz / (32 +   96 /  125) =  27.000MHz (CLK0 output)
 884.736MHz / (36 +    0 /    1) =  24.576MHz (CLK1 output)
+884.736MHz / ( 9 +   27 /  125) =  96.000MHz (CLK2 output)
 ```
+New version
+
 So why are we not using the more well known pll_clk command?
 ```
 TangNano20K />pll_clk O0=27M O1=24576K -s

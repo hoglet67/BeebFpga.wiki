@@ -206,7 +206,7 @@ There are three parts to programming Beeb FPGA onto the Tang Nano 20K:
 Beeb FPGA currently gets its clock(s) from the external MS5351 clock generator:
 - the CLK0 output should to be set to 27MHz; this is required.
 - the CLK1 output should to be set to 24.576MHz; this is used for the on board I2S, external I2S and external S/PDIF digital audio.
-- the CLK2 output should to be set to 96MHz; this is required.
+- the CLK2 output should to be set to 135MHz; this is required.
 
 It's important that the clock generator is configured following the procedure below, otherwise you might get occasional glitches on the digital audio outputs (for reasons explained later on).
 
@@ -224,7 +224,7 @@ In the Terminal type ^X ^C (Control-X Control-C) and you should see the TangNano
 
 Enter the following commands:
 ```
-TangNano20K />pll P0:35,1217,3125 D0@P0:32,96,125 D1@P0:36,0,1 D2@P0:9,27,125 O0@D0 O1@D1 O2@D2
+TangNano20K />pll P0:35,1217,3125 D0@P0:32,96,125 D1@P0:36,0,1 D2@P0:6,346,625 O0@D0 O1@D1 O2@D2
 TangNano20K />pll_clk -s
 ```
 This configures the MS5351 as follows:
@@ -232,13 +232,13 @@ This configures the MS5351 as follows:
  25.000MHz x (35 + 1217 / 3125) = 884.736MHz (intenal PLL)
 884.736MHz / (32 +   96 /  125) =  27.000MHz (CLK0 output)
 884.736MHz / (36 +    0 /    1) =  24.576MHz (CLK1 output)
-884.736MHz / ( 9 +   27 /  125) =  96.000MHz (CLK2 output)
+884.736MHz / ( 6 +  346 /  625) = 135.000MHz (CLK2 output)
 ```
 New version
 
 So why are we not using the more well known pll_clk command?
 ```
-TangNano20K />pll_clk O0=27M O1=24576K O2=96M -s
+TangNano20K />pll_clk O0=27M O1=24576K O2=135M -s
 ```
 Using pll_clk will appear to work, but the parameters selected by the SiPEED BL616 firmware result in clocks that will drift over time.
 

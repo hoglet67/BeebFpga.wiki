@@ -16,7 +16,7 @@
    * [Programming the ROM Image (into external FLASH)](#programming-the-rom-image)
    * [Programming the FPGA Bitstream(into either FPGA SRAM or external FLASH)](#programming-the-fpga-bitstream)
 * [Using Beeb FPGA](#using-beeb-fpga)
-   * [Configuration options on the keyboard](#configuration-options-on-the-ps2-keyboard)
+   * [Configuration options on the keyboard](#configuration-options-on-the-keyboard)
    * [Configuration jumpers](#configuration-jumpers)
    * [Buttons on the Tang Nano 20K](#buttons-on-the-tang-nano-20k)
    * [LEDs](#leds)
@@ -414,8 +414,8 @@ The available configuration options are
  * Config-F6 = HDMI Aspect Ratio (Auto/DVI/16:9/4:3) [**]
  * Config-F7 = Co Pro (Off/Int/Ext) [**]
  * Config-F8 = Machine (Beeb/Master) [**]
- * Config-F9 = Reserved for serial
- * Config-F10 = Spare
+ * Config-F9 = USB-Serial: toggles between the ICE Debugger and the Beeb's ACIA
+ * Config-F10 = DSUB video format: toggles between SRGB and VGA [**]
 
 The volume control is part of the resampler and has a log-volume range of 21 steps (0..20), with a default of fairly quiet (10).
 

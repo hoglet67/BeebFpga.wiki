@@ -164,9 +164,9 @@ First, make sure you have git installed:
 ```
 sudo apt-get install git
 ```
-Then clone the dev-tang-debugger branch of the Beeb FPGA github repository:
+Then clone the dev branch of the Beeb FPGA github repository:
 ```
-git clone -b dev-tang-debugger https://github.com/hoglet67/BeebFpga.git
+git clone -b dev https://github.com/hoglet67/BeebFpga.git
 ```
 Start Gowin EDA:
 ```

@@ -14,43 +14,42 @@
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
 
-This page has been updated to reflect the Beta 10 release, which will soon be available here:
+This page has been updated to reflect the Beta 10 release which will soon be available here:
 
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-The Beta 10 release adds the following major feature:
-* Support for the KS3 machines (with the larger Xilinx Artix XC7A35T FPGA)
-* Video pipeline has been re-written, so that the core timings is accurate in all supported modes.
-* Simultaneous RGB (720x576i50) and HDMI (720x576p50) now supported 
-* 15-pin DSub video format can be switched on-the-fly (Config-3 = RGB; Config-4 = VGA)
-* Significant improvement in audio quality, especially via HDMI (the audio pipeline now includes a 3840-tap polyphase filter to resample everything to 48KHz)
-* Audio pipeline now includes volume controls (Config-1 = Volume Down; Config-2 = Volume Up)
-* Serial ULA/6850 ACIA now implemented (so cassette input works)
-* TMS5220 (Speech) now implemented (KS2/3 only)
+The Beta 10 release adds the following major features:
+* Support for the KS3 machines (with the larger Xilinx Artix XC7A35T FPGA).
+* Significant improvement in audio quality, especially via HDMI (the audio pipeline now includes a 3840-tap polyphase filter to resample all sources to 48KHz).
+* Audio pipeline now includes volume controls (Config-1 = Volume Down; Config-2 = Volume Up).
+* Video pipeline has been re-written so that the core system timings are accurate in all video modes.
+* Simultaneous RGB SCART (720x576i50) and HDMI (720x576p50) output now possible.
+* 15-pin DSub video format can be switched on-the-fly (Config-3 = RGB SCART; Config-4 = VGA).
+* Cassette input now supported (the Serial ULA and 6850 ACIA have been implemented).
+* TMS5220 (Speech) now implemented (KS2/KS3 only due to space reasons, BBC Micro core only for historic reasons)
 
 The Beta 10 release adds the following minor features:
-* Video NuLA support ROM included by default
-* Video NuLA left-hand blanking
+* Updated to latest MMFS/MMFS2 ROM versions (1.61)
+* Video NuLA support ROM added (as ROM 2)
 * Updated to latest Music 5000 implementation
 * Updated to very accurate SN76489 implementation (from Matthew Hagerty)
 * Implemented Music 5000 output filtering (using a digital IIR filter)
-* Updated to latest MMFS/MMFS2 ROM versions (1.61)
 * Right-ALT on PS/2 keyboard now acts as a Config modifier (used with 0-9 keys) as an alternative to the yellow button
-* Master version now supports numeric keypad on PS/2 keyboard
+* Master version now supports the numeric keypad on an external PS/2 keyboard
 
 The Beta 10 release includes the following bug fixes:
-* Video NuLA fixed (logical palette mode, attribute modes, horizontal scrolling)
+* Fixed several Video NuLA issues (logical palette mode, attribute modes, horizontal scrolling, left hand blanking)
 * Fixed occasional "stuck key" with PS/2 keyboard input
-* Fixed occasional noise/jitter on Mode 7 screen
+* Fixed occasional noise/jitter on Mode 7 screen (which would persist until the core was restarted)
 * Fixed slight judder on VGA/HDMI when interlaced video modes used (e.g. Elite)
-* Fixed several minor bugs in 6522 implementation
-* Fixed minor bug in SAA5050 implementation (relating to held mosaics)
+* Fixed several minor bugs in the 6522 implementation
+* Fixed minor bug in the SAA5050 implementation (relating to held mosaics)
 
 ## Important: Changes for Beta 4 and later
 
 Important: The Beta 4 and later releases require version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
 
-Earlier releases can be found here:
+Earlier releases of the BeebFpga cores can be found here:
 * [Beta 9](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta9) (2024-06-21) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/de6017ca6ee83cfb31c05d92ee7c2a1e431080f7)
 * [Beta 8](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta8) (2023-07-26)
 * [Beta 7](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta7) (2022-06-17)
@@ -70,44 +69,46 @@ The BeebFpga project now includes two cores for the Spectrum Next:
 * a BBC Master core, using Alan Daly's 65C02 implementation
 
 These cores include a common set of features:
-* High quality VGA output @ 50Hz
-* High quality HDMI output @ 50Hz
-* High quality DVI output @ 50Hz
-* Original sRGB SCART output @ 50Hz
-* Membrane Keyboard support
-* Dual Joystick support
+* High quality VGA output (720x576p50)
+* High quality HDMI/DVI output (720x576p50)
+* Original RGB SCART output (720x576i50)
+* Membrane and PS/2 Keyboard support
+* Dual Joystick support (not gamepads)
 * Mouse support
 * Beeb SID support
 * Music 5000 support
-* Internal 4MHz 65C02 Co Processor (for Tube Elite!)
+* Internal 4MHz 65C02 Co Processor (e.g. for Tube Elite!)
 * External PiTubeDirect Co Processor, see [Co Processor Support](#co-processor-support) below
-* VideoNuLA (an extended colour palette, and additional screen modes)
-* MMFS SD Card File System
+* VideoNuLA (an extended colour palette and additional attribute based screen modes)
+* MMFS/MMFS2 SD Card File System via a high speed SPI interface
 * Integrated ICE 6502/65C02 debugger (uses the Joystick 2 connector as a 115,200 baud serial port)
-* Cassette input support (output not
+* Cassette input support 
 
 ## Known Issues
 
-* The Spec Next keyboard mapping is not ideal for many BBC games. This may be improved in a future release.
+* The Spec Next keyboard mapping is not ideal for many BBC games due to the different number of keys. An external PS/2 keyboard makes the core much easier to use.
 
 ## Installation
 
 The latest version of the Spectrum Next BeebFpga cores can be found here:
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-There are two release bundles:
-- beeb_fpga_spec_next_YYYYMMDD_HHMM_MMFS.zip
-- beeb_fpga_spec_next_YYYYMMDD_HHMM_MMFS2.zip
+There is a now a single release bundle named:
+- beeb_fpga_spec_next_YYYYMMDD_HHMM.zip
 
-These differ in the file system that is include: MMFS or MMFS2.
+This contains four cores:
+- a BBC Model B core configured to use the MMFS filesystem
+- a BBC Model B core configured to use the MMFS2 filesystem
+- a BBC Master core configured to use the MMFS filesystem
+- a BBC Master core configured to use the MMFS2 filesystem
 
 MMFS is a stable SD card file system that provides access to thousands of disk images within a single container file (aka a BEEB.MMB file).
 
-MMFS2 is an alternative file system that is still in development that dispenses with the MMB container file, and allows individual .ssd and/or .dsd disk images to be directly used.
+MMFS2 is an alternative file system that is still in development that dispenses with the MMB container file and allows individual .ssd and/or .dsd disk images to be directly used.
 
 The rest of this wiki page assumes the use of MMFS.
 
-The MMFS release bundle contains the following files:
+The MMFS versions of the cores use following files:
 ```
 machines/bbcmaster_MMFS/adfs.rom
 machines/bbcmaster_MMFS/basic4.rom
@@ -150,14 +151,14 @@ Note: the core.nxi image files were created by Gavin Horricks and made freely av
 
 ## ROMs
 
-The BBC Micro (Model B) core preloads the following ROMs:
+The BBC Micro (Model B) core includes the following ROMs:
 * OS 1.20  (OS ROM)
 * Basic 2 (ROM 15)
 * RAM Master (ROM 14; a Sideways ROM manager utility)
 * MMFS 1.61 (ROM 8; a SD Card File System)
 * Video NuLA support ROM v1.02 (ROM 2)
 
-The BBC Master core preloads the following ROMs:
+The BBC Master core includes the following ROMs:
 * MOS 3.20  (OS ROM)
 * Terminal (ROM 15)
 * View (ROM 14)
@@ -170,23 +171,22 @@ The BBC Master core preloads the following ROMs:
 * Owl Logo (ROM 3)
 * Video NuLA support ROM v1.02 (ROM 2)
 
-The ROMs are preloaded by the Spec Next Multi-Core loader. Control is then passed to the Beeb core, which validates each of the ROMs by doing a CRC check, before starting the core. This only takes a few seconds, and is useful because of ROM corruption issues (that are hopefully now resolved).
+The ROMs are pre-loaded by the Spec Next Multi-Core loader. Control is then passed to the Beeb core, which validates each of the ROMs by doing a CRC check before starting the core. This only takes a few seconds and is useful because of ROM corruption issues (that are hopefully now resolved).
 
 ## MMFS SD Card File System
 
 MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in the Beeb FPGA Cores. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and is a concatenation of 511 raw 200KB 80-track disc images.
 
-There are two limitations with MMFS's use of the SD Card:
-- BEEB.MMB must be one of the first 16 files in the root directory
+There are one key limitation with MMFS's use of the SD Card:
 - BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
 
-For these reasons, it's one option is to use a separate SD card for MMFS, and hot swap the card once over once the Beeb core has booted. (Ctrl-BREAK must then be pressed).
+For this reason, the BEEB.MMB fil must be the first file copies onto a blank SD card.
 
-However, it is possible to build a SD card that contains both MMFS's BEEB.MMB file, and the Spec Next distribution, by following these steps:
+The following steps are recommended to create a bootable SD card to use in the external SD card slot:
 - start with freshly formatted SD Card (FAT16 or FAT32)
 - copy the BEEB.MMB file to the SD Card
-- copy the Spec Next distribution files to the SD Card
-- copy the BeebFpga additional core files to the SD Card
+- copy the latest Spec Next distribution files to the SD Card
+- copy the latest BeebFpga additional core files to the SD Card
 
 Here is a link to a standard BEEB.MMB file:
 https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip

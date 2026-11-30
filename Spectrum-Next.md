@@ -26,7 +26,7 @@ The Beta 10 release adds the following major feature:
 * Significant improvement in audio quality, especially via HDMI (the audio pipeline now includes a 3840-tap polyphase filter to resample everything to 48KHz)
 * Audio pipeline now includes volume controls (Config-1 = Volume Down; Config-2 = Volume Up)
 * Serial ULA/6850 ACIA now implemented (so cassette input works)
-* TMS5220 (Speech) now implemented (KS3 only)
+* TMS5220 (Speech) now implemented (KS2/3 only)
 
 The Beta 10 release adds the following minor features:
 * Video NuLA support ROM included by default

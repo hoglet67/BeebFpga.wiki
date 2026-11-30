@@ -14,25 +14,44 @@
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
 
-This page has been updated to reflect the Beta 9 release, which is available here:
+This page has been updated to reflect the Beta 10 release, which will soon be available here:
 
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-The Beta 9 release adds the following major feature:
-* Support for the KS2 machines (with the Artix 7 FPGA)
+The Beta 10 release adds the following major feature:
+* Support for the KS3 machines (with the larger Xilinx Artix XC7A35T FPGA)
+* Video pipeline has been re-written, so that the core timings is accurate in all supported modes.
+* Simultaneous RGB (720x576i50) and HDMI (720x576p50) now supported 
+* 15-pin DSub video format can be switched on-the-fly (Config-3 = RGB; Config-4 = VGA)
+* Significant improvement in audio quality, especially via HDMI (the audio pipeline now includes a 3840-tap polyphase filter to resample everything to 48KHz)
+* Audio pipeline now includes volume controls (Config-1 = Volume Down; Config-2 = Volume Up)
+* Serial ULA/6850 ACIA now implemented (so cassette input works)
+* TMS5220 (Speech) now implemented (KS3 only)
 
-The Beta 9 release adds the following minor features:
-* Add leds (including motor) to PS2 keyboard (thanks to Dominic Beesley)
-* Fix mouse direction and delay (thanks to Dominic Beesley)
-* Update ADFS to work with the Spec Next SD card (needs a seperate ADFS partition)
+The Beta 10 release adds the following minor features:
+* Video NuLA support ROM included by default
+* Video NuLA left-hand blanking
+* Updated to latest Music 5000 implementation
+* Updated to very accurate SN76489 implementation (from Matthew Hagerty)
+* Implemented Music 5000 output filtering (using a digital IIR filter)
+* Updated to latest MMFS/MMFS2 ROM versions (1.61)
+* Right-ALT on PS/2 keyboard now acts as a Config modifier (used with 0-9 keys) as an alternative to the yellow button
+* Master version now supports numeric keypad on PS/2 keyboard
 
-The ADFS change allows second processors running on the PiTubeDirect on the Pi Accelerator to access an ADFS hard-disk based file system. This is necessary for second processors like the 80186 (DOSPlus) and the 32016 (Panos).
+The Beta 10 release includes the following bug fixes:
+* Video NuLA fixed (logical palette mode, attribute modes, horizontal scrolling)
+* Fixed occasional "stuck key" with PS/2 keyboard input
+* Fixed occasional noise/jitter on Mode 7 screen
+* Fixed slight judder on VGA/HDMI when interlaced video modes used (e.g. Elite)
+* Fixed several minor bugs in 6522 implementation
+* Fixed minor bug in SAA5050 implementation (relating to held mosaics)
 
 ## Important: Changes for Beta 4 and later
 
 Important: The Beta 4 and later releases require version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
 
 Earlier releases can be found here:
+* [Beta 9](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta9) (2024-06-21) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/de6017ca6ee83cfb31c05d92ee7c2a1e431080f7)
 * [Beta 8](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta8) (2023-07-26)
 * [Beta 7](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta7) (2022-06-17)
 * [Beta 6](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta6) (2022-06-08)
@@ -65,10 +84,9 @@ These cores include a common set of features:
 * VideoNuLA (an extended colour palette, and additional screen modes)
 * MMFS SD Card File System
 * Integrated ICE 6502/65C02 debugger (uses the Joystick 2 connector as a 115,200 baud serial port)
+* Cassette input support (output not
 
 ## Known Issues
-
-* The HDMI audio quality is quite poor. This is because the 125KHz Beeb Audio is being resampled to 48KHz without any interpolation/decimation. This may be addressed in a future release.
 
 * The Spec Next keyboard mapping is not ideal for many BBC games. This may be improved in a future release.
 
@@ -91,34 +109,44 @@ The rest of this wiki page assumes the use of MMFS.
 
 The MMFS release bundle contains the following files:
 ```
-./machines/bbcmaster/adfs.rom
-./machines/bbcmaster/basic4.rom
-./machines/bbcmaster/beeb.cfg
-./machines/bbcmaster/blank.rom
-./machines/bbcmaster/core.bit
-./machines/bbcmaster/core2.bit
-./machines/bbcmaster/core.cfg
-./machines/bbcmaster/dfs.rom
-./machines/bbcmaster/edit.rom
-./machines/bbcmaster/mammfs2.rom
-./machines/bbcmaster/mos.rom
-./machines/bbcmaster/owl.rom
-./machines/bbcmaster/terminal.rom
-./machines/bbcmaster/view.rom
-./machines/bbcmaster/viewsht.rom
-./machines/bbcmodelb/basic2.rom
-./machines/bbcmodelb/beeb.cfg
-./machines/bbcmodelb/blank.rom
-./machines/bbcmodelb/core.bit
-./machines/bbcmodelb/core2.bit
-./machines/bbcmodelb/core.cfg
-./machines/bbcmodelb/os12.rom
-./machines/bbcmodelb/rammas6.rom
-./machines/bbcmodelb/swmmfs2.rom
+machines/bbcmaster_MMFS/adfs.rom
+machines/bbcmaster_MMFS/basic4.rom
+machines/bbcmaster_MMFS/beeb.cfg
+machines/bbcmaster_MMFS/blank.rom
+machines/bbcmaster_MMFS/core2.bit
+machines/bbcmaster_MMFS/core3.bit
+machines/bbcmaster_MMFS/core.bit
+machines/bbcmaster_MMFS/core.cfg
+machines/bbcmaster_MMFS/core.nxi
+machines/bbcmaster_MMFS/dfs.rom
+machines/bbcmaster_MMFS/edit.rom
+machines/bbcmaster_MMFS/MAMMFS.rom
+machines/bbcmaster_MMFS/mos.rom
+machines/bbcmaster_MMFS/owl.rom
+machines/bbcmaster_MMFS/terminal.rom
+machines/bbcmaster_MMFS/tube120.rom
+machines/bbcmaster_MMFS/view.rom
+machines/bbcmaster_MMFS/viewsht.rom
+machines/bbcmaster_MMFS/vnula.rom
+machines/bbcmodelb_MMFS/basic2.rom
+machines/bbcmodelb_MMFS/beeb.cfg
+machines/bbcmodelb_MMFS/blank.rom
+machines/bbcmodelb_MMFS/core2.bit
+machines/bbcmodelb_MMFS/core3.bit
+machines/bbcmodelb_MMFS/core.bit
+machines/bbcmodelb_MMFS/core.cfg
+machines/bbcmodelb_MMFS/core.nxi
+machines/bbcmodelb_MMFS/os12.rom
+machines/bbcmodelb_MMFS/rammas6.rom
+machines/bbcmodelb_MMFS/SWMMFS.rom
+machines/bbcmodelb_MMFS/tube120.rom
+machines/bbcmodelb_MMFS/vnula.rom
 ```
 These should be copied onto your Spec Next SD Card, preserving the directory structure.
 
-When you start the Spectrum Next, press "C" to launch the Extra Core Updater, and follow the on-screen instructions. If you have installed the files correctly, you should find "Acorn BBC Master" and "Acorn Model B" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
+When you start the Spectrum Next, press "C" to launch the Extra Core Updater, and follow the on-screen instructions. If you have installed the files correctly, you should find "Acorn BBC Master MMFS" and "Acorn Model B MMFS" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
+
+Note: the core.nxi image files were created by Gavin Horricks and made freely available via the Spectrum Next facebook group. Many thanks for creating these.
 
 ## ROMs
 
@@ -126,7 +154,8 @@ The BBC Micro (Model B) core preloads the following ROMs:
 * OS 1.20  (OS ROM)
 * Basic 2 (ROM 15)
 * RAM Master (ROM 14; a Sideways ROM manager utility)
-* MMFS (ROM 8; a SD Card File System)
+* MMFS 1.61 (ROM 8; a SD Card File System)
+* Video NuLA support ROM v1.02 (ROM 2)
 
 The BBC Master core preloads the following ROMs:
 * MOS 3.20  (OS ROM)
@@ -136,9 +165,10 @@ The BBC Master core preloads the following ROMs:
 * Basic 4 (ROM 12)
 * Edit (ROM 11)
 * View Sheet (ROM 10)
-* MMFS (ROM 9; a SD Card File System)
+* MMFS 1.61 (ROM 9; a SD Card File System)
 * DFS (ROM 8)
 * Owl Logo (ROM 3)
+* Video NuLA support ROM v1.02 (ROM 2)
 
 The ROMs are preloaded by the Spec Next Multi-Core loader. Control is then passed to the Beeb core, which validates each of the ROMs by doing a CRC check, before starting the core. This only takes a few seconds, and is useful because of ROM corruption issues (that are hopefully now resolved).
 
@@ -150,7 +180,7 @@ There are two limitations with MMFS's use of the SD Card:
 - BEEB.MMB must be one of the first 16 files in the root directory
 - BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
 
-For these reasons, it's one option is to use a seperate SD card for MMFS, and hot swap the card once over once the Beeb core has booted. (Ctrl-BREAK must then be pressed).
+For these reasons, it's one option is to use a separate SD card for MMFS, and hot swap the card once over once the Beeb core has booted. (Ctrl-BREAK must then be pressed).
 
 However, it is possible to build a SD card that contains both MMFS's BEEB.MMB file, and the Spec Next distribution, by following these steps:
 - start with freshly formatted SD Card (FAT16 or FAT32)
@@ -192,23 +222,25 @@ On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a particula
 
 These configuration options are not persistent. So each time the core is re-loaded, they will be set from the beeb.cfg. See [Core Configuration](#core-configuration) for what can be configured in each core.
 
+### Volume:
+
+The HDMI and Audio Out volume can be controlled with:
+* Config-1 - Volume down by ~3dB
+* Config-2 - Volume up by ~3dB
+
 ### Video Output Mode:
 
-The video output mode can be selected with:
-* Config-1 - Video mode 1: RGB SCART with Composite Sync (15.625KHz)
-* Config-2 - Video mode 2: HDMI/VGA, using the RGBtoVGA scan doubler for Modes 0-6 and native VGA output for Mode 7 (default)
-* Config-3 - Video mode 3: HDMI/VGA, using the Mist scan doubler for all screen modes
-* Config-4 - Video mode 4: HDMI/VGA, using the Mist scan doubler for Modes 0-6, and native VGA output for Mode 7
+The HDMI video port is fixed at 720x576p50
 
-The RGB SCART mode is identical to an original BBC Micro. It requires a VGA to SCART cable, and a television with an RGB capable SCART input. This mode will result in a blank screen on most VGA monitors.
+The DSub video can be switched between RGB SCART and VGA:
+* Config-3 - RGB SCART (720x576i50)
+* Config-4 - VGA (720x576p50)
 
-The HDMI/VGA modes are all 50Hz, so your TV/Monitor must support 50Hz for this to work.
+The RGB SCART mode is identical to an original BBC Micro. It requires a VGA to SCART cable and a television with an RGB capable SCART input. This mode will result in a blank screen on most VGA monitors.
+
+The VGA mode is 50Hz, so your TV/Monitor must support 50Hz for this to work.
 
 (For VGA I personally use a HP LP2065 monitor, which is excellent. Depending on the monitor, you may need to play around with the monitor's CLOCK and PHASE settings to get a good looking image.)
-
-The recommended mode, especially for HDMI, is video mode 2. This uses 720x576p HDTV timings, with a 27MHz pixel clock. Scanline doubling and scanline retiming is used to adapt the Beeb's video timings to 27MHz.
-
-Video Modes 3 and 4 use different pixel clocks (24MHz/32MHz), which may give a better image on some VGA monitors.
 
 ### Additional HDMI options:
 
@@ -219,7 +251,7 @@ In addition to the main video mode, certain aspects of the HDMI stream can be ad
 * Config-7 - HDMI aspect: 4:3
 * Config-8 - HDMI aspect: 16:9
 
-Whilst older DVI-1 monitors are electrically compatible with HDMI, the presence of HDMI audio and metadata can prevent the video signal from being accepted. Config-5 turns off HDMI all audio and metadata, improving compatibility.
+Whilst older DVI-1 monitors are electrically compatible with HDMI, the presence of HDMI audio and metadata can prevent the video signal from being accepted. Config-5 turns off HDMI all audio and metadata, improving compatibility. The signal then becomes DVI.
 
 The signaled aspect ratio can also be adjusted by the user. The default behaviour (Config-6) is to select a 4:3 aspect ratio in Mode 0-6 and a 16:9 aspect ratio on Mode 7. This is done to avoid Mode 7 looking overly narrow, as it's only 480 pixels wide, compared to 640 in Mode 0-6.
 
@@ -233,7 +265,7 @@ There are two further configuration options:
 
 * Config-9 - On the Model B this cycles between the available Co Processor Modes: Off, Internal, External if available. The default is off. A Control-BREAK is needed after changing this setting.
 
-* Config-0 - Debug on/off. The default is off. This setting enabled the ICE-6502/65C02 debugger; see [ICE Debugger](#ice-debugger) for more details. In addition, this setting adds a 1-pixel wide green border to the image, so you can determine whether the TV is overscanning or not. Many TVs (especially LG) will overscan 576p video.
+* Config-0 - Debug on/off. The default is off. This setting enabled the ICE-6502/65C02 debugger; see [ICE Debugger](#ice-debugger) for more details.
 
 ### Green Button
 
@@ -327,15 +359,13 @@ These apply to both the BBC Master and  BBC Micro (Model B) cores:
 ; General settings
 ; =====================================
 
-; video
-;     0 = RGB SCART
-;     1 = HDMI/VGA (best)
-;     2 = HDMI/VGA
-;     3 = HDMI/VGA
-;
-; default is from from config.ini
-
-; video = 1
+; DSub Video Format                                                                                                                                                   
+;     0 = RGB SCART (720x576i50)                                                                                                                                      
+;     1 = VGA (720x576p50)                                                                                                                                            
+;                                                                                                                                                                     
+; default is from from config.ini (the scandoubler setting)                                                                                                           
+                                                                                                                                                                      
+; video = 1   
 
 ; HDMI Audio
 ;     0=off
@@ -366,6 +396,11 @@ debug = 0
 
 ; ps2_mode = 0
 
+; Default mixer volume                                                                                                                                                
+;     00-14 (hex)                                                                                                                                                     
+                                                                                                                                                                      
+volume = 10 
+
 ; Show BeebFPGA Splash Screen
 ;     0=off
 ;    >0=on (value = duration in 100ms units)
@@ -388,7 +423,10 @@ romcheck = 1
 ; CMOS RAM Settings
 ; See http://beebwiki.mdfs.net/CMOS_configuration_RAM_allocation
 
-cmos05 = C3 ; Default Filing System / Language
+; cmos0f bit 0 is 0:NOTUBE 1:TUBE
+; cmos10 bit 2 is 0:INTUBE 1:EXTUBE
+
+cmos05 = C9 ; Default Filing System / Language
 cmos06 = FF ; ROM frugal bits (*INSERT/*UNPLUG)
 cmos07 = FF ; ROM frugal bits (*INSERT/*UNPLUG)
 cmos08 = 00 ; Edit startup settings
@@ -405,17 +443,17 @@ cmos10 = 84 ; Default serial data format, auto boot option, int/ext TUBE, bell a
 
 crc00 = 0000
 crc01 = 0000
-crc02 = 0000
-crc03 = dd56
+crc02 = bf0c
+crc03 = 81db
 crc04 = 9402
 crc06 = 0000
-crc07 = 0000
-crc08 = 81db
-crc09 = c433
+crc07 = f2f3
+crc08 = c433
+crc09 = 9fe0
 crc0A = e7c4
 crc0B = b5b6
 crc0C = 61d7
-crc0D = b733
+crc0D = b279
 crc0E = 7621
 crc0F = 64af
 ```
@@ -442,12 +480,12 @@ keydip = 00
 
 crc00 = 0000
 crc01 = 0000
-crc02 = 0000
+crc02 = bf0c
 crc03 = 0000
 crc04 = 5cbf
 crc06 = 0000
-crc07 = 0000
-crc08 = b4ab
+crc07 = f2f3
+crc08 = 03c1
 crc09 = 0000
 crc0A = 0000
 crc0B = 0000
@@ -538,7 +576,7 @@ The BeebFPGA boot screen will indicate whether the external Co Processor has bee
 * External PiTube detected (0x55)
 * External PiTube not detected (0xXX)
 
-Important: You must be running the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) release of PiTubeDirect for this detection to work.
+Important: You must be running the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) or [indigo-beta1](https://github.com/hoglet67/PiTubeDirect/releases/tag/indigo-beta1) release of PiTubeDirect for this detection to work.
 
 ### External Co Processor usage
 
@@ -667,7 +705,7 @@ You can then type help:
 ```
 >> help
 ```
-Further documention can be found here:
+Further documentation can be found here:
 https://github.com/hoglet67/AtomBusMon/wiki
 
 In particular, there is a command reference here:
@@ -730,13 +768,9 @@ After pressing Escape, F0 (Extend-0) will return to the menu.
 
 ### Beeb SID
 
-- *UNPLUG 9
-- Control BREAK
 - *DBOOT 305
 ( or any disk from 301 to 315)
 
 ### VideoNuLA Gallery 1/2
 
-- *UNPLUG 9
-- Control BREAK
 - *DBOOT 371 or *DBOOT 372

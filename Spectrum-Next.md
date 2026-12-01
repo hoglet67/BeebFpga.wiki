@@ -207,7 +207,8 @@ It contains the following
 - Disk 360: Bad Apple
 - Disk 370: Video NulA System Disk
 - Disk 371-377: Video NulA Demo Disks (gallery, games, etc)
-- Disk 400-437: Retro Software Games
+- Disk 380-397: TrickySoft games
+- Disk 400-437: BitShifters games/demos
 
 See the examples section below for some things to actually try out!
 

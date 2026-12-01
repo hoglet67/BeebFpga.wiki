@@ -206,9 +206,10 @@ It contains the following
 - Disks 323-352: Music 5000 Compilation Disks
 - Disk 360: Bad Apple
 - Disk 370: Video NulA System Disk
-- Disk 371-377: Video NulA Demo Disks (gallery, games, etc)
-- Disk 380-397: TrickySoft games
-- Disk 400-437: BitShifters games/demos
+- Disks 371-377: Video NulA Demo Disks (gallery, games, etc)
+- Disks 381-396: TrickySoft games ([link]())
+- Disks 401-428: BitShifters games/demos ([link](https://bitshifters.github.io/))
+- Disks 431-439: Some recent games/demo development snapshots
 
 See the examples section below for some things to actually try out!
 
@@ -719,31 +720,51 @@ https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
 These instructions all assume the Master version of the Core is loaded, and the membrane keyboard is being used.
 
 ### Planetoids
-
-- Shift-BREAK to boot STH Menu
-- 43
-- E
-- Enter
-
+```
+Shift-BREAK to boot STH Menu
+43
+E
+Enter
+```
 ### Rocket Raid
+```
+Shift-BREAK to boot STH Menu
+47
+T
+Enter
+```
+### List all TrickySoft Games
+```
+*DCAT 380 399
+```
+### Play TrickySoft Phoenix
+```
+*DBOOT 390
+```
+or
+```
+*DBOOT PHOENIX
+```
 
-- Shift-BREAK to boot STH Menu
-- 47
-- T
-- Enter
-
-### Pheonix (by Tricky)
-
-- *DBOOT 436
-
+### Play TrickySoft AstroBlaster
+```
+*DBOOT 382
+```
+or
+```
+*DBOOT ASTROBLASTER
+```
+If you switch to the BBC Micro version of the core, then AstroBlaster uses the TMS5220 speech chip for speech.
+ 
 ### Tube Elite
-
-- Enable the Co Processor by pressing Config-9 (Yellow + 9)
-- Control Break (Control = GRAPH key)
-- *DIN 45
-- *TUBEELT
-- Press Space
-- Press F0 (Extend-0) to launch
+```
+Enable the Co Processor by pressing Config-9 (Yellow + 9)
+Control Break (Control = GRAPH key)
+*DIN 45
+*TUBEELT
+Space
+F0 (Extend-0) to launch
+```
 
 The flight controls are documented here:
 http://www.elitehomepage.org/playguide.htm#A14
@@ -754,12 +775,14 @@ https://openretro.org/file/37a540d376344ac9add72431ecf70ab46dfb7fe4
 The Spec Next keyboard layout is not ideal for this!
 
 ### Music 5000
-
-- *DBOOT 320
-- *DBOOT 320
-- Use Up/Down/Enter to select "Load program"
-- enter filename: ppach
-- Enter to "Run program"
+```
+*DBOOT 320
+Wait for the machine to reboot
+*DBOOT 320
+Use Up/Down/Enter to select "Load program"
+Enter filename: ppach
+Enter to "Run program"
+```
 
 Other music files on this disc are:
 - concert
@@ -770,10 +793,18 @@ Other music files on this disc are:
 After pressing Escape, F0 (Extend-0) will return to the menu.
 
 ### Beeb SID
-
-- *DBOOT 305
+```
+*DBOOT 305
+```
 ( or any disk from 301 to 315)
 
 ### VideoNuLA Gallery 1/2
 
-- *DBOOT 371 or *DBOOT 372
+Volume 1:
+```
+*DBOOT 371
+```
+Volume 2:
+```
+*DBOOT 372
+```

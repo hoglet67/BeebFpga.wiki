@@ -31,21 +31,21 @@ The Beta 10 release adds the following major features:
 * TMS5220 (Speech) now implemented (KS2/KS3 BBC Model B only due to space reasons)
 
 The Beta 10 release adds the following minor features:
-* Updated to latest MMFS/MMFS2 ROM versions (1.61)
-* Video NuLA support ROM added (as ROM 2)
-* Updated to latest Music 5000 implementation
-* Updated to very accurate SN76489 implementation (from Matthew Hagerty)
-* Implemented Music 5000 output filtering (using a digital IIR filter)
+* Updates to very accurate SN76489 implementation (from Matthew Hagerty)
+* Updates to latest Music 5000 implementation
+* Implements Music 5000 output filtering (using a digital IIR filter)
+* Updates to latest MMFS/MMFS2 ROM versions (1.61)
+* Adds Video NuLA support ROM (as ROM 2)
 * Right-ALT on PS/2 keyboard now acts as a Config modifier (used with 0-9 keys) as an alternative to the yellow button
 * Master version now supports the numeric keypad on an external PS/2 keyboard
 
 The Beta 10 release includes the following bug fixes:
-* Fixed several Video NuLA issues (logical palette mode, attribute modes, horizontal scrolling, left hand blanking)
-* Fixed occasional "stuck key" with PS/2 keyboard input
-* Fixed occasional noise/jitter on Mode 7 screen (which would persist until the core was restarted)
-* Fixed slight judder on VGA/HDMI when interlaced video modes used (e.g. Elite)
-* Fixed several minor bugs in the 6522 implementation
-* Fixed minor bug in the SAA5050 implementation (relating to held mosaics)
+* Fixes several Video NuLA issues (logical palette mode, attribute modes, horizontal scrolling, left hand blanking)
+* Fixes occasional "stuck key" with PS/2 keyboard input
+* Fixes occasional noise/jitter on Mode 7 screen (which would persist until the core was restarted)
+* Fixes slight judder on VGA/HDMI when interlaced video modes used (e.g. Elite)
+* Fixes several minor bugs in the 6522 implementation
+* Fixes minor bug in the SAA5050 implementation (relating to held mosaics)
 
 ## Important: Changes for Beta 4 and later
 

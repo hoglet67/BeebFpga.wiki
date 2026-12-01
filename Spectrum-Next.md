@@ -222,7 +222,7 @@ As there are several user configurable options (especially for the video output 
 
 On the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a particular config key. For example, Config-1 is bound to Yellow NMI + 1.
 
-On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
+On the PS/2 keyboard, the right Alt key with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Right-Alt-F1. As there is no F0, Config-0 is bound to Right-Alt-F10.
 
 These configuration options are not persistent. So each time the core is re-loaded, they will be set from the beeb.cfg. See [Core Configuration](#core-configuration) for what can be configured in each core.
 
@@ -717,18 +717,20 @@ https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
 
 ## Examples
 
-These instructions all assume the Master version of the Core is loaded, and the membrane keyboard is being used.
+Unless otherwise stated, these examples assume the Master version of the Core is loaded, and the membrane keyboard is being used.
 
 ### Planetoids
 ```
-Shift-BREAK to boot STH Menu
+CapsShift-BREAK to boot STH Menu
 43
 E
 Enter
 ```
+CapsShift on the Membrane Keyboard maps to the Shift key on the BBC.
+
 ### Rocket Raid
 ```
-Shift-BREAK to boot STH Menu
+CapsShift-BREAK to boot STH Menu
 47
 T
 Enter
@@ -737,15 +739,6 @@ Enter
 ```
 *DCAT 380 399
 ```
-### Play TrickySoft Phoenix
-```
-*DBOOT 390
-```
-or
-```
-*DBOOT PHOENIX
-```
-
 ### Play TrickySoft AstroBlaster
 ```
 *DBOOT 382
@@ -755,16 +748,28 @@ or
 *DBOOT ASTROBLASTER
 ```
 If you switch to the BBC Micro version of the core, then AstroBlaster uses the TMS5220 speech chip for speech.
- 
+
+### Play TrickySoft Phoenix
+```
+*DBOOT 390
+```
+or
+```
+*DBOOT PHOENIX
+```
+
 ### Tube Elite
 ```
 Enable the Co Processor by pressing Config-9 (Yellow + 9)
-Control Break (Control = GRAPH key)
+Graph-Break
 *DIN 45
 *TUBEELT
 Space
-F0 (Extend-0) to launch
+Extend-0 to launch
 ```
+Graph on the membrane keyboard maps to the Control key on the BBC.
+
+Extend on the membrane keyboard is used as a "modifier" to access the BBC function keys.
 
 The flight controls are documented here:
 http://www.elitehomepage.org/playguide.htm#A14
@@ -773,6 +778,16 @@ And here's a scan of the original "Space Trader's Flight Training Manual":
 https://openretro.org/file/37a540d376344ac9add72431ecf70ab46dfb7fe4
 
 The Spec Next keyboard layout is not ideal for this!
+
+### List the BitShifters Games/Demos
+```
+*DCAT 400 429
+```
+Most of these need the BBC Master core.
+
+### Run BitShifters 2020 Nova Demo (Evil Influences)
+```
+*DBOOT
 
 ### Music 5000
 ```
@@ -798,7 +813,17 @@ After pressing Escape, F0 (Extend-0) will return to the menu.
 ```
 ( or any disk from 301 to 315)
 
-### VideoNuLA Gallery 1/2
+### SN76489 Sampled Sounds (latest techniques)
+
+```
+*DBOOT 436     (Lost Patrol)
+*DBOOT 437     (Batman the Caped Crusader)
+*DBOOT 438     (Supercars)
+*DBOOT 439     (Castle Master)
+```
+For further details, see [this thread](https://stardot.org.uk/forums/viewtopic.php?t=34013).
+
+### Video NuLA Gallery 1/2
 
 Volume 1:
 ```
@@ -807,4 +832,8 @@ Volume 1:
 Volume 2:
 ```
 *DBOOT 372
+```
+To reset the colours after using these:
+```
+*VNRESET
 ```

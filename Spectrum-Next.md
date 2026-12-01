@@ -1,5 +1,5 @@
 ## Contents
-
+* [Latest Changes](#latest-changes)
 * [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
@@ -14,6 +14,8 @@
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
 
+## Latest Changes
+
 This page has been updated to reflect the Beta 10 release which will soon be available here:
 
 https://github.com/hoglet67/BeebFpga/releases/latest
@@ -26,7 +28,7 @@ The Beta 10 release adds the following major features:
 * Simultaneous RGB SCART (720x576i50) and HDMI (720x576p50) output now possible.
 * 15-pin DSub video format can be switched on-the-fly (Config-3 = RGB SCART; Config-4 = VGA).
 * Cassette input now supported (the Serial ULA and 6850 ACIA have been implemented).
-* TMS5220 (Speech) now implemented (KS2/KS3 only due to space reasons, BBC Micro core only for historic reasons)
+* TMS5220 (Speech) now implemented (KS2/KS3 BBC Model B only due to space reasons)
 
 The Beta 10 release adds the following minor features:
 * Updated to latest MMFS/MMFS2 ROM versions (1.61)

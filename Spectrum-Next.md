@@ -195,8 +195,8 @@ https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.z
 
 It contains the following
 - Disk 0: Stairway to Hell Archive MENU
-- Disk 1: Beeb FPGA Support Disk
-- Disk 2: MMFS 1.61 ROM images
+- Disk 1: Blank (formatted)
+- Disk 2: Blank (formatted)
 - Disk 3: Klaus Dormann 6502 Test Suite
 - Disk 4: Bruce Clark BCD Test Suite
 - Disks 20-252: Stairway to Hell Archive Disks

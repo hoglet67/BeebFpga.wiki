@@ -119,7 +119,7 @@ https://downloads.specnext.com/distro/26.11a/sn-complete-26.11a.zip
 4. Download the latest BeebFpga cores from here:
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-The BeebFpga cores are packaged in a single zip file names:
+The BeebFpga cores are packaged in a single zip file named:
 - beeb_fpga_spec_next_YYYYMMDD_HHMM.zip
 
 Unzip this to the root of the SD card.

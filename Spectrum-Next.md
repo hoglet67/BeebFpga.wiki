@@ -182,7 +182,7 @@ MMFS is a modern SD Card File System, widely used in the Acorn community, and is
 There are one key limitation with MMFS's use of the SD Card:
 - BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
 
-For this reason, the BEEB.MMB fil must be the first file copies onto a blank SD card.
+For this reason, the BEEB.MMB file must be the first file copies onto a blank SD card.
 
 The following steps are recommended to create a bootable SD card to use in the external SD card slot:
 - start with freshly formatted SD Card (FAT16 or FAT32)
@@ -196,7 +196,7 @@ https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.z
 It contains the following
 - Disk 0: Stairway to Hell Archive MENU
 - Disk 1: Beeb FPGA Support Disk
-- Disk 2: MMFS 1.44 ROM images
+- Disk 2: MMFS 1.61 ROM images
 - Disk 3: Klaus Dormann 6502 Test Suite
 - Disk 4: Bruce Clark BCD Test Suite
 - Disks 20-252: Stairway to Hell Archive Disks

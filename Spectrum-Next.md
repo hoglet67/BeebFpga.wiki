@@ -1,4 +1,5 @@
 ## Contents
+* [Acknowledgements](#acknowledgements)
 * [Latest Changes](#latest-changes)
 * [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
@@ -13,6 +14,10 @@
 * [Co Processor Support](#co-processor-support)
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
+
+## Acknowledgements
+
+The Beeb Fpga cores now include core.nxi image files for Model B and Master. These were created by Gavin Horricks and published via the Spectrum Next facebook group. Many thanks to Gavin for making these freely available to the community.
 
 ## Latest Changes
 
@@ -92,11 +97,32 @@ These cores include a common set of features:
 
 ## Installation
 
-The latest version of the Spectrum Next BeebFpga cores can be found here:
+The best way to use the BeebFpga cores is to create a dedicated SD card for use in the external SD card slot.
+
+1. Start with a new/blank SD card (2GB - 32GB capacity, formatted with FAT32 file system).
+
+2. Copy a BEEB.MMB file onto the blank card.
+
+This is an archive of disk images that the MMFS file system will access. If you already have one of these you can use it. Otherwise, unzip the one here:
+https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
+
+It's important to copy this first to ensure the file is not fragmented. 
+
+3. Download the latest Complete System/Next distribution from here:
+https://www.specnext.com/latestdistro
+
+Unzip this to the root of the SD card.
+
+Here's a direct link to v26.11a which is the latest version as I write this:
+https://downloads.specnext.com/distro/26.11a/sn-complete-26.11a.zip
+
+4. Download the latest BeebFpga cores from here:
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-There is a now a single release bundle named:
+The BeebFpga cores are packaged in a single zip file names:
 - beeb_fpga_spec_next_YYYYMMDD_HHMM.zip
+
+Unzip this to the root of the SD card.
 
 This contains four cores:
 - a BBC Model B core configured to use the MMFS filesystem
@@ -110,46 +136,9 @@ MMFS2 is an alternative file system that is still in development that dispenses 
 
 The rest of this wiki page assumes the use of MMFS.
 
-The MMFS versions of the cores use following files:
-```
-machines/bbcmaster_MMFS/adfs.rom
-machines/bbcmaster_MMFS/basic4.rom
-machines/bbcmaster_MMFS/beeb.cfg
-machines/bbcmaster_MMFS/blank.rom
-machines/bbcmaster_MMFS/core2.bit
-machines/bbcmaster_MMFS/core3.bit
-machines/bbcmaster_MMFS/core.bit
-machines/bbcmaster_MMFS/core.cfg
-machines/bbcmaster_MMFS/core.nxi
-machines/bbcmaster_MMFS/dfs.rom
-machines/bbcmaster_MMFS/edit.rom
-machines/bbcmaster_MMFS/MAMMFS.rom
-machines/bbcmaster_MMFS/mos.rom
-machines/bbcmaster_MMFS/owl.rom
-machines/bbcmaster_MMFS/terminal.rom
-machines/bbcmaster_MMFS/tube120.rom
-machines/bbcmaster_MMFS/view.rom
-machines/bbcmaster_MMFS/viewsht.rom
-machines/bbcmaster_MMFS/vnula.rom
-machines/bbcmodelb_MMFS/basic2.rom
-machines/bbcmodelb_MMFS/beeb.cfg
-machines/bbcmodelb_MMFS/blank.rom
-machines/bbcmodelb_MMFS/core2.bit
-machines/bbcmodelb_MMFS/core3.bit
-machines/bbcmodelb_MMFS/core.bit
-machines/bbcmodelb_MMFS/core.cfg
-machines/bbcmodelb_MMFS/core.nxi
-machines/bbcmodelb_MMFS/os12.rom
-machines/bbcmodelb_MMFS/rammas6.rom
-machines/bbcmodelb_MMFS/SWMMFS.rom
-machines/bbcmodelb_MMFS/tube120.rom
-machines/bbcmodelb_MMFS/vnula.rom
-```
-These should be copied onto your Spec Next SD Card, preserving the directory structure.
+5. Insert the SD Card into the external SD slot of the Spectrum Next.
 
 When you start the Spectrum Next, press "C" to launch the Extra Core Updater, and follow the on-screen instructions. If you have installed the files correctly, you should find "Acorn BBC Master MMFS" and "Acorn Model B MMFS" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
-
-Note: the core.nxi image files were created by Gavin Horricks and made freely available via the Spectrum Next facebook group. Many thanks for creating these.
 
 ## ROMs
 
@@ -183,12 +172,6 @@ There are one key limitation with MMFS's use of the SD Card:
 - BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
 
 For this reason, the BEEB.MMB file must be the first file copies onto a blank SD card.
-
-The following steps are recommended to create a bootable SD card to use in the external SD card slot:
-- start with freshly formatted SD Card (FAT16 or FAT32)
-- copy the BEEB.MMB file to the SD Card
-- copy the latest Spec Next distribution files to the SD Card
-- copy the latest BeebFpga additional core files to the SD Card
 
 Here is a link to a standard BEEB.MMB file:
 https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip

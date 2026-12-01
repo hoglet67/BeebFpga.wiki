@@ -787,7 +787,8 @@ Most of these need the BBC Master core.
 
 ### Run BitShifters 2020 Nova Demo (Evil Influences)
 ```
-*DBOOT
+*DBOOT 420
+```
 
 ### Music 5000
 ```

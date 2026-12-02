@@ -1,6 +1,6 @@
 ## Contents
 
-* [Latest Changes](#user-content-xxx)
+* [Latest Changes](#latest-changes)
 * [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
@@ -16,7 +16,6 @@
 * [Examples](#examples)
 * [Acknowledgements](#acknowledgements)
 
-<a id="xxx"></a>
 ## Latest Changes
 
 This page has been updated to reflect the Beta 10 release which will soon be available here:

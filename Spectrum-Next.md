@@ -22,20 +22,20 @@ This page has been updated to reflect the Beta 10 release which will soon be ava
 https://github.com/hoglet67/BeebFpga/releases/latest
 
 The Beta 10 release adds the following major features:
-* [b]Support for the new Issue 5 Spectrum Next model (KS3)[/b] with the larger Xilinx Artix XC7A35T FPGA.
-* [b]A new video pipeline[/b] which results in more accurate core system timings in all video modes.
+* **Support for the new Issue 5 Spectrum Next model (KS3)** with the larger Xilinx Artix XC7A35T FPGA.
+* **A new video pipeline** which results in more accurate core system timings in all video modes.
    * Simultaneous video output on the HDMI and DSub video ports in different formats is now possible.
    * The HDMI port is fixed at 720x576p50 (a format supported by all modern TVs).
    * The DSub port can be switched on the fly between RGB SCART and VGA format (Config-3 = RGB SCART; Config-4 = VGA).
    * The RGB SCART format is identical to that produced by an original BBC Micro (both interlaced and non-interlaced modes are possible)
    * The VGA format is fixed at 720x576p50, so requires a compatible monitor (e.g. a HP LP2065)
-* [b]A new audio pipeline[/b] giving a significant improvement in audio quality. This includes:
+* **A new audio pipeline** giving a significant improvement in audio quality. This includes:
    * A mixer to normalize the levels of the various audio sources (SN76489 PSG, SID, Music 5000, Speech).
    * Volume controls (Config-1 = Volume Down; Config-2 = Volume Up).
    * A 3840-tap polyphase filter to resample the various audio sources to the 48KHz sample rate needed by HDMI.
-* [b]Cassette input is now supported[/b] (the Serial ULA and 6850 ACIA have been implemented).
-* [b]The SN76489 PSG has been updated[/b] to a more accurate implementation written by Matthew Hagerty ([link](https://github.com/dnotq/sn76489_audio)).
-* [b]A TMS5220 Speech Processor has been added[/b] (KS2/KS3 BBC Model B only due to space reasons)
+* **Cassette input is now supported** (the Serial ULA and 6850 ACIA have been implemented).
+* **The SN76489 PSG has been updated** to a more accurate implementation written by Matthew Hagerty ([link](https://github.com/dnotq/sn76489_audio)).
+* **A TMS5220 Speech Processor has been added** (KS2/KS3 BBC Model B only due to space reasons)
 
 The Beta 10 release adds the following minor features:
 * The Music 5000 synthesiser has been updated to the latest implementation which includes output filtering.

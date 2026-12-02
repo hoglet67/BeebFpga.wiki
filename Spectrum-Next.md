@@ -21,30 +21,30 @@ This page has been updated to reflect the Beta 10 release which will soon be ava
 
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-The Beta 10 release adds the following major features:
+Major new features:
 * **Support for the new Issue 5 Spectrum Next model (KS3)** with the larger Xilinx Artix XC7A35T FPGA.
 * **A new video pipeline** which results in more accurate core system timings in all video modes.
    * Simultaneous video output on the HDMI and DSub video ports in different formats is now possible.
    * The HDMI port is fixed at 720x576p50 (a format supported by all modern TVs).
-   * The DSub port can be switched on the fly between RGB SCART and VGA format (Config-3 = RGB SCART; Config-4 = VGA).
+   * The DSub port can be switched on the fly between RGB SCART (Config-3) and VGA (Config-4) formats.
    * The RGB SCART format is identical to that produced by an original BBC Micro (both interlaced and non-interlaced modes are possible)
-   * The VGA format is fixed at 720x576p50, so requires a compatible monitor (e.g. a HP LP2065)
+   * The VGA format is fixed at 720x576p50, so requires a compatible monitor (e.g. a HP LP2065).
 * **A new audio pipeline** giving a significant improvement in audio quality. This includes:
    * A mixer to normalize the levels of the various audio sources (SN76489 PSG, SID, Music 5000, Speech).
    * Volume controls (Config-1 = Volume Down; Config-2 = Volume Up).
    * A 3840-tap polyphase filter to resample the various audio sources to the 48KHz sample rate needed by HDMI.
 * **Cassette input is now supported** (the Serial ULA and 6850 ACIA have been implemented).
 * **The SN76489 PSG has been updated** to a more accurate implementation written by Matthew Hagerty ([link](https://github.com/dnotq/sn76489_audio)).
-* **A TMS5220 Speech Processor has been added** (KS2/KS3 BBC Model B only due to space reasons)
+* **A TMS5220 Speech Processor has been added** (KS2/KS3 BBC Model B only due to space reasons).
 
-The Beta 10 release adds the following minor features:
+Minor new features:
 * The Music 5000 synthesiser has been updated to the latest implementation which includes output filtering.
 * The MMFS/MMFS2 file system ROMs have been updated to the latest versions (1.61).
 * The Video NuLA support ROM is loaded by default (as ROM 2).
 * The numeric keypad on an external PS/2 keyboard now works in the Master core.
 * Right-ALT on PS/2 keyboard now acts as a alternative Config modifier (used with 0-9 keys).
 
-The Beta 10 release includes the following bug fixes:
+Bug fixes:
 * Fixes several Video NuLA issues (logical palette mode, attribute modes, horizontal scrolling, left hand blanking).
 * Fixes occasional "stuck key" with PS/2 keyboard input.
 * Fixes occasional noise/jitter on Mode 7 screen (which would persist until the core was restarted).

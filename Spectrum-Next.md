@@ -77,8 +77,8 @@ The Beeb Fpga project now includes cores for the Spectrum Next:
 * a BBC Master core, using Alan Daly's 65C02 implementation
 
 These cores include a common set of features:
+* High quality HDMI (720x576p50) and DVI (720x540p50) output 
 * High quality VGA output (720x576p50)
-* High quality HDMI/DVI output (720x576p50)
 * Original RGB SCART output (720x576i50 and 720x288p50)
 * Membrane and PS/2 Keyboard support
 * Dual Joystick support (not gamepads)

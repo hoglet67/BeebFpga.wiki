@@ -1,5 +1,4 @@
 ## Contents
-* [Acknowledgements](#acknowledgements)
 * [Latest Changes](#latest-changes)
 * [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
@@ -14,10 +13,8 @@
 * [Co Processor Support](#co-processor-support)
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
+* [Acknowledgements](#acknowledgements)
 
-## Acknowledgements
-
-The Beeb Fpga cores now include core.nxi image files for Model B and Master. These were created by Gavin Horricks and published via the Spectrum Next facebook group. Many thanks to Gavin for making these freely available to the community.
 
 ## Latest Changes
 
@@ -821,3 +818,10 @@ To reset the colours after using these:
 ```
 *VNRESET
 ```
+## Acknowledgements
+
+BeebFpga is based on earlier work (2011) by Mike Stirling on a BBC Micro FPGA Core for the Altera DE1. That work can be found [here](https://github.com/mikestir/fpga-bbc)
+
+Many thanks to the Phoebus Dokos, Simon Goodwin, and the Spectrum Next team for their support over the years with hardware donations, without which porting the cores to the Spectrum Next would not have been possible.
+
+The latest BeebFpga cores include core.nxi image files for Model B and Master machines used new Spectrum Next Core Chooser. These were created by Gavin Horricks and published via the Spectrum Next facebook group. Many thanks to Gavin for making these freely available to the community.

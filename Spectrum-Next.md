@@ -1,6 +1,6 @@
 ## Contents
 
-* [Latest Changes](#user-content-latest-changes)
+* [Latest Changes](#latest-changes)
 * [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
@@ -16,7 +16,6 @@
 * [Examples](#examples)
 * [Acknowledgements](#acknowledgements)
 
-<a name="xxx"></a>
 ## Latest Changes
 
 This page has been updated to reflect the Beta 10 release which will soon be available here:
@@ -54,7 +53,6 @@ https://github.com/hoglet67/BeebFpga/releases/latest
 * Fixes several minor bugs in the 6522 implementation.
 * Fixes minor bug in the SAA5050 implementation (relating to held mosaics).
 
-<a name="important-changes-for-beta-4-and-later"></a>
 ## Important: Changes for Beta 4 and later
 
 Important: The Beta 4 and later releases require version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
@@ -70,7 +68,6 @@ Earlier releases of the BeebFpga cores can be found here:
 * [Beta 2](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta2) (2020-03-19) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/e63afb7071fd38a08009459d3bdc0f8e8bc005aa)
 * [Beta 1](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta1) (2020-03-09) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/54e35545a9a27c74312771d648ce0731867ddf30)
 
-<a name="overview"></a>
 ## Overview
 
 [[images/R0000329.jpg]]
@@ -95,12 +92,10 @@ These cores include a common set of features:
 * Integrated ICE 6502/65C02 debugger (uses the Joystick 2 connector as a 115,200 baud serial port)
 * Cassette input support 
 
-<a name="known-issues"></a>
 ## Known Issues
 
 * The Spec Next keyboard mapping is not ideal for many BBC games due to the different number of keys. An external PS/2 keyboard makes the core much easier to use.
 
-<a name="installation"></a>
 ## Installation
 
 The best way to use the BeebFpga cores is to create a dedicated SD card for use in the external SD card slot.
@@ -146,7 +141,6 @@ The rest of this wiki page assumes MMFS is being used.
 
 When you start the Spectrum Next, press "C" to launch the Core Chooser menu and follow the on-screen instructions. If you have installed the everything correctly, you should find "Acorn BBC Master MMFS" and "Acorn Model B MMFS" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
 
-<a name="roms"></a>
 ## ROMs
 
 The BBC Micro (Model B) core includes the following ROMs:
@@ -171,7 +165,6 @@ The BBC Master core includes the following ROMs:
 
 The ROMs are pre-loaded by the Spec Next core loader. Control is then passed to the Beeb Fpga core, which validates each of the ROMs by doing a CRC check before starting the core. This only takes a few seconds and is useful because of ROM corruption issues (that are hopefully now resolved). To speed up the boot process, this CRC check can be disabled in the beeb.cfg file.
 
-<a name="mmfs-sd-card-file-system"></a>
 ## MMFS SD Card File System
 
 MMFS is a modern SD Card File System widely used in the Acorn community, and is included as standard in the Beeb FPGA Cores. MMFS uses a FAT32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB and is a concatenation of 511 raw 200KB 80-track disc images.
@@ -207,7 +200,6 @@ See the examples section below for some things to actually try out!
 The complete MMFS Command Reference can be found here:
 https://github.com/hoglet67/MMFS/wiki/Command-Reference
 
-<a name="basic-operation"></a>
 ## Basic Operation
 
 There are several user configurable options that affect the operation of the BeebFpga core. These affect the video format, audio format, coprocessor selection and debugger. The power-up default values of these options are set in the core's beeb.cfg file. They can also be changed on-the-fly using a set of ten virtual config keys (referred to as Config-0 through to Config-9).
@@ -320,7 +312,6 @@ Finally, on the Membrane keyboard, the yellow button in conjunction with a numbe
 
 See [Basic Operation](#basic-operation) for a description of the config keys.
 
-<a name="ps-2-keyboard-mapping"></a>
 ## PS/2 Keyboard Mapping
 
 The PS/2 Keyboard mapping is the same as other Beeb Fpga implementations (and most BBC Emulators), and attempts to map keys by physical position. 
@@ -342,7 +333,6 @@ Other notable Beeb keys are:
 | End | COPY |
 | Backspace | DELETE |
 
-<a name="core-configuration"></a>
 ## Core Configuration
 
 This Beeb cores are integrated with the standard Spec Next configuration files, which are used to determine the default video mode and keyboard type.
@@ -493,7 +483,6 @@ crc0E = 36b8
 crc0F = 4274
 ```
 
-<a name="co-processor-support"></a>
 ## Co Processor Support
 
 BeebFpga provides:
@@ -675,7 +664,6 @@ PiTubeDirect also includes a VDU driver allowing HDMI output from the Pi with ma
 
 To enable this, edit the cmdline.txt file on the Pi SD Card and set vdu=1
 
-<a name="ice-debugger"></a>
 ## ICE Debugger
 
 The BBC Cores now include a powerful ICE ("In-Circuit-Emulator) debugger, to allow machine code programs running on the core to be debugger.
@@ -715,7 +703,6 @@ https://github.com/hoglet67/AtomBusMon/wiki
 In particular, there is a command reference here:
 https://github.com/hoglet67/AtomBusMon/wiki/User-Manual---Command-Reference
 
-<a name="examples"></a>
 ## Examples
 
 Unless otherwise stated, these examples assume the Master version of the Core is loaded, and the membrane keyboard is being used.

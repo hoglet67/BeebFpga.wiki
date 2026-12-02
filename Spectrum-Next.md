@@ -1,7 +1,5 @@
 ## Contents
 
-<a name="latest-changes">Latest Changes</a>
-
 * [Latest Changes](#latest-changes)
 * [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
@@ -18,6 +16,7 @@
 * [Examples](#examples)
 * [Acknowledgements](#acknowledgements)
 
+<a name="latest-changes"></a>
 ## Latest Changes
 
 This page has been updated to reflect the Beta 10 release which will soon be available here:
@@ -97,8 +96,6 @@ These cores include a common set of features:
 ## Known Issues
 
 * The Spec Next keyboard mapping is not ideal for many BBC games due to the different number of keys. An external PS/2 keyboard makes the core much easier to use.
-
-* The links in the above Table of Content only seem to work if you are logged in to github.
 
 ## Installation
 

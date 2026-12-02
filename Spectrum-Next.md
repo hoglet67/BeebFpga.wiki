@@ -824,4 +824,6 @@ BeebFpga is based on earlier work (2011) by Mike Stirling on a BBC Micro FPGA Co
 
 Many thanks to the Phoebus Dokos, Simon Goodwin, and the Spectrum Next team for their support over the years with hardware donations, without which porting the cores to the Spectrum Next would not have been possible.
 
+Many thanks also to DominicBeesley, BigEd, and the rest of the folk on stardot for their help and support over the 10+ years that BeebFpga has been under development.
+
 The latest BeebFpga cores include core.nxi image files for Model B and Master machines used new Spectrum Next Core Chooser. These were created by Gavin Horricks and published via the Spectrum Next facebook group. Many thanks to Gavin for making these freely available to the community.

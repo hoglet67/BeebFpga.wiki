@@ -1,6 +1,7 @@
 ## Contents
 
-* [Latest Changes](#latest-changes)
+
+* [Latest Changes](#93)
 * [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
@@ -15,6 +16,8 @@
 * [ICE Debugger](#ice-debugger)
 * [Examples](#examples)
 * [Acknowledgements](#acknowledgements)
+
+<sup><a href="#93">[93]</a></sup>
 
 ## Latest Changes
 

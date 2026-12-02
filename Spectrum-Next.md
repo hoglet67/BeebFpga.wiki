@@ -21,7 +21,7 @@ This page has been updated to reflect the Beta 10 release which will soon be ava
 
 https://github.com/hoglet67/BeebFpga/releases/latest
 
-Major new features:
+### Major new features:
 * **Support for the new Issue 5 Spectrum Next model (KS3)** with the larger Xilinx Artix XC7A35T FPGA.
 * **A new video pipeline** which results in more accurate core system timings in all video modes.
    * Simultaneous video output on the HDMI and DSub video ports in different formats is now possible.
@@ -37,14 +37,14 @@ Major new features:
 * **The SN76489 PSG has been updated** to a more accurate implementation written by Matthew Hagerty ([link](https://github.com/dnotq/sn76489_audio)).
 * **A TMS5220 Speech Processor has been added** (KS2/KS3 BBC Model B only due to space reasons).
 
-Minor new features:
+### Minor new features:
 * The Music 5000 synthesiser has been updated to the latest implementation which includes output filtering.
 * The MMFS/MMFS2 file system ROMs have been updated to the latest versions (1.61).
 * The Video NuLA support ROM is loaded by default (as ROM 2).
 * The numeric keypad on an external PS/2 keyboard now works in the Master core.
 * Right-ALT on PS/2 keyboard now acts as a alternative Config modifier (used with 0-9 keys).
 
-Bug fixes:
+### Bug fixes:
 * Fixes several Video NuLA issues (logical palette mode, attribute modes, horizontal scrolling, left hand blanking).
 * Fixes occasional "stuck key" with PS/2 keyboard input.
 * Fixes occasional noise/jitter on Mode 7 screen (which would persist until the core was restarted).
@@ -71,14 +71,14 @@ Earlier releases of the BeebFpga cores can be found here:
 
 [[images/R0000329.jpg]]
 
-The BeebFpga project now includes two cores for the Spectrum Next:
-* a BBC Micro (Model B) core, using the cycle accurate T65 6502 implementation
+The Beeb Fpga project now includes cores for the Spectrum Next:
+* a BBC Micro Model B core, using the cycle accurate T65 6502 implementation
 * a BBC Master core, using Alan Daly's 65C02 implementation
 
 These cores include a common set of features:
 * High quality VGA output (720x576p50)
 * High quality HDMI/DVI output (720x576p50)
-* Original RGB SCART output (720x576i50)
+* Original RGB SCART output (720x576i50 and 720x288p50)
 * Membrane and PS/2 Keyboard support
 * Dual Joystick support (not gamepads)
 * Mouse support
@@ -106,14 +106,14 @@ The best way to use the BeebFpga cores is to create a dedicated SD card for use 
 This is an archive of disk images that the MMFS file system will access. If you already have one of these you can use it. Otherwise, unzip the one here:
 https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
 
-It's important to copy this first to ensure the file is not fragmented. 
+It's important to copy this first to ensure the file is not fragmented. MMFS needs the file to be contiguous on the SD card.
 
 3. Download the latest Complete System/Next distribution from here:
 https://www.specnext.com/latestdistro
 
 Unzip this to the root of the SD card.
 
-Here's a direct link to v26.11a which is the latest version as I write this:
+Here's a direct link to v26.11a which is the latest version (as of 2nd December 2026):
 https://downloads.specnext.com/distro/26.11a/sn-complete-26.11a.zip
 
 4. Download the latest BeebFpga cores from here:
@@ -130,15 +130,15 @@ This contains four cores:
 - a BBC Master core configured to use the MMFS filesystem
 - a BBC Master core configured to use the MMFS2 filesystem
 
-MMFS is a stable SD card file system that provides access to thousands of disk images within a single container file (aka a BEEB.MMB file).
+MMFS is a SD card file system that provides access to thousands of disk images within a single container file (aka a BEEB.MMB file).
 
 MMFS2 is an alternative file system that is still in development that dispenses with the MMB container file and allows individual .ssd and/or .dsd disk images to be directly used.
 
-The rest of this wiki page assumes the use of MMFS.
+The rest of this wiki page assumes MMFS is being used.
 
 5. Insert the SD Card into the external SD slot of the Spectrum Next.
 
-When you start the Spectrum Next, press "C" to launch the Extra Core Updater, and follow the on-screen instructions. If you have installed the files correctly, you should find "Acorn BBC Master MMFS" and "Acorn Model B MMFS" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
+When you start the Spectrum Next, press "C" to launch the Core Chooser menu and follow the on-screen instructions. If you have installed the everything correctly, you should find "Acorn BBC Master MMFS" and "Acorn Model B MMFS" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
 
 ## ROMs
 
@@ -162,16 +162,16 @@ The BBC Master core includes the following ROMs:
 * Owl Logo (ROM 3)
 * Video NuLA support ROM v1.02 (ROM 2)
 
-The ROMs are pre-loaded by the Spec Next Multi-Core loader. Control is then passed to the Beeb core, which validates each of the ROMs by doing a CRC check before starting the core. This only takes a few seconds and is useful because of ROM corruption issues (that are hopefully now resolved).
+The ROMs are pre-loaded by the Spec Next core loader. Control is then passed to the Beeb Fpga core, which validates each of the ROMs by doing a CRC check before starting the core. This only takes a few seconds and is useful because of ROM corruption issues (that are hopefully now resolved). To speed up the boot process, this CRC check can be disabled in the beeb.cfg file.
 
 ## MMFS SD Card File System
 
-MMFS is a modern SD Card File System, widely used in the Acorn community, and is included as standard in the Beeb FPGA Cores. MMFS uses a FAT16/32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB, and is a concatenation of 511 raw 200KB 80-track disc images.
+MMFS is a modern SD Card File System widely used in the Acorn community, and is included as standard in the Beeb FPGA Cores. MMFS uses a FAT32 formatted SD Card containing a single file called BEEB.MMB. This file is normally ~100MB and is a concatenation of 511 raw 200KB 80-track disc images.
 
-There are one key limitation with MMFS's use of the SD Card:
-- BEEB.MMB must be contiguous (i.e. it cannot be fragmented)
+There is one key limitation with MMFS's use of the SD Card:
+- BEEB.MMB must occupy contiguous sectors on the SD Card (i.e. it cannot be fragmented)
 
-For this reason, the BEEB.MMB file must be the first file copies onto a blank SD card.
+For this reason, the BEEB.MMB file must be the first file copied onto a blank SD card.
 
 Here is a link to a standard BEEB.MMB file:
 https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
@@ -201,19 +201,21 @@ https://github.com/hoglet67/MMFS/wiki/Command-Reference
 
 ## Basic Operation
 
-As there are several user configurable options (especially for the video output format), a set of ten virtual config keys has been added. These are referred to as Config-0 through to Config-9.
+There are several user configurable options that affect the operation of the BeebFpga core. These affect the video format, audio format, coprocessor selection and debugger. The power-up default values of these options are set in the core's beeb.cfg file. They can also be changed on-the-fly using a set of ten virtual config keys (referred to as Config-0 through to Config-9).
 
-On the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a particular config key. For example, Config-1 is bound to Yellow NMI + 1.
+On the Membrane keyboard, the yellow button in conjunction with a number key (0-9) selects a particular config key. For example, Config-1 is bound to Yellow + 1.
 
-On the PS/2 keyboard, the right Alt key with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Right-Alt-F1. As there is no F0, Config-0 is bound to Right-Alt-F10.
+On the PS/2 keyboard, the right Alt key with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to RightAlt-F1. As there is no F0, Config-0 is bound to RightAlt-F10.
 
 These configuration options are not persistent. So each time the core is re-loaded, they will be set from the beeb.cfg. See [Core Configuration](#core-configuration) for what can be configured in each core.
 
 ### Volume:
 
-The HDMI and Audio Out volume can be controlled with:
+The HDMI and Audio Out volume level can be controlled with:
 * Config-1 - Volume down by ~3dB
 * Config-2 - Volume up by ~3dB
+
+The range between min and max is about 20 steps.
 
 ### Video Output Mode:
 
@@ -233,16 +235,16 @@ The VGA mode is 50Hz, so your TV/Monitor must support 50Hz for this to work.
 
 In addition to the main video mode, certain aspects of the HDMI stream can be adjusted:
 
-* Config-5 - HDMI audio/metadata on/off (default is on, off may be better for a DVI monitor)
+* Config-5 - Toggle between HDMI (with audio + metadata) and DVI modes
 * Config-6 - HDMI aspect: auto (default)
 * Config-7 - HDMI aspect: 4:3
 * Config-8 - HDMI aspect: 16:9
 
-Whilst older DVI-1 monitors are electrically compatible with HDMI, the presence of HDMI audio and metadata can prevent the video signal from being accepted. Config-5 turns off HDMI all audio and metadata, improving compatibility. The signal then becomes DVI.
+Whilst older DVI monitors are electrically compatible with HDMI, the presence of HDMI audio and metadata can prevent the video signal from being accepted. Config-5 turns off HDMI all audio and metadata, improving compatibility. The signal format is then effectively DVI.
 
-The signaled aspect ratio can also be adjusted by the user. The default behaviour (Config-6) is to select a 4:3 aspect ratio in Mode 0-6 and a 16:9 aspect ratio on Mode 7. This is done to avoid Mode 7 looking overly narrow, as it's only 480 pixels wide, compared to 640 in Mode 0-6.
+In HDMI mode the signaled aspect ratio can be adjusted by the user. The default behaviour (Config-6) is to select a 4:3 aspect ratio in Mode 0-6 and a 16:9 aspect ratio in Mode 7. This is done to avoid Mode 7 looking overly narrow, as it's only 480 pixels wide, compared to 640 in Mode 0-6.
 
-Alternatively, you can select Config-7 for a fixed 4:3 aspect ratio, and Config-8 for a 16:9 aspect ratio.
+Alternatively, you can select Config-7 for a fixed 4:3 aspect ratio, or Config-8 for a 16:9 aspect ratio.
 
 It's important to note that changing the aspect ratio doesn't actually change the video content of the image in any way. It's just signalling to the TV how the source wants the "program" to be displayed.  Most TVs allow the "program" aspect ratio to be overridden (i.e. ignored), so do check that the Aspect Ratio on TV is also set to "auto" or "original".
 
@@ -250,9 +252,9 @@ It's important to note that changing the aspect ratio doesn't actually change th
 
 There are two further configuration options:
 
-* Config-9 - On the Model B this cycles between the available Co Processor Modes: Off, Internal, External if available. The default is off. A Control-BREAK is needed after changing this setting.
+* Config-9 - On the Model B this cycles between the available Co Processor Modes: Off, Internal, External if available. The default is off. A Control-BREAK is needed after changing this setting. This is a Model B only setting, because the Master uses the build it *CONFIG. TUBE/NOTUBE/INTUBE/EXTUBE settings for Co Processor selection.
 
-* Config-0 - Debug on/off. The default is off. This setting enabled the ICE-6502/65C02 debugger; see [ICE Debugger](#ice-debugger) for more details.
+* Config-0 - Debug on/off. The default is off. This setting enables the ICE-6502/65C02 debugger; see [ICE Debugger](#ice-debugger) for more details.
 
 ### Green Button
 
@@ -260,11 +262,9 @@ The green button on the Spec Next is no longer used.
 
 ### Red Button
 
-A short press on the Red (Reset) button will perform a power-up reset on the Beeb Core. This should recover from any possible program crash.
+A short press on the Red (Reset) button will perform a power-up reset of the Beeb Core. This should recover from any possible program crash and restore all the default settings.
 
 A long (1s) press on the Red (Reset) button will reconfigure the system back to the Spec Next core. This saves having to power cycle.
-
-(This feature is not currently available on the PS/2 keyboard)
 
 ## Membrane Keyboard Mapping
 
@@ -307,19 +307,19 @@ To access these, it's necessary to use the Spec Next SYMBOL SHIFT as a modifier,
 
 The EXTEND key is also used as a modifier to access the 10 red BBC function keys. For example, F1 is Extend + 1.
 
-Finally, on the Membrane keyboard, the yellow NMI button in conjunction with a number key (0-9) selects a particular config key. For example, Config-1 is bound to Yellow NMI + 1.
+Finally, on the Membrane keyboard, the yellow button in conjunction with a number key (0-9) selects a particular config key. For example, Config-1 is bound to Yellow + 1.
 
 See [Basic Operation](#basic-operation) for a description of the config keys.
 
 ## PS/2 Keyboard Mapping
 
-The PS/2 Keyboard mapping is the same as other Beeb Fpga implementations, and attempts to map keys by physical position. 
+The PS/2 Keyboard mapping is the same as other Beeb Fpga implementations (and most BBC Emulators), and attempts to map keys by physical position. 
 
 For example, the Beeb ; key is next to L, and the Beeb : key is just to the right of that, just like they are on a real Beeb keyboard.
 
 This can be confusing at first, but it gives a better experience when playing games (most of the time!)
 
-On the PS/2 keyboard, Ctrl-Alt with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Ctrl-Alt-F1. As there is no F0, Config-0 is bound to Ctrl-Alt-F10.
+On the PS/2 keyboard, Right-Alt with a function key (F1..F10) selects a particular config key. For example, Config-1 is bound to Right-Alt-F1. As there is no F0, Config-0 is bound to Right-Alt-F10.
 
 See [Basic Operation](#basic-operation) for a description of the config keys.
 
@@ -336,11 +336,11 @@ Other notable Beeb keys are:
 
 This Beeb cores are integrated with the standard Spec Next configuration files, which are used to determine the default video mode and keyboard type.
 
-In addition, there is now a Beeb-specific configuration file (beeb.cfg) in each of the "bbcmaster" and "bbcmodelb" core directories.
+In addition, there is now a Beeb-specific configuration file (beeb.cfg) in each of the core directories.
 
 ### General settings
 
-These apply to both the BBC Master and  BBC Micro (Model B) cores:
+These apply to both the BBC Master and BBC Micro (Model B) cores:
 ```
 ; =====================================
 ; General settings
@@ -350,7 +350,7 @@ These apply to both the BBC Master and  BBC Micro (Model B) cores:
 ;     0 = RGB SCART (720x576i50)                                                                                                                                      
 ;     1 = VGA (720x576p50)                                                                                                                                            
 ;                                                                                                                                                                     
-; default is from from config.ini (the scandoubler setting)                                                                                                           
+; default is inherited from config.ini (the scandoubler setting)                                                                                                           
                                                                                                                                                                       
 ; video = 1   
 
@@ -358,7 +358,7 @@ These apply to both the BBC Master and  BBC Micro (Model B) cores:
 ;     0=off
 ;     1=on
 ;
-; default is from from config.ini
+; default is inherited from config.ini
 
 ; hdmi_audio = 1
 
@@ -483,15 +483,15 @@ crc0F = 4274
 ```
 ## Co Processor Support
 
-BeebFPGA provides:
-* an internal 4MHz 65C02 Co Processor (for Tube Elite!)
-* an external PiTubeDirect Co Processor (using the Raspberry Pi Accelerator)
+BeebFpga provides:
+* an internal 4MHz 65C02 Co Processor (good for Tube Elite!)
+* an external Pi Co Processor (using the Raspberry Pi Accelerator with the PiTubeDirect firmware)
 
 The Internal Co Processor is always available, as it's included in the FPGA itself.
 
 The External Co Processor requires a Pi Accelerator to be present, and this needs to be running the PiTubeDirect firmware. Specifically, the [hognose-fixes](https://github.com/hoglet67/PiTubeDirect/releases/tag/hognose-fixes) or [indigo-alpha](https://github.com/hoglet67/PiTubeDirect/releases) releases of PiTubeDirect must be used. This release should be unzipped onto a blank FAT32 formatted SD card.
 
-PiTubeDirect also provides a second display, using the mini-HDMI port on the Raspberry Pi.
+PiTubeDirect also provides a second display, using the mini-HDMI port on the Raspberry Pi. More details on using this are provided below.
 
 ### Co Processor selection on the Master Core
 
@@ -513,7 +513,7 @@ To give the external Co Processor priority use:
 ```
 *CONFIGURE EXTUBE
 ```
-After changing these settings, Ctrl-BREAK must be used.
+After changing these settings, Ctrl-BREAK must be used (Ctrl is mapped to the Graph key on the membrane keyboard).
 
 The *STATUS command will display the current configuration.
 
@@ -540,7 +540,7 @@ cmos10 = 84
 ```
 ### Co Processor Configuration on the Model B Core
 
-On the Model B there is no build in command for Co Processor selection. Instead, the Config-9 button can be used to cycle between the available options:
+On the Model B there is no built in command for Co Processor selection. Instead, the Config-9 button can be used to cycle between the available options:
 * Off
 * Internal
 * External (if available)
@@ -557,9 +557,9 @@ copro = 0
 ```
 ### External Co Processor detection
 
-When the FPGA core boots, it passively detects the presence of the external Co Processor by looking for a specific value (0x55) on the data bus between the FPGA and the Pi. The PiTubeDirect firmware outputs this value when not selected using weak pullups. Only if this value is detected is the external Co Processor bus interface enabled. This prevents the possiblity of bus conflicts between FPGA and the Pi if other firmware (such as the NextPi firmware) is installed.
+When the FPGA core boots, it passively detects the presence of the external Co Processor by looking for a specific value (0x55) on the data bus between the FPGA and the Pi. The PiTubeDirect firmware outputs this value when not selected using weak pullups. Only if this value is detected is the external Co Processor bus interface enabled. This prevents the possibility of bus conflicts between FPGA and the Pi if other firmware (e.g. NextPi or AlpineNext) is installed.
 
-The BeebFPGA boot screen will indicate whether the external Co Processor has been detected, for example:
+The BeebFpga boot screen will indicate whether the external Co Processor has been detected, for example:
 * External PiTube detected (0x55)
 * External PiTube not detected (0xXX)
 
@@ -588,12 +588,12 @@ The following values of n are supported:
  5   Z80 (2.00)
  6   Z80 (2.2c)
  7   Z80 (2.30)
- 8   80286
+ 8   80186
  9   MC6809
 11   PDP-11
 12   ARM2
 13   32016
-14   Disable
+14   Disabled
 15   ARM Native
 16   LIB65C02 64K
 17   LIB65C02 256K Turbo
@@ -602,9 +602,12 @@ The following values of n are supported:
 20   OPC5LS
 21   OPC6
 22   OPC7
+23   RISC-V
 24 * 65C02 (JIT)
 28   Ferranti F100-L
 ```
+Note: The new RISC-V Co Pro was added in the indigo versions of PiTubeDirect.
+
 ### External Co Processor Test Programs
 
 The External 65C02 Co Processor(s) include some built-in test programs that are copied into memory when the Co Processor is first selected.
@@ -635,7 +638,7 @@ PAGE=&1000
 OLD
 RUN
 ````
-4. Co Proessor List
+4. Co Processor List
 
 This will list the available Co Processors.
 ```

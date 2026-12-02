@@ -1,6 +1,6 @@
 ## Contents
 
-* [Latest Changes](#xxx)
+* [Latest Changes](#user-content-latest-changes)
 * [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
 * [Known Issues](#known-issues)

@@ -15,6 +15,9 @@
 * [Examples](#examples)
 * [Acknowledgements](#acknowledgements)
 
+> [!NOTE]
+> The above navigation links only seem to work if you have a github account and are logged in.
+
 ## Latest Changes
 
 This page has been updated to reflect the Beta 10 release which will soon be available here:
@@ -105,7 +108,8 @@ The best way to use the BeebFpga cores is to create a dedicated SD card for use 
 This is an archive of disk images that the MMFS file system will access. If you already have one of these you can use it. Otherwise, unzip the one here:
 https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
 
-It's important to copy this first to ensure the file is not fragmented. MMFS needs the file to be contiguous on the SD card.
+> [!IMPORTANT]
+> MMFS needs the BEEB.MMB file to be contiguous on the SD card. You must copy this file first to ensure the it is not fragmented. 
 
 3. Download the latest Complete System/Next distribution from here:
 https://www.specnext.com/latestdistro

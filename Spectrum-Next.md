@@ -1,7 +1,6 @@
 ## Contents
 
 * [Latest Changes](#latest-changes)
-* [Important: Changes for Beta 4 and later](#important-changes-for-beta-4-and-later)
 * [Overview](#overview)
 * [Known Issues](#known-issues)
 * [Installation](#installation)
@@ -53,11 +52,6 @@ https://github.com/hoglet67/BeebFpga/releases/latest
 * Fixes several minor bugs in the 6522 implementation.
 * Fixes minor bug in the SAA5050 implementation (relating to held mosaics).
 
-## Important: Changes for Beta 4 and later
-
-> [!IMPORTANT]
-> The Beta 4 and later releases require version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
-
 Earlier releases of the BeebFpga cores can be found here:
 * [Beta 9](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta9) (2024-06-21) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/de6017ca6ee83cfb31c05d92ee7c2a1e431080f7)
 * [Beta 8](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta8) (2023-07-26)
@@ -98,6 +92,9 @@ These cores include a common set of features:
 * The Spec Next keyboard mapping is not ideal for many BBC games due to the different number of keys. An external PS/2 keyboard makes the core much easier to use.
 
 ## Installation
+
+> [!IMPORTANT]
+> The Beta 4 and later releases require version v1.29e or later of TBBLUE.FW (“the next firmware”) and version 3.01.08 or later of TBBLUE.TBU ("the next core").
 
 The best way to use the BeebFpga cores is to create a dedicated SD card for use in the external SD card slot.
 

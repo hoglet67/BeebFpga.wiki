@@ -20,7 +20,7 @@
 
 ## Latest Changes
 
-This page has been updated to reflect the Beta 10 release which will soon be available here:
+This page has been updated to reflect the Beta 10 release which is here:
 
 https://github.com/hoglet67/BeebFpga/releases/latest
 

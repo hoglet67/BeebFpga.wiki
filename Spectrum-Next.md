@@ -70,16 +70,18 @@ Earlier releases of the BeebFpga cores can be found here:
 
 [[images/R0000329.jpg]]
 
-The Beeb Fpga project now includes cores for the Spectrum Next:
-* a BBC Micro Model B core, using the cycle accurate T65 6502 implementation
-* a BBC Master core, using Alan Daly's 65C02 implementation
+The Beeb Fpga project now includes four cores for the Spectrum Next:
+* a BBC Model B core configured to use the MMFS filesystem
+* a BBC Model B core configured to use the MMFS2 filesystem
+* a BBC Master core configured to use the MMFS filesystem
+* a BBC Master core configured to use the MMFS2 filesystem
 
 These cores include a common set of features:
 * High quality HDMI (720x576p50) and DVI (720x540p50) output 
 * High quality VGA output (720x576p50)
 * Original RGB SCART output (720x576i50 and 720x288p50)
 * Membrane and PS/2 Keyboard support
-* Dual Joystick support (not gamepads)
+* Dual Joystick support (switched, not gamepads)
 * Mouse support
 * Beeb SID support
 * Music 5000 support
@@ -106,7 +108,7 @@ The best way to use the BeebFpga cores is to create a dedicated SD card for use 
 2. Copy a BEEB.MMB file onto the blank card.
 
 This is an archive of disk images that the MMFS file system will access. If you already have one of these you can use it. Otherwise, unzip the one here:
-https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
+https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta10/BEEB.MMB.zip
 
 > [!IMPORTANT]
 > MMFS needs the BEEB.MMB file to be contiguous on the SD card. You must copy this file first to ensure the it is not fragmented. 
@@ -128,10 +130,10 @@ The BeebFpga cores are packaged in a single zip file named:
 Unzip this to the root of the SD card.
 
 This contains four cores:
-- a BBC Model B core configured to use the MMFS filesystem
-- a BBC Model B core configured to use the MMFS2 filesystem
-- a BBC Master core configured to use the MMFS filesystem
-- a BBC Master core configured to use the MMFS2 filesystem
+* a BBC Model B core configured to use the MMFS filesystem
+* a BBC Model B core configured to use the MMFS2 filesystem
+* a BBC Master core configured to use the MMFS filesystem
+* a BBC Master core configured to use the MMFS2 filesystem
 
 MMFS is a SD card file system that provides access to thousands of disk images within a single container file (aka a BEEB.MMB file).
 
@@ -180,7 +182,7 @@ There is one key limitation with MMFS's use of the SD Card:
 For this reason, the BEEB.MMB file must be the first file copied onto a blank SD card.
 
 Here is a link to a standard BEEB.MMB file:
-https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta1/BEEB.MMB.zip
+https://github.com/hoglet67/BeebFpga/releases/download/specnext_beta10/BEEB.MMB.zip
 
 It contains the following
 - Disk 0: Stairway to Hell Archive MENU

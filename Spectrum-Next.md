@@ -55,7 +55,8 @@ https://github.com/hoglet67/BeebFpga/releases/latest
 
 ## Important: Changes for Beta 4 and later
 
-Important: The Beta 4 and later releases require version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
+> [!IMPORTANT]
+> The Beta 4 and later releases require version v1.29e or above of TBBLUE.FW (“the next firmware”) and version 3.01.08 or above of TBBLUE.TBU ("the next core").
 
 Earlier releases of the BeebFpga cores can be found here:
 * [Beta 9](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta9) (2024-06-21) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/de6017ca6ee83cfb31c05d92ee7c2a1e431080f7)

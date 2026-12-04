@@ -841,4 +841,4 @@ Many thanks to the Phoebus Dokos, Simon Goodwin, and the Spectrum Next team for 
 
 Many thanks also to DominicBeesley, BigEd, and the rest of the folk on stardot for their help and support over the 10+ years that BeebFpga has been under development.
 
-The latest BeebFpga cores include core.nxi image files for Model B and Master machines used new Spectrum Next Core Chooser. These were created by Gavin Horricks and published via the Spectrum Next facebook group. Many thanks to Gavin for making these freely available to the community.
+The latest BeebFpga cores include core.nxi image files for Model B and Master machines used by the new Spectrum Next Core Chooser. These were created by Gavin Horricks and published via the Spectrum Next facebook group. Many thanks to Gavin for making these freely available to the community, and giving permission to include them with the BBC cores.

@@ -36,7 +36,7 @@ https://github.com/hoglet67/BeebFpga/releases/latest
    * A 3840-tap polyphase filter to resample the various audio sources to the 48KHz sample rate needed by HDMI.
 * **Cassette input is now supported** (the Serial ULA and 6850 ACIA have been implemented).
 * **The SN76489 PSG has been updated** to a more accurate implementation written by Matthew Hagerty ([link](https://github.com/dnotq/sn76489_audio)).
-* **A TMS5220 Speech Processor has been added** (KS2/KS3 BBC Model B only due to space reasons).
+* **A TMS5220 Speech Processor has been added**. Note, at present the TMS6110 Speech ROMs are not implemented, so speech will only work with programs that write to the speech chip directly. As per the original machines, only the BBC Model B includes speech. For space reasons this feature is only available on the KS2 and KS3 cores.
 
 ### Minor new features:
 * The Music 5000 synthesiser has been updated to the latest implementation which includes output filtering.
@@ -140,6 +140,9 @@ The rest of this wiki page assumes MMFS is being used.
 5. Insert the SD Card into the external SD slot of the Spectrum Next.
 
 When you start the Spectrum Next, press "C" to launch the Core Chooser menu and follow the on-screen instructions. If you have installed the everything correctly, you should find "Acorn BBC Master MMFS" and "Acorn Model B MMFS" cores are now available. Follow the on-screen instructions to program these into FLASH. You may use any slot.
+
+> [!IMPORTANT]
+> On systems that have two SD Card slots, the BBC MMFS file system will always look for the BEEB.MMB file on the external SD Card. Even if the BBC Cores are installed on the internal SD card (not recommended), an external SD card is needed for the BEEB.MMB file. The same is true of the MMFS2 versions. 
 
 ## ROMs
 

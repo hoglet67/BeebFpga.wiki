@@ -94,6 +94,8 @@ These cores include a common set of features:
 
 ## Known Issues
 
+* There is an issue that can cause the Spec Next Core Chooser to get confused between the MMFS and MMFS2 versions of the cores, if both are present on the SD card. The symptoms include being unable to launch the MMFS2 version of the core, launching the wrong version, or being prompted that an update is available when you have already installed the latest versions. This will be fixed in the Beta 11 release expected within the next couple of weeks. In the mean time, as a work around, it's recommended you choose to which version to use (MMFS or MMFS2) and delete the cores for the other version from the SD card. For more information, see [this thread on stardot](https://stardot.org.uk/forums/viewtopic.php?p=499231#p499231).
+
 * The Spec Next keyboard mapping is not ideal for many BBC games due to the different number of keys. An external PS/2 keyboard makes the core much easier to use.
 
 ## Installation
@@ -127,7 +129,7 @@ https://github.com/hoglet67/BeebFpga/releases/latest
 The BeebFpga cores are packaged in a single zip file named:
 - beeb_fpga_spec_next_YYYYMMDD_HHMM.zip
 
-Unzip this to the root of the SD card.
+Unzip the file onto the root of the SD card.
 
 This contains four cores:
 * a BBC Model B core configured to use the MMFS filesystem
@@ -138,6 +140,9 @@ This contains four cores:
 MMFS is a SD card file system that provides access to thousands of disk images within a single container file (aka a BEEB.MMB file).
 
 MMFS2 is an alternative file system that is still in development that dispenses with the MMB container file and allows individual .ssd and/or .dsd disk images to be directly used.
+
+> [!IMPORTANT]
+* There is an issue that can cause the Spec Next Core Chooser to get confused between the MMFS and MMFS2 versions of the cores if both are present on the SD card. The symptoms include being unable to launch the MMFS2 version of the core, launching the wrong version, or being prompted that an update is available when you have already installed the latest versions. This will be fixed in the Beta 11 release expected within the next couple of weeks. In the mean time, as a work around, it's recommended you choose to which version to use (MMFS or MMFS2) and delete the cores for the other version from the SD card. For more information, see [this thread on stardot](https://stardot.org.uk/forums/viewtopic.php?p=499231#p499231).
 
 The rest of this wiki page assumes MMFS is being used.
 

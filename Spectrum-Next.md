@@ -28,7 +28,7 @@ The Beta 11 release is a patch release with just two changes:
  * Add sdcard option to beeb.cfg to select which SD card is used by MMFS/MMFS2 (0=external, 1=internal)
  * Fixes an issue that causes the Spec Next Core Loader to get confused if both MMFS and MMFS2 cores installed
 
-The Beta 10 release is a minor update that with the following changes:
+The Beta 10 release is a major update that with the following changes:
 
 ### Major new features:
 * **Support for the new Issue 5 Spectrum Next model (KS3)** with the larger Xilinx Artix XC7A35T FPGA.

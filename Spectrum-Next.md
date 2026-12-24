@@ -20,9 +20,14 @@
 
 ## Latest Changes
 
-This page has been updated to reflect the Beta 10 release which is here:
-
+This page has been updated to reflect the Beta 11 release which is here:
 https://github.com/hoglet67/BeebFpga/releases/latest
+
+The Beta 11 release is a patch release with just two changes:
+ * Add sdcard option to beeb.cfg to select which SD card is used by MMFS/MMFS2 (0=external, 1=internal)
+ * Fixes an issue that causes the Spec Next Core Loader to get confused if both MMFS and MMFS2 cores installed
+
+The Beta 10 release is a minor update that with the following changes:
 
 ### Major new features:
 * **Support for the new Issue 5 Spectrum Next model (KS3)** with the larger Xilinx Artix XC7A35T FPGA.
@@ -56,6 +61,7 @@ https://github.com/hoglet67/BeebFpga/releases/latest
 * Fixes minor bug in the SAA5050 implementation (relating to held mosaics).
 
 Earlier releases of the BeebFpga cores can be found here:
+* [Beta 10](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta10) (2026-02-12) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/2c6acce4f8c07ef2c68046df0a6fd862036e3a6d)
 * [Beta 9](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta9) (2024-06-21) [(wiki)](https://github.com/hoglet67/BeebFpga/wiki/Spectrum-Next/de6017ca6ee83cfb31c05d92ee7c2a1e431080f7)
 * [Beta 8](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta8) (2023-07-26)
 * [Beta 7](https://github.com/hoglet67/BeebFpga/releases/tag/specnext_beta7) (2022-06-17)
@@ -93,8 +99,6 @@ These cores include a common set of features:
 * Cassette input support 
 
 ## Known Issues
-
-* There is an issue that can cause the Spec Next Core Chooser to get confused between the MMFS and MMFS2 versions of the cores, if both are present on the SD card. The symptoms include being unable to launch the MMFS2 version of the core, launching the wrong version, or being prompted that an update is available when you have already installed the latest versions. This will be fixed in the Beta 11 release expected within the next couple of weeks. In the mean time, as a work around, it's recommended you choose to which version to use (MMFS or MMFS2) and delete the cores for the other version from the SD card. For more information, see [this thread on stardot](https://stardot.org.uk/forums/viewtopic.php?p=499231#p499231).
 
 * The Spec Next keyboard mapping is not ideal for many BBC games due to the different number of keys. An external PS/2 keyboard makes the core much easier to use.
 
@@ -400,6 +404,12 @@ debug = 0
 ;     00-14 (hex)                                                                                                                                                     
                                                                                                                                                                       
 volume = 10 
+
+; SD card slot to use for MMFS/MMFS2 files
+;     0=external
+;     1=internal
+
+sdcard = 0
 
 ; Show BeebFPGA Splash Screen
 ;     0=off

@@ -25,8 +25,8 @@ This page has been updated to reflect the Beta 11 release which is here:
 https://github.com/hoglet67/BeebFpga/releases/latest
 
 The Beta 11 release is a patch release with just two changes:
- * Add sdcard option to beeb.cfg to select which SD card is used by MMFS/MMFS2 (0=external, 1=internal)
- * Fixes an issue that causes the Spec Next Core Loader to get confused if both MMFS and MMFS2 cores installed
+ * Fix an issue in Beta 10 that causes the Spec Next Core Loader to get confused if both MMFS and MMFS2 cores installed
+ * Add sdcard option to beeb.cfg to control which SD card interface is used by MMFS/MMFS2 (0=external, 1=internal)
 
 The Beta 10 release is a major update that includes:
 
